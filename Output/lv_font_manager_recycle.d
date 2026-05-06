@@ -1,0 +1,12 @@
+..\..\output\lv_font_manager_recycle.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\font_manager\lv_font_manager_recycle.c
+..\..\output\lv_font_manager_recycle.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\font_manager\lv_font_manager_recycle.h
+..\..\output\lv_font_manager_recycle.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\font_manager\../../misc/lv_types.h
+..\..\output\lv_font_manager_recycle.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\font_manager\../../misc/../lv_conf_internal.h
+..\..\output\lv_font_manager_recycle.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\font_manager\../../misc/../lv_conf_kconfig.h
+..\..\output\lv_font_manager_recycle.o: ..\..\Middlewares\LVGL\GUI\lvgl\examples\porting\../../lv_conf.h
+..\..\output\lv_font_manager_recycle.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\lv_font_manager_recycle.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\lv_font_manager_recycle.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+..\..\output\lv_font_manager_recycle.o: D:\keil\core\ARM\ARMCC\Bin\..\include\inttypes.h
+..\..\output\lv_font_manager_recycle.o: D:\keil\core\ARM\ARMCC\Bin\..\include\limits.h
+..\..\output\lv_font_manager_recycle.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdarg.h

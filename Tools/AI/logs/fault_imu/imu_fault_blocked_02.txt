@@ -1,0 +1,89 @@
+NAV X=0.0mm Y=0.0mm H=6.62deg L=0 R=0
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.021 az=1.000 gx=-0.12 gy=0.00 gz=0.00 roll=0.49 pitch=2.40 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.000 gx=0.12 gy=0.00 gz=0.00 roll=0.49 pitch=2.40 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.016 az=1.000 gx=-0.31 gy=0.00 gz=0.00 roll=0.49 pitch=2.40 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.014 az=1.004 gx=-0.06 gy=0.00 gz=0.00 roll=0.49 pitch=2.40 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.018 az=1.003 gx=-0.18 gy=0.00 gz=0.00 roll=0.49 pitch=2.40 yaw=0.00
+Motor task received command: 1, speed_l=0, speed_r=0, target_yaw=0.00, use_pid=0
+Executing STOP command
+Motor stopped, status cleared
+NAV X=9.6mm Y=0.0mm H=0.00deg L=78 R=78
+AI_DATA x=19.4 y=0.0 h=0.03 yaw_err=-0.03 L=18 R=18 remain=2381 goal=2381 label=0
+IMU_DATA ax=-0.047 ay=0.073 az=1.224 gx=4.46 gy=-1.10 gz=-0.79 roll=0.86 pitch=2.39 yaw=0.01
+AI_DATA x=43.4 y=0.0 h=0.01 yaw_err=-0.01 L=18 R=18 remain=2357 goal=2357 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=70.7mm Y=0.0mm H=-0.01deg L=575 R=575
+AI_DATA x=70.7 y=0.0 h=-0.01 yaw_err=0.01 L=18 R=18 remain=2329 goal=2329 label=0
+IMU_DATA ax=-0.080 ay=0.105 az=1.003 gx=-2.87 gy=-1.22 gz=-0.79 roll=0.81 pitch=2.43 yaw=-0.02
+AI_DATA x=95.1 y=0.0 h=-0.02 yaw_err=0.02 L=18 R=18 remain=2305 goal=2305 label=0
+AI_DATA x=118.8 y=-0.0 h=-0.03 yaw_err=0.03 L=18 R=18 remain=2281 goal=2281 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=132.9mm Y=-0.0mm H=-0.03deg L=1080 R=1080
+AI_DATA x=145.3 y=-0.0 h=-0.03 yaw_err=0.03 L=18 R=18 remain=2255 goal=2255 label=0
+IMU_DATA ax=-0.065 ay=0.048 az=1.056 gx=-1.04 gy=1.22 gz=-1.04 roll=0.79 pitch=2.48 yaw=-0.03
+AI_DATA x=169.3 y=-0.0 h=-0.04 yaw_err=0.04 L=18 R=18 remain=2231 goal=2231 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=192.9mm Y=-0.1mm H=-0.05deg L=1568 R=1568
+AI_DATA x=195.8 y=-0.1 h=-0.05 yaw_err=0.05 L=18 R=18 remain=2204 goal=2204 label=0
+IMU_DATA ax=-0.051 ay=0.045 az=1.179 gx=-2.26 gy=-1.71 gz=0.61 roll=0.81 pitch=2.50 yaw=-0.06
+AI_DATA x=219.8 y=-0.1 h=-0.07 yaw_err=0.07 L=18 R=18 remain=2180 goal=2180 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+AI_DATA x=245.9 y=-0.1 h=-0.08 yaw_err=0.08 L=18 R=18 remain=2154 goal=2154 label=0
+NAV X=253.0mm Y=-0.1mm H=-0.07deg L=2057 R=2057
+IMU_DATA ax=0.034 ay=0.038 az=0.954 gx=-2.26AI gy=0.67 g_DATA x=270z=-0.12 roll.3 y=-0.1 h=0.85 pitc=-0.08 yaw_h=2.50 yaw=-err=0.08 L=0.08
+18 R=18 remain=2130 goal=2130 label=0
+AI_DATA x=295.5 y=-0.2 h=-0.07 yaw_err=0.07 L=18 R=18 remain=2105 goal=2105 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=313.3mm Y=-0.2mm H=-0.08deg L=2547 R=2547
+AI_DATA x=318.6 y=-0.2 h=-0.08 yaw_err=0.08 L=18 R=18 remain=2081 goal=2081 label=0
+IMU_DATA ax=-0.027 ay=0.077 az=1.015 gx=-5.55 gy=1.77 gz=0.43 roll=0.85 pitch=2.48 yaw=-0.07
+AI_DATA x=346.2 y=-0.2 h=-0.06 yaw_err=0.06 L=18 R=18 remain=2054 goal=2054 label=0
+AI normal score=0.40544 threshold=1.06148 x=353.3 y=-0.2 h=-0.05 yaw_err=0.05 L=18 R=18
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+AI_DATA x=372.1 y=-0.3 h=-0.06 yaw_err=0.06 L=18 R=18 remain=2028 goal=2028 label=0
+NAV X=374.8mm Y=-0.3mm H=-0.06deg L=3047 R=3047
+IMU_DATA ax=-0.066 ay=-0.077 az=0.874 gx=-6.53 gy=3.54 gz=-0.06 roll=0.78 pitch=2.50 yaw=-0.07
+AI_DATA x=396.8 y=-0.3 h=-0.07 yaw_err=0.07 L=18 R=18 remain=2003 goal=2003 label=0
+AI_DATA x=424.4 y=-0.3 h=-0.05 yaw_err=0.05 L=18 R=18 remain=1976 goal=1976 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=434.9mm Y=-0.3mm H=-0.05deg L=3535 R=3535
+AI_DATA x=447.4 y=-0.3 h=-0.05 yaw_err=0.05 L=18 R=18 remain=1953 goal=1953 label=0
+IMU_DATA ax=-0.123 ay=-0.015 az=1.009 gx=5.98 gy=-1.34 gz=-0.73 roll=0.75 pitch=2.49 yaw=-0.05
+AI_DATA x=475.0 y=-0.4 h=-0.06 yaw_err=0.06 L=18 R=18 remain=1925 goal=1925 label=0
+AI normal score=0.34102 threshold=1.06148 x=477.4 y=-0.4 h=-0.06 yaw_err=0.06 L=18 R=18
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=496.1mm Y=-0.4mm H=-0.03deg L=4033 R=4033
+AI_DATA x=501.4 y=-0.4 h=-0.01 yaw_err=0.01 L=18 R=18 remain=1899 goal=1899 label=0
+IMU_DATA ax=-0.054 ay=-0.214 az=0.873 gx=-10.07 gy=2.32 gz=-2.32 roll=0.53 pitch=2.50 yaw=0.00
+AI_DATA x=525.4 y=-0.4 h=-0.02 yaw_err=0.02 L=18 R=18 remain=1875 goal=1875 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+AI_DATA x=553.9 y=-0.3 h=0.18 yaw_err=-0.18 L=18 R=18 remain=1846 goal=1846 label=0
+NAV X=556.3mm Y=-0.3mm H=0.18deg L=4522 R=4522
+IMU_DATA ax=-0.189 ay=-0.073 az=0.747 gx=23.56 gy=-7.57 gz=1.34 roll=0.48 pitch=2.53 yaw=0.14
+AI_DATA x=578.3 y=-0.3 h=0.14 yaw_err=-0.14 L=18 R=18 remain=1822 goal=1822 label=0
+AI normal score=0.28433 threshold=1.06148 x=598.2 y=-0.2 h=-0.15 yaw_err=0.15 L=18 R=18
+AI_DATA x=604.2 y=-0.3 h=-0.30 yaw_err=0.30 L=18 R=18 remain=1796 goal=1796 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=618.1mm Y=-0.3mm H=-0.37deg L=5025 R=5025
+AI_DATA x=628.2 y=-0.4 h=-0.36 yaw_err=0.36 L=18 R=18 remain=1772 goal=1772 label=0
+IMU_DATA ax=-0.049 ay=-0.050 az=1.110 gx=-4.27 gy=-2.38 gz=0.43 roll=0.69 pitch=2.54 yaw=-0.36
+AI_DATA x=655.8 y=-0.6 h=-0.39 yaw_err=0.39 L=18 R=18 remain=1744 goal=1744 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=678.8mm Y=-0.7mm H=-0.40deg L=5518 R=5518
+AI_DATA x=678.8 y=-0.7 h=-0.40 yaw_err=0.40 L=18 R=18 remain=1721 goal=1721 label=0
+IMU_DATA ax=-0.018 ay=-0.211 az=0.879 gx=-2.81 gy=0.00 gz=0.31 roll=0.65 pitch=2.49 yaw=-0.40
+AI_DATA x=706.8 y=-0.9 h=-0.41 yaw_err=0.41 L=18 R=18 remain=1693 goal=1693 label=0
+AI normal score=0.23373 threshold=1.06148 x=718.8 y=-1.0 h=-0.41 yaw_err=0.41 L=18 R=18
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+AI_DATA x=732.9 y=-1.1 h=-0.41 yaw_err=0.41 L=18 R=18 remain=1667 goal=1667 label=0
+NAV X=740.3mm Y=-1.2mm H=-0.41deg L=6018 R=6018
+IMU_DATA ax=-0.020 ay=-0.085 az=1.003 gx=0.31 gy=-0.92 gz=0.92 roll=0.57 pitch=2.43 yaw=-0.42
+AI_DATA x=755.3 y=-1.3 h=-0.42 yaw_err=0.42 L=18 R=18 remain=1645 goal=1645 label=0
+AI_DATA x=782.9 y=-1.5 h=-0.42 yaw_err=0.42 L=18 R=18 remain=1617 goal=1617 label=0
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=800.4mm Y=-1.6mm H=-0.42deg L=6507 R=6507

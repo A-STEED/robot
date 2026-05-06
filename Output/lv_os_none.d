@@ -1,0 +1,16 @@
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\lv_os_none.c
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\../lv_conf_internal.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\../lv_conf_kconfig.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\examples\porting\../../lv_conf.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\lv_os.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\../misc/lv_types.h
+..\..\output\lv_os_none.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\lv_os_none.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\lv_os_none.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+..\..\output\lv_os_none.o: D:\keil\core\ARM\ARMCC\Bin\..\include\inttypes.h
+..\..\output\lv_os_none.o: D:\keil\core\ARM\ARMCC\Bin\..\include\limits.h
+..\..\output\lv_os_none.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\lv_os_none.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\../misc/lv_timer.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\../misc/../tick/lv_tick.h
+..\..\output\lv_os_none.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\osal\../misc/lv_ll.h

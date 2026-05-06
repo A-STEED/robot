@@ -1,0 +1,156 @@
+IMU_DATA ax=-0.032 ay=-0.015 az=1.004 gx=0.00 gy=0.00 gz=0.00 roIMU_DATA ax=-0.030 ay=-0.015 az=1.003 gx=0.00 gy=0.00 gz=0.00 roNAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.001 gx=-0.18 gy=0.00 gz=0.00 roll=0.47 pitch=2.44 yaw=-0.01
+IMU_DATA ax=-0.031 ay=-0.019 az=1.001 gx=-0.06 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.021 az=1.000 gx=-0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.021 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.017 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.013 az=1.005 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.013 az=1.004 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.002 gx=0.00 gy=-0.06 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.020 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.019 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.033 ay=-0.017 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.017 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.020 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.017 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.021 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.014 az=1.005 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.017 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.015 az=1.005 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.017 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.020 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.018 az=1.001 gx=-0.12 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.021 az=1.000 gx=-0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.017 az=1.004 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.019 az=1.002 gx=0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.015 az=1.004 gx=0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.002 gx=-0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.017 az=1.002 gx=-0.12 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.022 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.017 az=1.002 gx=-0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.020 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.014 az=1.003 gx=-0.12 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.015 az=1.004 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.014 az=1.005 gx=-0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.019 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.021 az=1.000 gx=-0.06 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+IMU_DATA ax=-0.0NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+31 ay=-0.021 az=1.001 gx=-0.06 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+IMU_DATA ax=-0.029 ay=-0.017 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.017 az=1.004 gx=0.12 gy=0.00 gz=0.00 roll=0.48 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.016 az=1.003 gx=0.12 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.018 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.015 az=1.002 gx=-0.06 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.018 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.017 az=1.005 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.020 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.021 az=0.999 gx=0.06 gy=-0.06 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.019 az=0.998 gx=-0.12 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.019 az=1.001 gx=0.12 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.016 az=1.001 gx=-0.12 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.016 az=1.002 gx=-0.06 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.019 az=1.001 gx=-0.12 gy=0.00 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.018 az=1.003 gx=0.12 gy=-0.06 gz=0.00 roll=0.47 pitch=2.45 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.019 az=1.001 gx=0.06 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.029 ay=-0.016 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.018 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.014 az=1.003 gx=-0.12 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.019 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.47 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.015 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.015 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.014 az=1.004 gx=0.00 gy=0.00 gz=0.00 roll=0.48 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.019 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.019 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.020 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.016 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.017 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.016 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.018 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.019 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.018 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.016 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.017 az=1.001 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.030 ay=-0.014 az=1.003 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.020 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01
+NAV X=0.0mm Y=0.0mm H=-0.01deg L=0 R=0
+IMU_DATA ax=-0.032 ay=-0.019 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.49 pitch=2.46 yaw=-0.01

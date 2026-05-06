@@ -1,0 +1,428 @@
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+Motor task received command: 1, speed_l=0, speed_r=0, target_yaw status cleared
+NAV X=45.5mm Y=-0.0mm H=-0.04deg L=370 R=370
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=106.7mm Y=-0.1mm H=-0.04deg L=867 R=867
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=168.0mm Y=-0.1mm H=-0.02deg L=1366 R=1366
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=229.3mm Y=-0.1mm H=0.02deg L=1864 R=1864
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=290.6mm Y=-0.1mm H=0.05deg L=2362 R=2362
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=351.8mm Y=0.0mm H=0.13deg L=2860 R=2860
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=413.2mm Y=0.2mm H=0.13deg L=3359 R=3359
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=474.5mm Y=0.3mm H=0.16deg L=3857 R=3857
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=535.7mm Y=0.5mm H=0.17deg L=4355 R=4355
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=597.1mm Y=0.7mm H=0.15deg L=4854 R=4854
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=658.4mm Y=0.8mm H=0.14deg L=5352 R=5352
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=719.6mm Y=1.0mm H=0.15deg L=5850 R=5850
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=780.9mm Y=1.1mm H=0.16deg L=6348 R=6348
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=842.3mm Y=1.3mm H=0.20deg L=6847 R=6847
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=903.5mm Y=1.6mm H=0.23deg L=7345 R=7345
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=964.8mm Y=1.8mm H=0.25deg L=7843 R=7843
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1026.0mm Y=2.1mm H=0.25deg L=8341 R=8341
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1087.4mm Y=2.4mm H=0.27deg L=8840 R=8840
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1148.7mm Y=2.7mm H=0.29deg L=9338 R=9338
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1210.0mm Y=3.0mm H=0.27deg L=9836 R=9836
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1271.3mm Y=3.3mm H=0.30deg L=10335 R=10335
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1332.6mm Y=3.6mm H=0.28deg L=10833 R=10833
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1393.9mm Y=3.9mm H=0.27deg L=11331 R=11331
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1455.1mm Y=4.2mm H=0.26deg L=11829 R=11829
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1516.5mm Y=4.5mm H=0.28deg L=12328 R=12328
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1577.8mm Y=4.8mm H=0.27deg L=12826 R=12826
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1639.0mm Y=5.1mm H=0.27deg L=13324 R=13324
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1700.3mm Y=5.3mm H=0.26deg L=13822 R=13822
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1761.7mm Y=5.6mm H=0.24deg L=14321 R=14321
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1822.9mm Y=5.8mm H=0.21deg L=14819 R=14819
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1884.2mm Y=6.1mm H=0.24deg L=15317 R=15317
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=1945.6mm Y=6.4mm H=0.29deg L=15816 R=15816
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2006.8mm Y=6.7mm H=0.34deg L=16314 R=16314
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2068.1mm Y=7.1mm H=0.35deg L=16812 R=16812
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2129.3mm Y=7.4mm H=0.37deg L=17310 R=17310
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2190.7mm Y=7.8mm H=0.37deg L=17809 R=17809
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2252.0mm Y=8.2mm H=0.36deg L=18307 R=18307
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2313.2mm Y=8.6mm H=0.38deg L=18805 R=18805
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2374.6mm Y=9.1mm H=0.42deg L=19304 R=19304
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=0.00, use_pid=0
+NAV X=2434.3mm Y=9.5mm H=0.42deg L=19793 R=19785
+Motor task received command: 2, speed_l=16, speed_r=16, target_yaw=0.00, use_pid=0
+NAV X=2485.6mm Y=9.8mm H=0.24deg L=20215 R=20197
+Motor task received command: 2, speed_l=14, speed_r=13, target_yaw=0.00, use_pid=0
+NAV X=2528.9mm Y=9.9mm H=0.13deg L=20571 R=20546
+Motor task received command: 2, speed_l=11, speed_r=11, target_yaw=0.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=0.35deg L=20686 R=20893
+Motor task received command: 2, speed_l=-18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=14.38deg L=20209 R=21370
+Motor task received command: 2, speed_l=-17, speed_r=17, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=26.39deg L=19739 R=21840
+Motor task received command: 2, speed_l=-16, speed_r=16, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=40.44deg L=19294 R=22285
+Motor task received command: 2, speed_l=-16, speed_r=16, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=52.38deg L=18851 R=22728
+Motor task received command: 2, speed_l=-15, speed_r=15, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=64.55deg L=18434 R=23145
+Motor task received command: 2, speed_l=-15, speed_r=15, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=74.18deg L=18019 R=23560
+Motor task received command: 2, speed_l=-15, speed_r=15, target_yaw=90.00, use_pid=0
+NAV X=2557.3mm Y=10.0mm H=84.76deg L=17623 R=23956
+Motor task received command: 2, speed_l=-14, speed_r=14, target_yaw=90.00, use_pid=0
+NAV X=2557.0mm Y=41.3mm H=91.10deg L=17693 R=24395
+Motor task received command: 2, speed_l=19, speed_r=17, target_yaw=90.00, use_pid=0
+NAV X=2556.1mm Y=102.6mm H=90.60deg L=18204 R=24881
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2555.5mm Y=163.9mm H=90.62deg L=18702 R=25379
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2554.8mm Y=225.1mm H=90.64deg L=19200 R=25877
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2554.1mm Y=286.4mm H=90.67deg L=19698 R=26375
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2553.4mm Y=347.8mm H=90.67deg L=20197 R=26874
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2552.7mm Y=409.0mm H=90.67deg L=20695 R=27372
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2552.0mm Y=470.3mm H=90.65deg L=21193 R=27870
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2551.2mm Y=531.5mm H=90.65deg L=21691 R=28368
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2550.5mm Y=592.9mm H=90.69deg L=22190 R=28867
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2549.8mm Y=654.2mm H=90.76deg L=22688 R=29365
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2548.9mm Y=715.4mm H=90.81deg L=23186 R=29863
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2548.0mm Y=776.7mm H=90.88deg L=23689 R=30357
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2547.2mm Y=838.0mm H=90.69deg L=24192 R=30850
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2546.5mm Y=899.3mm H=90.72deg L=24690 R=31348
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2545.7mm Y=960.5mm H=90.77deg L=25188 R=31846
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2544.9mm Y=1021.9mm H=90.77deg L=25687 R=32345
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2544.0mm Y=1083.1mm H=90.75deg L=26185 R=32843
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2543.3mm Y=1144.4mm H=90.70deg L=26683 R=33341
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2542.5mm Y=1205.7mm H=90.65deg L=27181 R=33839
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2541.9mm Y=1267.0mm H=90.60deg L=27680 R=34338
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2541.2mm Y=1328.3mm H=90.62deg L=28178 R=34836
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2540.6mm Y=1389.5mm H=90.60deg L=28676 R=35334
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2539.9mm Y=1450.8mm H=90.63deg L=29174 R=35832
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2539.2mm Y=1512.2mm H=90.64deg L=29673 R=36331
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2538.5mm Y=1573.4mm H=90.67deg L=30171 R=36829
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2537.8mm Y=1634.7mm H=90.72deg L=30669 R=37327
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2537.0mm Y=1696.1mm H=90.79deg L=31168 R=37826
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2536.1mm Y=1757.3mm H=90.85deg L=31666 R=38324
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2535.2mm Y=1818.5mm H=90.74deg L=32170 R=38815
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2534.4mm Y=1879.8mm H=90.75deg L=32668 R=39313
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2533.6mm Y=1941.2mm H=90.74deg L=33167 R=39812
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2532.8mm Y=2002.4mm H=90.77deg L=33665 R=40310
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2532.0mm Y=2063.7mm H=90.81deg L=34163 R=40808
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2531.1mm Y=2124.9mm H=90.86deg L=34661 R=41306
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2530.1mm Y=2186.2mm H=90.87deg L=35174 R=41789
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=90.00, use_pid=0
+NAV X=2529.3mm Y=2245.6mm H=90.88deg L=35670 R=42260
+Motor task received command: 2, speed_l=16, speed_r=15, target_yaw=90.00, use_pid=0
+NAV X=2528.5mm Y=2296.7mm H=90.78deg L=36098 R=42663
+Motor task received command: 2, speed_l=14, speed_r=13, target_yaw=90.00, use_pid=0
+NAV X=2528.0mm Y=2339.7mm H=90.70deg L=36459 R=43001
+Motor task received command: 2, speed_l=12, speed_r=11, target_yaw=90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=91.37deg L=36536 R=43365
+Motor task received command: 2, speed_l=-20, speed_r=20, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=104.44deg L=35982 R=43919
+Motor task received command: 2, speed_l=-20, speed_r=20, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=118.27deg L=35429 R=44472
+Motor task received command: 2, speed_l=-20, speed_r=20, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=131.22deg L=34875 R=45026
+Motor task received command: 2, speed_l=-19, speed_r=19, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=145.33deg L=34347 R=45554
+Motor task received command: 2, speed_l=-19, speed_r=19, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=158.18deg L=33822 R=46079
+Motor task received command: 2, speed_l=-18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=170.01deg L=33324 R=46577
+Motor task received command: 2, speed_l=-18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=176.97deg L=32825 R=47076
+Motor task received command: 2, speed_l=-18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-169.19deg L=32344 R=47557
+Motor task received command: 2, speed_l=-17, speed_r=17, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-157.23deg L=31873 R=48028
+Motor task received command: 2, speed_l=-17, speed_r=17, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-144.87deg L=31419 R=48481
+Motor task received command: 2, speed_l=-16, speed_r=16, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-141.43deg L=30977 R=48924
+Motor task received command: 2, speed_l=-16, speed_r=16, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-138.91deg L=30534 R=49367
+Motor task received command: 2, speed_l=-16, speed_r=16, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-134.65deg L=30091 R=49810
+Motor task received command: 2, speed_l=-16, speed_r=16, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-123.25deg L=29655 R=50246
+Motor task received command: 2, speed_l=-15, speed_r=15, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-111.23deg L=29240 R=50661
+Motor task received command: 2, speed_l=-15, speed_r=15, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2366.9mm H=-99.79deg L=28828 R=51073
+Motor task received command: 2, speed_l=-14, speed_r=14, target_yaw=-90.00, use_pid=0
+NAV X=2527.7mm Y=2361.9mm H=-88.69deg L=28510 R=51472
+Motor task received command: 2, speed_l=19, speed_r=17, target_yaw=-90.00, use_pid=0
+NAV X=2529.7mm Y=2300.8mm H=-88.41deg L=29032 R=51944
+Motor task received command: 2, speed_l=19, speed_r=17, target_yaw=-90.00, use_pid=0
+NAV X=2530.9mm Y=2239.5mm H=-89.23deg L=29559 R=52414
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2531.6mm Y=2178.2mm H=-89.46deg L=30059 R=52910
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2532.2mm Y=2116.9mm H=-89.41deg L=30557 R=53408
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2532.8mm Y=2055.7mm H=-89.36deg L=31055 R=53906
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2533.5mm Y=1994.3mm H=-89.30deg L=31554 R=54405
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2534.3mm Y=1933.1mm H=-89.25deg L=32052 R=54903
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2535.1mm Y=1871.8mm H=-89.23deg L=32550 R=55401
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2536.0mm Y=1810.4mm H=-89.21deg L=33049 R=55900
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2536.8mm Y=1749.2mm H=-89.19deg L=33547 R=56398
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2537.7mm Y=1687.9mm H=-89.21deg L=34045 R=56896
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2538.5mm Y=1626.7mm H=-89.25deg L=34543 R=57394
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2539.3mm Y=1565.3mm H=-89.25deg L=35042 R=57893
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2540.1mm Y=1504.0mm H=-89.23deg L=35540 R=58391
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2541.0mm Y=1442.8mm H=-89.18deg L=36038 R=58889
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2541.9mm Y=1381.5mm H=-89.18deg L=36536 R=59387
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2542.8mm Y=1320.1mm H=-89.15deg L=37035 R=59886
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2543.7mm Y=1258.9mm H=-89.15deg L=37533 R=60384
+Motor task received command: 2, speed_l=19, speed_r=17, target_yaw=-90.00, use_pid=0
+NAV X=2544.5mm Y=1197.7mm H=-89.34deg L=38039 R=60873
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2545.2mm Y=1136.4mm H=-89.36deg L=38537 R=61371
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2545.9mm Y=1075.1mm H=-89.36deg L=39036 R=61870
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2546.6mm Y=1013.8mm H=-89.37deg L=39534 R=62368
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2547.2mm Y=952.5mm H=-89.39deg L=40032 R=62866
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2547.9mm Y=891.3mm H=-89.43deg L=40530 R=63364
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2548.5mm Y=829.9mm H=-89.43deg L=41029 R=63863
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2549.1mm Y=768.6mm H=-89.42deg L=41527 R=64361
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2549.7mm Y=707.4mm H=-89.37deg L=42025 R=64859
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2550.4mm Y=646.1mm H=-89.33deg L=42523 R=65357
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2551.2mm Y=584.8mm H=-89.26deg L=43022 R=65856
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2552.0mm Y=523.5mm H=-89.22deg L=43520 R=66354
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2552.8mm Y=462.2mm H=-89.19deg L=44018 R=66852
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2553.7mm Y=400.9mm H=-89.19deg L=44517 R=67351
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2554.6mm Y=339.6mm H=-89.20deg L=45015 R=67849
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2555.4mm Y=278.4mm H=-89.20deg L=45513 R=68347
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2556.3mm Y=217.1mm H=-89.21deg L=46011 R=68845
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-90.00, use_pid=0
+NAV X=2557.1mm Y=155.9mm H=-89.18deg L=46510 R=69341
+Motor task received command: 2, speed_l=18, speed_r=17, target_yaw=-90.00, use_pid=0
+NAV X=2557.9mm Y=100.6mm H=-89.41deg L=46971 R=69779
+Motor task received command: 2, speed_l=15, speed_r=14, target_yaw=-90.00, use_pid=0
+NAV X=2558.2mm Y=54.0mm H=-89.62deg L=47357 R=70151
+Motor task received command: 2, speed_l=12, speed_r=12, target_yaw=-90.00, use_pid=0
+NAV X=2558.5mm Y=14.8mm H=-89.78deg L=47681 R=70464
+Motor task received command: 2, speed_l=18, speed_r=-18, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-95.92deg L=48140 R=70110
+Motor task received command: 2, speed_l=17, speed_r=-17, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-110.24deg L=48610 R=69640
+Motor task received command: 2, speed_l=17, speed_r=-17, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-123.85deg L=49072 R=69178
+Motor task received command: 2, speed_l=16, speed_r=-16, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-137.59deg L=49515 R=68735
+Motor task received command: 2, speed_l=16, speed_r=-16, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-149.20deg L=49945 R=68305
+Motor task received command: 2, speed_l=15, speed_r=-15, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-161.44deg L=50361 R=67889
+Motor task received command: 2, speed_l=15, speed_r=-15, target_yaw=-180.00, use_pid=0
+NAV X=2558.5mm Y=8.4mm H=-173.88deg L=50766 R=67484
+Motor task received command: 2, speed_l=14, speed_r=-14, target_yaw=-180.00, use_pid=0
+NAV X=2534.5mm Y=9.3mm H=176.90deg L=51194 R=67447
+Motor task received command: 2, speed_l=16, speed_r=20, target_yaw=-180.00, use_pid=0
+NAV X=2473.3mm Y=12.0mm H=178.08deg L=51647 R=67989
+Motor task received command: 2, speed_l=17, speed_r=19, target_yaw=-180.00, use_pid=0
+NAV X=2412.0mm Y=13.6mm H=178.86deg L=52117 R=68516
+Motor task received command: 2, speed_l=17, speed_r=19, target_yaw=-180.00, use_pid=0
+NAV X=2350.8mm Y=14.4mm H=179.49deg L=52602 R=69027
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=2289.5mm Y=14.9mm H=179.52deg L=53100 R=69525
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=2228.1mm Y=15.4mm H=179.52deg L=53599 R=70024
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=2166.9mm Y=15.9mm H=179.53deg L=54097 R=70522
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=2105.6mm Y=16.4mm H=179.56deg L=54595 R=71020
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=2044.3mm Y=16.9mm H=179.57deg L=55093 R=71518
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1983.0mm Y=17.3mm H=179.57deg L=55592 R=72017
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1921.7mm Y=17.8mm H=179.57deg L=56090 R=72515
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1860.4mm Y=18.2mm H=179.59deg L=56588 R=73013
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1799.2mm Y=18.6mm H=179.62deg L=57086 R=73511
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1737.8mm Y=19.0mm H=179.66deg L=57585 R=74010
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1676.5mm Y=19.4mm H=179.69deg L=58083 R=74508
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1615.3mm Y=19.7mm H=179.71deg L=58581 R=75006
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1553.9mm Y=20.0mm H=179.73deg L=59080 R=75505
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1492.6mm Y=20.3mm H=179.70deg L=59578 R=76003
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1431.4mm Y=20.6mm H=179.70deg L=60076 R=76501
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1370.1mm Y=20.9mm H=179.69deg L=60574 R=76999
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1308.7mm Y=21.3mm H=179.70deg L=61073 R=77498
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1247.5mm Y=21.6mm H=179.71deg L=61571 R=77996
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1186.2mm Y=21.9mm H=179.72deg L=62069 R=78494
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1124.8mm Y=22.2mm H=179.73deg L=62568 R=78993
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1063.6mm Y=22.5mm H=179.71deg L=63066 R=79491
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=1002.3mm Y=22.8mm H=179.74deg L=63564 R=79989
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=941.1mm Y=23.0mm H=179.76deg L=64062 R=80487
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=879.7mm Y=23.3mm H=179.78deg L=64561 R=80986
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=818.4mm Y=23.5mm H=179.81deg L=65059 R=81484
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=757.2mm Y=23.7mm H=179.86deg L=65557 R=81982
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=695.9mm Y=23.8mm H=179.88deg L=66055 R=82480
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=634.5mm Y=23.9mm H=179.94deg L=66554 R=82979
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=573.3mm Y=24.0mm H=179.97deg L=67052 R=83477
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=512.0mm Y=24.0mm H=-179.99deg L=67550 R=83975
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=450.6mm Y=23.9mm H=-179.96deg L=68049 R=84474
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=389.4mm Y=23.9mm H=-179.91deg L=68547 R=84972
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=328.1mm Y=23.8mm H=-179.90deg L=69045 R=85470
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=266.8mm Y=23.7mm H=-179.92deg L=69543 R=85968
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=205.4mm Y=23.6mm H=-179.92deg L=70042 R=86467
+Motor task received command: 2, speed_l=18, speed_r=18, target_yaw=-180.00, use_pid=0
+NAV X=144.2mm Y=23.5mm H=-179.88deg L=70540 R=86965
+Motor task received command: 2, speed_l=17, speed_r=17, target_yaw=-180.00, use_pid=0
+NAV X=89.1mm Y=23.4mm H=-179.91deg L=70990 R=87411
+Motor task received command: 2, speed_l=14, speed_r=14, target_yaw=-180.00, use_pid=0
+NAV X=42.6mm Y=23.5mm H=179.96deg L=71367 R=87790
+Motor task received command: 2, speed_l=12, speed_r=12, target_yaw=-180.00, use_pid=0
+NAV X=3.7mm Y=23.4mm H=-179.87deg L=71684 R=88105
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Motor task received command: 1, speed_l=0, speed_r=0, target_yaw=0.00, use_pid=0
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+Executing STOP command
+Motor stopped, status cleared
+NAV X=0.6mm Y=23.4mm H=-179.86deg L=71710 R=88130
+NAV X=0.6mm Y=23.4mm H=-179.85deg L=71710 R=88130
+NAV X=0.6mm Y=23.4mm H=-179.85deg L=71710 R=88130
+NAV X=0.6mm Y=23.4mm H=-179.85deg L=71710 R=88130
+NAV X=0.6mm Y=23.4mm H=-179.85deg L=71710 R=88130
+NAV X=0.6mm Y=23.4mm H=-179.85deg L=71710 R=88130

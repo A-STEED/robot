@@ -1,0 +1,13 @@
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\lv_xml_utils.c
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\lv_xml_utils.h
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../lv_conf_internal.h
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../lv_conf_kconfig.h
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\examples\porting\../../lv_conf.h
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../stdlib/lv_string.h
+..\..\output\lv_xml_utils.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../stdlib/../misc/lv_types.h
+..\..\output\lv_xml_utils.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\lv_xml_utils.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\lv_xml_utils.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+..\..\output\lv_xml_utils.o: D:\keil\core\ARM\ARMCC\Bin\..\include\inttypes.h
+..\..\output\lv_xml_utils.o: D:\keil\core\ARM\ARMCC\Bin\..\include\limits.h
+..\..\output\lv_xml_utils.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdarg.h

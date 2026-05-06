@@ -1,0 +1,16 @@
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\lv_array.c
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\lv_array.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\lv_types.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\../lv_conf_internal.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\../lv_conf_kconfig.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\examples\porting\../../lv_conf.h
+..\..\output\lv_array.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\lv_array.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\lv_array.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+..\..\output\lv_array.o: D:\keil\core\ARM\ARMCC\Bin\..\include\inttypes.h
+..\..\output\lv_array.o: D:\keil\core\ARM\ARMCC\Bin\..\include\limits.h
+..\..\output\lv_array.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\../stdlib/lv_mem.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\../stdlib/lv_string.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\lv_assert.h
+..\..\output\lv_array.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\misc\lv_log.h

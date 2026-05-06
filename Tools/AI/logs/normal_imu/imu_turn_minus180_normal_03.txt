@@ -1,0 +1,46 @@
+NAV X=0.3mm Y=0.0mm H=177.17deg L=5632 R=-5628
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+JY61P ready. Keep the module still after power-up for best yaw sNAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.035 ay=-0.011 az=1.000 gx=-0.12 gy=0.00 gz=0.00 roll=0.88 pitch=2.58 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.034 ay=-0.009 az=1.000 gx=-0.06 gy=0.00 gz=0.00 roll=0.88 pitch=2.58 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.031 ay=-0.011 az=1.004 gx=0.06 gy=-0.06 gz=0.00 roll=0.88 pitch=2.58 yaw=0.00
+NAV X=0.0mm Y=0.0mm H=0.00deg L=0 R=0
+IMU_DATA ax=-0.035 ay=-0.013 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.88 pitch=2.58 yaw=0.00
+Motor task received command: 1, speed_l=0, speed_r=0, target_yaw=0.00, use_pid=0
+Executing STOP command
+Motor stopped, status cleared
+AI_DATA x=0.2 y=0.0 h=-2.19 yaw_err=-177.81 L=20 R=-20 remain=0 goal=0 label=0
+NAV X=0.2mm Y=0.0mm H=-2.19deg L=199 R=-195
+IMU_DATA ax=0.008 ay=-0.043 az=0.964 gx=14.22 gy=-1.22 gz=-35.46 roll=0.73 pitch=2.71 yaw=-60.05
+Motor task received command: 2, speed_l=19, speed_r=-19, target_yaw=-180.00, use_pid=0
+IMU_DATA ax=-0.129 ay=0.075 az=0AI.938 gx=-0.7_DATA x=0.33 gy=-2.62 y=-0.0 h=- gz=-37.90 r94.30 yaw_eoll=0.44 prr=-85.70 Litch=2.70 ya=17 R=-17 rw=-96.64
+emain=0 goal=0 label=0
+Motor task received command: 2, speed_l=17, speed_r=-17, target_yaw=-180.00, use_pid=0
+AI_DATA x=0.3 y=-0.0 h=-103.29 yaw_err=-76.71 L=17 R=-17 remain=0 goal=0 label=0
+NAV X=0.3mm Y=-0.0mm H=-107.07deg L=3332 R=-3327
+AI_DATA x=0.3 y=-0.0 h=-110.45 yaw_err=-69.55 L=17 R=-17 remain=0 goal=0 label=0
+IMU_DATA ax=-0.025 ay=-0.114 az=0.864 gx=-7.39 gy=0.92 gz=-28.50 roll=0.25 pitch=2.59 yaw=-112.11
+AI_DATA x=0.3 y=-0.0 h=-115.38 yaw_err=-64.62 L=17 R=-17 remain=0 goal=0 label=0
+Motor task received command: 2, speed_l=17, speed_r=-17, target_yaw=-180.00, use_pid=0
+NAV X=0.3mm Y=-0.0mm H=-120.18deg L=3788 R=-3783
+AI_DATA x=0.3 y=-0.0 h=-120.18 yaw_err=-59.82 L=16 R=-16 remain=0 goal=0 label=0
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.042 ay=-0.025 az=0.991 gx=-0.18 gy=0.00 gz=0.00 roll=0.31 pitch=2.42 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.032 ay=-0.019 az=1.004 gx=0.00 gy=0.00 gz=0.00 roll=0.36 pitch=2.43 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.031 ay=-0.015 az=1.000 gx=-0.24 gy=0.00 gz=0.00 roll=0.38 pitch=2.44 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.033 ay=-0.020 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.40 pitch=2.44 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.031 ay=-0.017 az=1.000 gx=0.00 gy=-0.06 gz=0.00 roll=0.41 pitch=2.45 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.031 ay=-0.020 az=1.002 gx=0.00 gy=0.00 gz=0.00 roll=0.41 pitch=2.46 yaw=177.53
+IMU_DATA ax=-0.031 ay=-0.019 az=1.000 gx=0.00 gy=0.00 gz=0.00 roll=0.41 pitch=2.46 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617
+IMU_DATA ax=-0.031 ay=-0.018 az=1.000 gx=0.06 gy=0.00 gz=0.00 roll=0.42 pitch=2.46 yaw=177.53
+NAV X=0.3mm Y=-0.0mm H=177.53deg L=5622 R=-5617

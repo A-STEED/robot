@@ -1,0 +1,12 @@
+..\..\output\lv_xml_update.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\lv_xml_update.c
+..\..\output\lv_xml_update.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\lv_xml_update.h
+..\..\output\lv_xml_update.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../misc/lv_types.h
+..\..\output\lv_xml_update.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../misc/../lv_conf_internal.h
+..\..\output\lv_xml_update.o: ..\..\Middlewares\LVGL\GUI\lvgl\src\others\xml\../../misc/../lv_conf_kconfig.h
+..\..\output\lv_xml_update.o: ..\..\Middlewares\LVGL\GUI\lvgl\examples\porting\../../lv_conf.h
+..\..\output\lv_xml_update.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\lv_xml_update.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\lv_xml_update.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+..\..\output\lv_xml_update.o: D:\keil\core\ARM\ARMCC\Bin\..\include\inttypes.h
+..\..\output\lv_xml_update.o: D:\keil\core\ARM\ARMCC\Bin\..\include\limits.h
+..\..\output\lv_xml_update.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
