@@ -47,6 +47,8 @@ QueueHandle_t g_stepmotor_queue;        /* 电机控制队列 */
 QueueHandle_t g_uart4_queue;            /* UART4数据队列 */
 QueueHandle_t g_uart4_display_queue;    /* UART4显示数据队列 */
 QueueHandle_t g_voice_trigger_queue; // 语音触发队列
+QueueHandle_t g_medical_reminder_queue; // 医疗提醒队列
+QueueHandle_t g_voice_queue;  // 语音控制队列
 
 static SemaphoreHandle_t g_log_mutex = NULL;
 static IMUDisplayData_t g_latest_imu_data;
@@ -187,6 +189,13 @@ void jy61p_task(void *pvParameters);
 #define ROUTE_STK_SIZE       1536
 TaskHandle_t ROUTETask_Handler;
 void fixed_route_task(void *pvParameters);
+
+//医嘱设置任务
+#define VOICE_TASK_PRIO       3          //语音模块任务优先级
+#define VOICE_STK_SIZE        256         //语音模块任务栈大小
+TaskHandle_t VOICETask_Handler;           //语音模块任务句柄
+void voice_task(void *pvParameters);      //语音模块任务函数声明
+
 /******************************************************************************************************/
 /* PID参数 */
 
@@ -763,6 +772,12 @@ void lvgl_demo(void)
         while (1);
     }
 
+    //创建医疗提醒消息队列
+    g_medical_reminder_queue = xQueueCreate(5, sizeof(MedicalReminderData_t));
+
+    //创建语音模块消息队列
+    g_voice_queue = xQueueCreate(5, sizeof(VoiceCom_t));  /* 创建消息队列，存储5条消息 */
+
     if (robot_ai_init() == 0U)
     {
         printf("Robot AI init failed!\r\n");
@@ -829,6 +844,14 @@ void lvgl_demo(void)
         while (1);
     }
 
+    /* 3. 创建 医嘱语音模块任务 */
+    xTaskCreate((TaskFunction_t )voice_task,
+                (const char*    )"voice_task",
+                (uint16_t       )VOICE_STK_SIZE,
+                (void*          )NULL,
+                (UBaseType_t    )VOICE_TASK_PRIO,
+                (TaskHandle_t*  )&VOICETask_Handler); 
+
     vTaskStartScheduler();
 
 }
@@ -845,6 +868,111 @@ void lv_demo_task(void *pvParameters)
     {
         lv_timer_handler();
         vTaskDelay(2);
+    }
+}
+
+//医嘱语音模块任务
+void voice_task(void *pvParameters)
+{
+    VoiceCom_t cmd;  /* 定义一个语音命令变量，用来存储从队列收到的指令 */
+    MedicalReminderData_t medical_cmd;  /* 医疗提醒命令变量 */
+    BaseType_t xStatus;
+    
+
+    
+    /* FreeRTOS 任务必须写死循环，否则任务执行一次就结束了 */
+    while (1)
+    { 
+        /* 从消息队列接收命令 - 使用短超时以便轮询多个队列 */
+        xStatus = xQueueReceive(g_voice_queue, &cmd, pdMS_TO_TICKS(10));
+        if (xStatus == pdTRUE)
+        {
+            /* 解析收到的命令，执行对应操作 */
+            switch (cmd.command)
+            {
+            case 1:                            // 命令=1：打开语音模块
+                voice_on();  // 调用语音模块开的函数
+                break;
+            default:  // 其他命令：不执行任何操作
+                break;
+            }
+        }
+
+        /* 监听 Medical Reminder 队列 - 使用正确的结构体地址 */
+        xStatus = xQueueReceive(g_medical_reminder_queue, &medical_cmd, pdMS_TO_TICKS(10));
+        if (xStatus == pdTRUE)
+        {
+            /* 解析医疗提醒命令 */
+            switch (medical_cmd.command)
+            {
+                // 设置提醒时间
+            case 1:{
+                 /* 计算总延时时间（毫秒） */
+                uint32_t delay_times_ms = (medical_cmd.hours * 3600 + medical_cmd.minutes * 60) * 1000;
+                
+                /* 使用分段延时，避免单次延时过长 */
+                while (delay_times_ms > 0)
+                {
+                    /* 每次最多延时1000ms，这样可以保持对其他命令的响应 */
+                    uint32_t step_ms = (delay_times_ms > 1000) ? 1000 : delay_times_ms;
+                    
+                    /* 使用队列接收实现带超时的等待，同时监听新命令 */
+                    xStatus = xQueueReceive(g_medical_reminder_queue, &medical_cmd, pdMS_TO_TICKS(step_ms));
+                    if (xStatus == pdTRUE)
+                    {
+                        /* 收到新命令，处理后继续延时 */
+                        switch (medical_cmd.command)
+                        {
+                        case 1:  // 新的提醒时间设置
+                            delay_times_ms = (medical_cmd.hours * 3600 + medical_cmd.minutes * 60) * 1000;
+                            continue;  // 重新开始延时
+                        case 2:  // 启动录音
+                            voice_record_start();
+                            
+                            break;
+                        case 3:  // 停止录音
+                            voice_record_stop();
+                            
+                            break;
+                        default:
+                            break;
+                        }
+                    }
+                    
+                    /* 减少剩余延时（无论是否收到命令都减少） */
+                    delay_times_ms -= step_ms;
+                }
+                
+                /* 延时完成，触发播报 */
+                do
+                {
+                    voice_off();
+                    voice_on();
+                } while (0);
+                
+                
+                
+                
+
+                break;
+            }  
+                
+            case 2:  // 启动录音
+                voice_record_start();
+                
+                
+                break;
+            case 3:  // 停止录音
+                voice_record_stop();
+               
+                
+                break;
+            default:
+                break;
+            }
+        }
+        
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
 

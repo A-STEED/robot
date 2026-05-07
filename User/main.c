@@ -61,7 +61,7 @@ int main(void)
     sdram_init();                           /* 初始化SDRAM */
     key_init();                             /* 初始�?*/
 
-    voice_init();                          // 语音模块驱动  
+    voice_init();                          // 医嘱语音模块驱动  
     //voice_trigger_init();                // 语音触发器
     NRF24L01_Init();
     HCSR04_Init();  // 超声波

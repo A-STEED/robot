@@ -16,8 +16,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "./BSP/STEPMOTOR/stepmotor.h"  /* 包含步进电机驱动头文�?*/
-#include "./SYSTEM/usart/usart.h"      /* 包含串口头文�?*/
+#include "./BSP/STEPMOTOR/stepmotor.h"  /* 包含步进电机驱动头文�?*/
+#include "./SYSTEM/usart/usart.h"      /* 包含串口头文�?*/
 #include "./BSP/Voice_Module/voice_module.h"
 #include "FreeRTOS.h"                  /* FreeRTOS */
 #include "queue.h"                     /* FreeRTOS队列 */
@@ -25,17 +25,17 @@ extern QueueHandle_t g_stepmotor_queue;  /* 电机控制队列 */
 extern QueueHandle_t g_uart4_queue;      /* UART4数据队列 */
 extern QueueHandle_t g_uart4_display_queue; /* UART4显示数据队列 */
 
-/* JY61P显示数据结构�?- 与其他文件保持一�?*/
+/* JY61P显示数据结构�?- 与其他文件保持一�?*/
 typedef struct {
-    float yaw;           /* 偏航�?*/
-    float pitch;         /* 俯仰�?*/
-    float roll;          /* 横滚�?*/
+    float yaw;           /* 偏航�?*/
+    float pitch;         /* 俯仰�?*/
+    float roll;          /* 横滚�?*/
     float temperature;   /* 温度 */
-    uint32_t timestamp;  /* 时间�?*/
+    uint32_t timestamp;  /* 时间�?*/
 } IMUDisplayData_t;
 extern uint8_t lvgl_demo_get_latest_imu(IMUDisplayData_t *data);
 
-/* 获取当前活动屏幕的宽�?*/
+/* 获取当前活动屏幕的宽�?*/
 #define scr_act_width() lv_obj_get_width(lv_scr_act())
 #define scr_act_height() lv_obj_get_height(lv_scr_act())
 
@@ -44,12 +44,12 @@ static lv_obj_t *list_label;        /* 定义标签 */
 static lv_obj_t *motor_btn;         /* 定义电机控制按钮 */
 static lv_obj_t *control_panel;      /* 电机控制面板 */
 static lv_obj_t *left_speed_label;   /* 左电机速度标签 */
-static lv_obj_t *left_speed_input;   /* 左电机速度输入�?*/
+static lv_obj_t *left_speed_input;   /* 左电机速度输入�?*/
 static lv_obj_t *right_speed_label;  /* 右电机速度标签 */
-static lv_obj_t *right_speed_input;  /* 右电机速度输入�?*/
+static lv_obj_t *right_speed_input;  /* 右电机速度输入�?*/
 static lv_obj_t *target_yaw_input;   /* Target yaw input */
-static lv_obj_t *value_label;        /* 数值显示标�?*/
-static lv_obj_t *start_btn;          /* 开始按�?*/
+static lv_obj_t *value_label;        /* 数值显示标�?*/
+static lv_obj_t *start_btn;          /* 开始按�?*/
 static lv_obj_t *stop_btn;           /* 停止按钮 */
 static const lv_font_t *font;       /* 定义字体 */
 static lv_obj_t *kb;                 /* 键盘对象 */
@@ -57,7 +57,7 @@ static lv_obj_t *kb;                 /* 键盘对象 */
 /* UART4显示界面全局变量 */
 lv_obj_t *g_uart_data_label = NULL;
 lv_obj_t *g_uart_status_label = NULL;
-static lv_timer_t *g_uart_timer = NULL;  /* UART数据定时器句�?*/
+static lv_timer_t *g_uart_timer = NULL;  /* UART数据定时器句�?*/
 
 /* 电机控制界面全局变量 */
 static lv_timer_t *g_motor_timer = NULL;  /* 电机状态定时器句柄 */
@@ -68,13 +68,16 @@ lv_obj_t *g_imu_pitch_label = NULL;
 lv_obj_t *g_imu_roll_label = NULL;
 lv_obj_t *g_imu_temp_label = NULL;
 lv_obj_t *g_imu_status_label = NULL;
-static lv_timer_t *g_imu_timer = NULL;  /* JY61P数据定时器句�?*/
+static lv_timer_t *g_imu_timer = NULL;  /* JY61P数据定时器句�?*/
 
+/* Medical Reminder 相关变量 */
 static lv_obj_t *g_medical_status_label = NULL;
 static lv_obj_t *g_hour_input = NULL;
 static lv_obj_t *g_minute_input = NULL;
-static int8_t g_reminder_hours = 0;
-static int8_t g_reminder_minutes = 0;
+static lv_obj_t *g_medical_kb = NULL;  /* 医疗提醒独立键盘 */
+int8_t g_reminder_hours = 0;
+int8_t g_reminder_minutes = 0;
+static lv_timer_t *g_medical_timer = NULL;
 
 /* 函数前向声明 */
 static void motor_btn_home_event_cb(lv_event_t *e);
@@ -91,8 +94,8 @@ static void lv_home_screen(void);
 int16_t g_left_speed = 5;           /* left motor speed */
 int16_t g_right_speed = 5;          /* right motor speed */
 float g_target_yaw = 0.0f;          /* Target yaw angle */
-uint8_t g_motor_running = 0;        /* 电机运行状�?*/
-static lv_obj_t *status_label;      /* 状态标�?*/
+uint8_t g_motor_running = 0;        /* 电机运行状�?*/
+static lv_obj_t *status_label;      /* 状态标�?*/
 
 static void motor_update_value_label(void)
 {
@@ -108,22 +111,22 @@ static void motor_update_value_label(void)
 
 /**
  * @brief  列表按钮事件回调
- * @param  *e ：事件相关参数的集合，它包含了该事件的所有数�?
- * @return �?
+ * @param  *e ：事件相关参数的集合，它包含了该事件的所有数�?
+ * @return �?
  */
 static void list_btn_event_cb(lv_event_t *e)
 {
-    lv_obj_t *list_btn = lv_event_get_target(e);                                   /* 获取触发�?*/
+    lv_obj_t *list_btn = lv_event_get_target(e);                                   /* 获取触发�?*/
 
-    lv_label_set_text(list_label, lv_list_get_btn_text(list, list_btn));           /* 获取按钮文本并显�?*/
+    lv_label_set_text(list_label, lv_list_get_btn_text(list, list_btn));           /* 获取按钮文本并显�?*/
 
-    lv_obj_add_state(list_btn, LV_STATE_FOCUS_KEY);                                /* 添加状态（聚焦�?*/
+    lv_obj_add_state(list_btn, LV_STATE_FOCUS_KEY);                                /* 添加状态（聚焦�?*/
 }
 
 /**
  * @brief  电机控制按钮事件回调
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void motor_btn_event_cb(lv_event_t *e)
 {
@@ -133,7 +136,7 @@ static void motor_btn_event_cb(lv_event_t *e)
 /**
  * @brief  串口显示按钮事件回调
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void uart_btn_event_cb(lv_event_t *e)
 {
@@ -141,9 +144,9 @@ static void uart_btn_event_cb(lv_event_t *e)
 }
 
 /**
- * @brief  返回主界面按钮事件回�?
+ * @brief  返回主界面按钮事件回�?
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void back_to_home_event_cb(lv_event_t *e)
 {
@@ -154,21 +157,21 @@ static void back_to_home_event_cb(lv_event_t *e)
         g_motor_timer = NULL;
     }
 
-    /* 删除UART数据定时�?*/
+    /* 删除UART数据定时�?*/
     if (g_uart_timer != NULL)
     {
         lv_timer_del(g_uart_timer);
         g_uart_timer = NULL;
     }
 
-    /* 删除JY61P数据定时�?*/
+    /* 删除JY61P数据定时�?*/
     if (g_imu_timer != NULL)
     {
         lv_timer_del(g_imu_timer);
         g_imu_timer = NULL;
     }
 
-    /* 清除全局UI对象指针,防止野指�?*/
+    /* 清除全局UI对象指针,防止野指�?*/
     g_uart_data_label = NULL;
     g_uart_status_label = NULL;
     g_imu_yaw_label = NULL;
@@ -179,6 +182,7 @@ static void back_to_home_event_cb(lv_event_t *e)
     g_medical_status_label = NULL;
     g_hour_input = NULL;
     g_minute_input = NULL;
+    g_medical_kb = NULL;
     kb = NULL;
 
     lv_home_screen();
@@ -187,7 +191,7 @@ static void back_to_home_event_cb(lv_event_t *e)
 /**
  * @brief  电机控制主页按钮事件回调
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void motor_btn_home_event_cb(lv_event_t *e)
 {
@@ -197,7 +201,7 @@ static void motor_btn_home_event_cb(lv_event_t *e)
 /**
  * @brief  串口显示主页按钮事件回调
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void uart_btn_home_event_cb(lv_event_t *e)
 {
@@ -205,9 +209,9 @@ static void uart_btn_home_event_cb(lv_event_t *e)
 }
 
 /**
- * @brief  JY61P传感器主页按钮事件回�?
+ * @brief  JY61P传感器主页按钮事件回�?
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void imu_btn_home_event_cb(lv_event_t *e)
 {
@@ -220,16 +224,16 @@ static void medical_btn_home_event_cb(lv_event_t *e)
 }
 
 /**
- * @brief  左电机速度输入框事件回�?
+ * @brief  左电机速度输入框事件回�?
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void left_speed_input_event_cb(lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     lv_obj_t *input = lv_event_get_target(e);
 
-    /* 只在键盘点击确定或输入框失焦时更新数�?*/
+    /* 只在键盘点击确定或输入框失焦时更新数�?*/
     if (code != LV_EVENT_READY && code != LV_EVENT_DEFOCUSED)
     {
         return;
@@ -241,7 +245,7 @@ static void left_speed_input_event_cb(lv_event_t *e)
     {
         int speed = atoi(text);
 
-        /* 限制速度范围-100�?00 */
+        /* 限制速度范围-100�?00 */
         if (speed > 100) speed = 100;
         if (speed < -100) speed = -100;
 
@@ -253,16 +257,16 @@ static void left_speed_input_event_cb(lv_event_t *e)
 }
 
 /**
- * @brief  右电机速度输入框事件回�?
+ * @brief  右电机速度输入框事件回�?
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void right_speed_input_event_cb(lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     lv_obj_t *input = lv_event_get_target(e);
 
-    /* 只在键盘点击确定或输入框失焦时更新数�?*/
+    /* 只在键盘点击确定或输入框失焦时更新数�?*/
     if (code != LV_EVENT_READY && code != LV_EVENT_DEFOCUSED)
     {
         return;
@@ -274,7 +278,7 @@ static void right_speed_input_event_cb(lv_event_t *e)
     {
         int speed = atoi(text);
 
-        /* 限制速度范围-100�?00 */
+        /* 限制速度范围-100�?00 */
         if (speed > 100) speed = 100;
         if (speed < -100) speed = -100;
 
@@ -286,9 +290,9 @@ static void right_speed_input_event_cb(lv_event_t *e)
 }
 
 /**
- * @brief  开始按钮事件回�?
+ * @brief  开始按钮事件回�?
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 
 static void target_yaw_input_event_cb(lv_event_t *e)
@@ -332,7 +336,7 @@ static void start_btn_event_cb(lv_event_t *e)
     lv_event_code_t code = lv_event_get_code(e);
     if (code == LV_EVENT_CLICKED)
     {
-        /* 双重检查防止重复点�?*/
+        /* 双重检查防止重复点�?*/
         if (g_motor_running)
         {
             printf("Motor already running, ignore click\n");
@@ -358,10 +362,10 @@ static void start_btn_event_cb(lv_event_t *e)
 
         if (g_stepmotor_queue != NULL)
         {
-            /* 使用portMAX_DELAY等待队列有空�?确保命令一定发送成�?*/
+            /* 使用portMAX_DELAY等待队列有空�?确保命令一定发送成�?*/
             if (xQueueSend(g_stepmotor_queue, &cmd, portMAX_DELAY) == pdPASS)
             {
-                /* 发送成功，更新按钮状�?*/
+                /* 发送成功，更新按钮状�?*/
                 lv_obj_set_style_bg_color(start_btn, lv_color_hex(0xFF9800), LV_PART_MAIN);
                 lv_obj_add_state(start_btn, LV_STATE_DISABLED);
                 lv_obj_clear_state(stop_btn, LV_STATE_DISABLED);
@@ -369,7 +373,7 @@ static void start_btn_event_cb(lv_event_t *e)
             }
             else
             {
-                /* 发送失败（理论上不会发生），恢复状�?*/
+                /* 发送失败（理论上不会发生），恢复状�?*/
                 g_motor_running = 0;
                 lv_label_set_text(list_label, "Failed to start");
                 printf("Failed to send motor command\n");
@@ -377,7 +381,7 @@ static void start_btn_event_cb(lv_event_t *e)
         }
         else
         {
-            /* 队列为空，恢复状�?*/
+            /* 队列为空，恢复状�?*/
             g_motor_running = 0;
             lv_label_set_text(list_label, "Queue not available");
             printf("Motor queue is NULL\n");
@@ -388,7 +392,7 @@ static void start_btn_event_cb(lv_event_t *e)
 /**
  * @brief  停止按钮事件回调
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void stop_btn_event_cb(lv_event_t *e)
 {
@@ -398,7 +402,7 @@ static void stop_btn_event_cb(lv_event_t *e)
         g_motor_running = 0;
         lv_label_set_text(list_label, "Stopped");
 
-        /* 立即恢复按钮状�?*/
+        /* 立即恢复按钮状�?*/
         lv_obj_set_style_bg_color(start_btn, lv_color_hex(0x4CAF50), LV_PART_MAIN);
         lv_obj_clear_state(start_btn, LV_STATE_DISABLED);
         lv_obj_add_state(stop_btn, LV_STATE_DISABLED);
@@ -414,21 +418,21 @@ static void stop_btn_event_cb(lv_event_t *e)
             printf("Stop command sent to motor task\n");
         }
 
-        /* 使用新的电机驱动接口停止所有电�?*/
+        /* 使用新的电机驱动接口停止所有电�?*/
         stepmotor_stop_all();
     }
 }
 
 /**
  * @brief  电机状态检查定时器回调
- * @param  timer: 定时器句�?
- * @return �?
+ * @param  timer: 定时器句�?
+ * @return �?
  */
 static void motor_status_timer_cb(lv_timer_t *timer)
 {
     uint8_t i;
     
-    /* 安全检�?如果UI对象已被销�?则删除定时器 */
+    /* 安全检�?如果UI对象已被销�?则删除定时器 */
     if (start_btn == NULL || stop_btn == NULL || status_label == NULL)
     {
         if (g_motor_timer != NULL)
@@ -439,8 +443,8 @@ static void motor_status_timer_cb(lv_timer_t *timer)
         return;
     }
 
-    /* 检查是否有任何电机在运�?- 直接使用g_motor_running判断 */
-    for (i = 0; i < 4; i++)  /* 4个电�?*/
+    /* 检查是否有任何电机在运�?- 直接使用g_motor_running判断 */
+    for (i = 0; i < 4; i++)  /* 4个电�?*/
     {
         if (stepmotor_is_running(i))
         {
@@ -463,7 +467,7 @@ static void motor_status_timer_cb(lv_timer_t *timer)
     }
     else
     {
-        /* 软件状态为运行�?*/
+        /* 软件状态为运行�?*/
         lv_obj_add_state(start_btn, LV_STATE_DISABLED);
         lv_obj_clear_state(stop_btn, LV_STATE_DISABLED);
 
@@ -475,9 +479,9 @@ static void motor_status_timer_cb(lv_timer_t *timer)
 }
 
 /**
- * @brief  文本输入框事件回�?
+ * @brief  文本输入框事件回�?
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void textarea_event_cb(lv_event_t *e)
 {
@@ -500,7 +504,7 @@ static void textarea_event_cb(lv_event_t *e)
 /**
  * @brief  键盘事件回调
  * @param  *e: 事件参数
- * @return �?
+ * @return �?
  */
 static void keyboard_event_cb(lv_event_t *e)
 {
@@ -522,13 +526,56 @@ static void keyboard_event_cb(lv_event_t *e)
 }
 
 /**
+ * @brief  医疗提醒键盘事件回调（独立）
+ * @param  *e: 事件参数
+ * @return 无
+ */
+static void medical_keyboard_event_cb(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *kb = lv_event_get_target(e);
+
+    if (code == LV_EVENT_READY || code == LV_EVENT_CANCEL)
+    {
+        lv_obj_add_flag(kb, LV_OBJ_FLAG_HIDDEN);
+
+        lv_obj_t *ta = lv_keyboard_get_textarea(kb);
+        if (ta != NULL)
+        {
+            lv_obj_clear_state(ta, LV_STATE_FOCUSED);
+        }
+    }
+}
+
+/**
+ * @brief  医疗提醒输入框事件回调（独立）
+ * @param  *e: 事件参数
+ * @return 无
+ */
+static void medical_textarea_event_cb(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *ta = lv_event_get_target(e);
+
+    if (code == LV_EVENT_FOCUSED)
+    {
+        lv_keyboard_set_textarea(g_medical_kb, ta);
+        lv_obj_clear_flag(g_medical_kb, LV_OBJ_FLAG_HIDDEN);
+    }
+    else if (code == LV_EVENT_DEFOCUSED)
+    {
+        lv_obj_add_flag(g_medical_kb, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+/**
  * @brief  电机控制界面
- * @param  �?
- * @return �?
+ * @param  �?
+ * @return �?
  */
 static void lv_motor_control(void)
 {
-    /* 清除当前屏幕的所有对�?- 确保干净切换 */
+    /* 清除当前屏幕的所有对�?- 确保干净切换 */
     lv_obj_clean(lv_scr_act());
     
     /* 根据屏幕大小设置字体 */
@@ -553,7 +600,7 @@ static void lv_motor_control(void)
     lv_obj_set_style_border_width(bg, 0, 0);
     lv_obj_set_style_radius(bg, 0, 0);
     
-    /* 创建顶部标题�?- 现代化设�?*/
+    /* 创建顶部标题�?- 现代化设�?*/
     lv_obj_t *header = lv_obj_create(lv_scr_act());
     lv_obj_set_size(header, LV_HOR_RES, 65);
     lv_obj_align(header, LV_ALIGN_TOP_MID, 0, 0);
@@ -601,7 +648,7 @@ static void lv_motor_control(void)
     lv_obj_set_style_border_width(status_indicator, 2, 0);
     lv_obj_set_style_border_color(status_indicator, lv_color_hex(0xffffff), 0);
 
-    /* 创建主控制面板容�?*/
+    /* 创建主控制面板容�?*/
     lv_obj_t *main_panel = lv_obj_create(lv_scr_act());
     lv_obj_set_width(main_panel, scr_act_width() - 30);
     lv_obj_set_height(main_panel, scr_act_height() - 100);
@@ -626,21 +673,21 @@ static void lv_motor_control(void)
     lv_obj_set_style_radius(left_card, 15, 0);
     lv_obj_set_style_pad_all(left_card, 12, 0);
     
-    /* 左电机动车图�?*/
+    /* 左电机动车图�?*/
     lv_obj_t *left_icon = lv_label_create(left_card);
     lv_label_set_text(left_icon, LV_SYMBOL_GPS);
     lv_obj_set_style_text_font(left_icon, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(left_icon, lv_color_hex(0x4ecca3), 0);
     lv_obj_align(left_icon, LV_ALIGN_TOP_LEFT, 5, 5);
     
-    /* 左电机标�?*/
+    /* 左电机标�?*/
     left_speed_label = lv_label_create(left_card);
     lv_label_set_text(left_speed_label, "Left Motor");
     lv_obj_align(left_speed_label, LV_ALIGN_TOP_LEFT, 35, 8);
     lv_obj_set_style_text_font(left_speed_label, font, 0);
     lv_obj_set_style_text_color(left_speed_label, lv_color_hex(0x4ecca3), 0);
 
-    /* 左电机速度输入�?*/
+    /* 左电机速度输入�?*/
     left_speed_input = lv_textarea_create(left_card);
     lv_textarea_set_text(left_speed_input, "5");
     lv_textarea_set_accepted_chars(left_speed_input, "-0123456789");
@@ -671,21 +718,21 @@ static void lv_motor_control(void)
     lv_obj_set_style_radius(right_card, 15, 0);
     lv_obj_set_style_pad_all(right_card, 12, 0);
     
-    /* 右电机动车图�?*/
+    /* 右电机动车图�?*/
     lv_obj_t *right_icon = lv_label_create(right_card);
     lv_label_set_text(right_icon, LV_SYMBOL_GPS);
     lv_obj_set_style_text_font(right_icon, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(right_icon, lv_color_hex(0xe94560), 0);
     lv_obj_align(right_icon, LV_ALIGN_TOP_LEFT, 5, 5);
     
-    /* 右电机标�?*/
+    /* 右电机标�?*/
     right_speed_label = lv_label_create(right_card);
     lv_label_set_text(right_speed_label, "Right Motor");
     lv_obj_align(right_speed_label, LV_ALIGN_TOP_LEFT, 35, 8);
     lv_obj_set_style_text_font(right_speed_label, font, 0);
     lv_obj_set_style_text_color(right_speed_label, lv_color_hex(0xe94560), 0);
 
-    /* 右电机速度输入�?*/
+    /* 右电机速度输入�?*/
     right_speed_input = lv_textarea_create(right_card);
     lv_textarea_set_text(right_speed_input, "5");
     lv_textarea_set_accepted_chars(right_speed_input, "-0123456789");
@@ -749,7 +796,7 @@ static void lv_motor_control(void)
     lv_obj_add_event_cb(target_yaw_input, target_yaw_input_event_cb, LV_EVENT_DEFOCUSED, NULL);
     lv_obj_add_event_cb(target_yaw_input, textarea_event_cb, LV_EVENT_FOCUSED, NULL);
 
-    /* 状态显示卡�?*/
+    /* 状态显示卡�?*/
     lv_obj_t *status_card = lv_obj_create(main_panel);
     lv_obj_set_size(status_card, lv_pct(95), 50);
     lv_obj_align(status_card, LV_ALIGN_TOP_MID, 0, 240);
@@ -759,7 +806,7 @@ static void lv_motor_control(void)
     lv_obj_set_style_radius(status_card, 12, 0);
     lv_obj_set_style_pad_all(status_card, 8, 0);
     
-    /* 状态标�?*/
+    /* 状态标�?*/
     lv_obj_t *status_label = lv_label_create(status_card);
     lv_label_set_text(status_label, "* Listening...");
     lv_obj_align(status_label, LV_ALIGN_LEFT_MID, 30, 0);
@@ -774,13 +821,13 @@ static void lv_motor_control(void)
     lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_NUMBER);
     lv_obj_add_event_cb(kb, keyboard_event_cb, LV_EVENT_ALL, NULL);
 
-    /* 创建定时器检查电机状�?*/
+    /* 创建定时器检查电机状�?*/
     if (g_motor_timer == NULL)
     {
         g_motor_timer = lv_timer_create(motor_status_timer_cb, 500, NULL);
     }
 
-    /* 开始按�?- 现代化设�?*/
+    /* 开始按�?- 现代化设�?*/
     start_btn = lv_btn_create(main_panel);
     lv_obj_set_size(start_btn, lv_pct(42), 65);
     lv_obj_align(start_btn, LV_ALIGN_BOTTOM_LEFT, 5, -10);
@@ -799,7 +846,7 @@ static void lv_motor_control(void)
     lv_obj_center(start_label);
     lv_obj_add_event_cb(start_btn, start_btn_event_cb, LV_EVENT_CLICKED, NULL);
 
-    /* 停止按钮 - 现代化设�?*/
+    /* 停止按钮 - 现代化设�?*/
     stop_btn = lv_btn_create(main_panel);
     lv_obj_set_size(stop_btn, lv_pct(42), 65);
     lv_obj_align(stop_btn, LV_ALIGN_BOTTOM_RIGHT, -5, -10);
@@ -820,13 +867,13 @@ static void lv_motor_control(void)
 }
 
 /**
- * @brief  LVGL主界�?- 包含两个按钮进入子界�?
- * @param  �?
- * @return �?
+ * @brief  LVGL主界�?- 包含两个按钮进入子界�?
+ * @param  �?
+ * @return �?
  */
 static void lv_home_screen(void)
 {
-    /* 清除当前屏幕的所有对�?- 确保干净切换 */
+    /* 清除当前屏幕的所有对�?- 确保干净切换 */
     lv_obj_clean(lv_scr_act());
     
     lv_obj_t *scr = lv_scr_act();
@@ -849,7 +896,7 @@ static void lv_home_screen(void)
     lv_obj_set_style_border_width(top_bar, 0, 0);
     lv_obj_set_style_radius(top_bar, 0, 0);
     
-    /* 顶部装饰�?*/
+    /* 顶部装饰�?*/
     lv_obj_t *accent_line = lv_obj_create(scr);
     lv_obj_set_size(accent_line, LV_HOR_RES, 3);
     lv_obj_align(accent_line, LV_ALIGN_TOP_MID, 0, 74);
@@ -857,7 +904,7 @@ static void lv_home_screen(void)
     lv_obj_set_style_border_width(accent_line, 0, 0);
     lv_obj_set_style_radius(accent_line, 0, 0);
     
-    /* 创建标题 - 带阴影效�?*/
+    /* 创建标题 - 带阴影效�?*/
     lv_obj_t *title_label = lv_label_create(scr);
     lv_label_set_text(title_label, "Robot Control");
     lv_obj_set_style_text_font(title_label, title_font, 0);
@@ -865,14 +912,14 @@ static void lv_home_screen(void)
     lv_obj_align(title_label, LV_ALIGN_TOP_MID, 0, 12);
     lv_obj_set_style_text_opa(title_label, LV_OPA_100, 0);
     
-    /* 副标�?*/
+    /* 副标�?*/
     lv_obj_t *subtitle_label = lv_label_create(scr);
     lv_label_set_text(subtitle_label, "Drive, sensor and serial tools");
     lv_obj_set_style_text_font(subtitle_label, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(subtitle_label, lv_color_hex(0x9ca3af), 0);
     lv_obj_align(subtitle_label, LV_ALIGN_TOP_MID, 0, 43);
     
-    /* 创建电机控制按钮 - 现代化卡片设�?*/
+    /* 创建电机控制按钮 - 现代化卡片设�?*/
     lv_obj_t *motor_card = lv_obj_create(scr);
     lv_obj_set_size(motor_card, 300, 86);
     lv_obj_align(motor_card, LV_ALIGN_TOP_MID, 0, 96);
@@ -908,7 +955,7 @@ static void lv_home_screen(void)
     lv_obj_set_style_text_color(motor_desc, lv_color_hex(0x9ca3af), 0);
     lv_obj_align(motor_desc, LV_ALIGN_LEFT_MID, 58, 15);
     
-    /* 右侧箭头指示�?*/
+    /* 右侧箭头指示�?*/
     lv_obj_t *motor_arrow = lv_label_create(motor_card);
     lv_label_set_text(motor_arrow, LV_SYMBOL_RIGHT);
     lv_obj_set_style_text_font(motor_arrow, &lv_font_montserrat_24, 0);
@@ -919,7 +966,7 @@ static void lv_home_screen(void)
     lv_obj_add_flag(motor_card, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(motor_card, motor_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
     
-    /* 创建JY61P传感器按�?- 现代化卡片设�?*/
+    /* 创建JY61P传感器按�?- 现代化卡片设�?*/
     lv_obj_t *imu_card = lv_obj_create(scr);
     lv_obj_set_size(imu_card, 300, 86);
     lv_obj_align(imu_card, LV_ALIGN_TOP_MID, 0, 194);
@@ -955,7 +1002,7 @@ static void lv_home_screen(void)
     lv_obj_set_style_text_color(imu_desc, lv_color_hex(0x9ca3af), 0);
     lv_obj_align(imu_desc, LV_ALIGN_LEFT_MID, 58, 15);
     
-    /* 右侧箭头指示�?*/
+    /* 右侧箭头指示�?*/
     lv_obj_t *imu_arrow = lv_label_create(imu_card);
     lv_label_set_text(imu_arrow, LV_SYMBOL_RIGHT);
     lv_obj_set_style_text_font(imu_arrow, &lv_font_montserrat_24, 0);
@@ -966,7 +1013,7 @@ static void lv_home_screen(void)
     lv_obj_add_flag(imu_card, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(imu_card, imu_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
 
-    /* 创建串口显示按钮 - 现代化卡片设�?*/
+    /* 创建串口显示按钮 - 现代化卡片设�?*/
     lv_obj_t *uart_card = lv_obj_create(scr);
     lv_obj_set_size(uart_card, 300, 86);
     lv_obj_align(uart_card, LV_ALIGN_TOP_MID, 0, 292);
@@ -1002,7 +1049,7 @@ static void lv_home_screen(void)
     lv_obj_set_style_text_color(uart_desc, lv_color_hex(0x9ca3af), 0);
     lv_obj_align(uart_desc, LV_ALIGN_LEFT_MID, 58, 15);
 
-    /* 右侧箭头指示�?*/
+    /* 右侧箭头指示�?*/
     lv_obj_t *uart_arrow = lv_label_create(uart_card);
     lv_label_set_text(uart_arrow, LV_SYMBOL_RIGHT);
     lv_obj_set_style_text_font(uart_arrow, &lv_font_montserrat_24, 0);
@@ -1058,7 +1105,12 @@ static void lv_home_screen(void)
 
 
 
-static void medical_hour_input_event_cb(lv_event_t *e)
+/**
+ * @brief  小时输入框事件回调
+ * @param  *e: 事件参数
+ * @return 无
+ */
+static void hour_input_event_cb(lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     lv_obj_t *input = lv_event_get_target(e);
@@ -1068,22 +1120,39 @@ static void medical_hour_input_event_cb(lv_event_t *e)
         return;
     }
 
-    int hours = atoi(lv_textarea_get_text(input));
-    if (hours < 0) hours = 0;
-    if (hours > 23) hours = 23;
-    g_reminder_hours = (int8_t)hours;
+    const char *text = lv_textarea_get_text(input);
 
-    char buf[8];
-    snprintf(buf, sizeof(buf), "%d", g_reminder_hours);
-    lv_textarea_set_text(input, buf);
-
-    if (g_medical_status_label != NULL)
+    if (text != NULL && strlen(text) > 0)
     {
-        lv_label_set_text(g_medical_status_label, "Reminder time updated");
+        int hours = atoi(text);
+        if (hours > 23) hours = 23;
+        if (hours < 0) hours = 0;
+        g_reminder_hours = hours;
+
+        // 将限幅后的值写回输入框显示
+        char buf[10];
+        snprintf(buf, sizeof(buf), "%d", g_reminder_hours);
+        lv_textarea_set_text(input, buf);
+
+        // 发送到队列
+        MedicalReminderData_t data;
+        data.hours = g_reminder_hours;
+        data.minutes = g_reminder_minutes;
+        data.command = 1; // 设置提醒时间
+        if (g_medical_reminder_queue != NULL)
+        {
+            xQueueSend(g_medical_reminder_queue, &data, pdMS_TO_TICKS(100));
+            
+        }
     }
 }
 
-static void medical_minute_input_event_cb(lv_event_t *e)
+/**
+ * @brief  分钟输入框事件回调
+ * @param  *e: 事件参数
+ * @return 无
+ */
+static void minute_input_event_cb(lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     lv_obj_t *input = lv_event_get_target(e);
@@ -1093,95 +1162,177 @@ static void medical_minute_input_event_cb(lv_event_t *e)
         return;
     }
 
-    int minutes = atoi(lv_textarea_get_text(input));
-    if (minutes < 0) minutes = 0;
-    if (minutes > 59) minutes = 59;
-    g_reminder_minutes = (int8_t)minutes;
+    const char *text = lv_textarea_get_text(input);
 
-    char buf[8];
-    snprintf(buf, sizeof(buf), "%d", g_reminder_minutes);
-    lv_textarea_set_text(input, buf);
-
-    if (g_medical_status_label != NULL)
+    if (text != NULL && strlen(text) > 0)
     {
-        lv_label_set_text(g_medical_status_label, "Reminder time updated");
+        int minutes = atoi(text);
+        if (minutes > 59) minutes = 59;
+        if (minutes < 0) minutes = 0;
+        g_reminder_minutes = minutes;
+
+        // 将限幅后的值写回输入框显示
+        char buf[10];
+        snprintf(buf, sizeof(buf), "%d", g_reminder_minutes);
+        lv_textarea_set_text(input, buf);
+
+        // 发送到队列
+        MedicalReminderData_t data;
+        data.hours = g_reminder_hours;
+        data.minutes = g_reminder_minutes;
+        data.command = 1; // 设置提醒时间
+        if (g_medical_reminder_queue != NULL)
+        {
+            xQueueSend(g_medical_reminder_queue, &data, pdMS_TO_TICKS(100));
+            
+        }
     }
 }
 
+/**
+ * @brief  启动录音按钮事件回调
+ * @param  *e: 事件参数
+ * @return 无
+ */
 static void start_record_btn_event_cb(lv_event_t *e)
 {
-    (void)e;
-    voice_on();
-
+    // 更新界面状态
     if (g_medical_status_label != NULL)
     {
-        lv_label_set_text(g_medical_status_label, "Recording started");
+        lv_label_set_text(g_medical_status_label, "* Recording started");
     }
+
+    // 发送到队列（只发命令，不执行硬件操作）
+    MedicalReminderData_t data;
+    data.hours = 0;
+    data.minutes = 0;
+    data.command = 2; // 启动录音
+    
+    if (g_medical_reminder_queue != NULL)
+        {
+            
+            xQueueSend(g_medical_reminder_queue, &data, pdMS_TO_TICKS(100));
+        }
 }
 
+/**
+ * @brief  停止录音按钮事件回调
+ * @param  *e: 事件参数
+ * @return 无
+ */
 static void stop_record_btn_event_cb(lv_event_t *e)
 {
-    (void)e;
-    voice_off();
-
+    // 更新界面状态
     if (g_medical_status_label != NULL)
     {
-        lv_label_set_text(g_medical_status_label, "Recording stopped");
+        lv_label_set_text(g_medical_status_label, "* Recording stopped");
+    }
+
+    // 发送到队列（只发命令，不执行硬件操作）
+    MedicalReminderData_t data;
+    data.hours = 0;
+    data.minutes = 0;
+    data.command = 3; // 停止录音
+    if (g_medical_reminder_queue != NULL)
+    {
+        xQueueSend(g_medical_reminder_queue, &data, pdMS_TO_TICKS(100));
     }
 }
 
-static void reset_medical_btn_event_cb(lv_event_t *e)
+/**
+ * @brief  清零按钮事件回调
+ * @param  *e: 事件参数
+ * @return 无
+ */
+static void reset_btn_event_cb(lv_event_t *e)
 {
-    (void)e;
+    /* 清空队列 */
+    if (g_medical_reminder_queue != NULL)
+    {
+        xQueueReset(g_medical_reminder_queue);
+    }
+    
+    /* 重置全局变量 */
     g_reminder_hours = 0;
     g_reminder_minutes = 0;
-    voice_off();
-
+    
+    /* 更新界面显示 */
     if (g_hour_input != NULL)
     {
         lv_textarea_set_text(g_hour_input, "0");
     }
-
     if (g_minute_input != NULL)
     {
         lv_textarea_set_text(g_minute_input, "0");
     }
-
     if (g_medical_status_label != NULL)
     {
         lv_label_set_text(g_medical_status_label, "Ready");
     }
 }
 
+/**
+ * @brief  Medical Reminder 数据定时器回调函数
+ * @param  timer: LVGL定时器对象
+ * @return 无
+ */
+static void medical_data_timer_cb(lv_timer_t *timer)
+{
+    if (g_medical_status_label == NULL)
+    {
+        if (g_medical_timer != NULL)
+        {
+            lv_timer_del(g_medical_timer);
+            g_medical_timer = NULL;
+        }
+        return;
+    }
+}
+
+
+/**
+ * @brief  Medical Reminder 界面
+ * @param  无
+ * @return 无
+ */
 void lv_medical_reminder(void)
 {
+    /* 清除当前屏幕的所有对象 - 确保干净切换 */
     lv_obj_clean(lv_scr_act());
-    kb = NULL;
 
     lv_obj_t *scr = lv_scr_act();
     const lv_font_t *font = &lv_font_montserrat_16;
 
+    /* 创建深色背景 */
     lv_obj_t *bg = lv_obj_create(scr);
     lv_obj_set_size(bg, LV_HOR_RES, LV_VER_RES);
     lv_obj_align(bg, LV_ALIGN_CENTER, 0, 0);
-    lv_obj_set_style_bg_color(bg, lv_color_hex(0x111827), 0);
+    lv_obj_set_style_bg_color(bg, lv_color_hex(0x0a0e27), 0);
     lv_obj_set_style_border_width(bg, 0, 0);
     lv_obj_set_style_radius(bg, 0, 0);
 
+    /* 创建顶部标题栏 */
     lv_obj_t *header = lv_obj_create(scr);
     lv_obj_set_size(header, LV_HOR_RES, 70);
     lv_obj_align(header, LV_ALIGN_TOP_MID, 0, 0);
-    lv_obj_set_style_bg_color(header, lv_color_hex(0x1f2937), 0);
+    lv_obj_set_style_bg_color(header, lv_color_hex(0x16213e), 0);
+    lv_obj_set_style_bg_opa(header, 240, 0);
     lv_obj_set_style_border_width(header, 0, 0);
     lv_obj_set_style_radius(header, 0, 0);
+    lv_obj_set_style_shadow_width(header, 12, 0);
+    lv_obj_set_style_shadow_color(header, lv_color_hex(0x0f3460), 0);
+    lv_obj_set_style_shadow_opa(header, 150, 0);
 
+    /* 返回按钮 */
     lv_obj_t *back_btn = lv_btn_create(header);
     lv_obj_set_size(back_btn, 50, 50);
     lv_obj_align(back_btn, LV_ALIGN_LEFT_MID, 15, 0);
-    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x4b5563), LV_STATE_PRESSED);
-    lv_obj_set_style_radius(back_btn, 8, 0);
-    lv_obj_add_event_cb(back_btn, back_to_home_event_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x3db892), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(back_btn, 25, 0);
+    lv_obj_set_style_shadow_width(back_btn, 8, 0);
+    lv_obj_set_style_shadow_color(back_btn, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_shadow_opa(back_btn, LV_OPA_50, 0);
 
     lv_obj_t *back_icon = lv_label_create(back_btn);
     lv_label_set_text(back_icon, LV_SYMBOL_LEFT);
@@ -1189,138 +1340,219 @@ void lv_medical_reminder(void)
     lv_obj_set_style_text_color(back_icon, lv_color_hex(0xffffff), 0);
     lv_obj_center(back_icon);
 
+    lv_obj_add_event_cb(back_btn, back_to_home_event_cb, LV_EVENT_CLICKED, NULL);
+
+    /* 标题 */
     lv_obj_t *title_label = lv_label_create(header);
-    lv_label_set_text(title_label, "Medical Voice");
+    lv_label_set_text(title_label, "Medical Reminder");
     lv_obj_set_style_text_font(title_label, &lv_font_montserrat_22, 0);
-    lv_obj_set_style_text_color(title_label, lv_color_hex(0xf9fafb), 0);
+    lv_obj_set_style_text_color(title_label, lv_color_hex(0xffffff), 0);
     lv_obj_align(title_label, LV_ALIGN_CENTER, 0, 0);
 
+    /* 状态容器 */
     lv_obj_t *status_container = lv_obj_create(scr);
-    lv_obj_set_size(status_container, LV_HOR_RES - 30, 54);
-    lv_obj_align(status_container, LV_ALIGN_TOP_MID, 0, 84);
-    lv_obj_set_style_bg_color(status_container, lv_color_hex(0x1f2937), 0);
-    lv_obj_set_style_border_width(status_container, 1, 0);
-    lv_obj_set_style_border_color(status_container, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_radius(status_container, 8, 0);
-    lv_obj_clear_flag(status_container, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_size(status_container, scr_act_width() - 30, 55);
+    lv_obj_align(status_container, LV_ALIGN_TOP_MID, 0, 80);
+    lv_obj_set_style_bg_color(status_container, lv_color_hex(0x1a1a2e), 0);
+    lv_obj_set_style_border_width(status_container, 2, 0);
+    lv_obj_set_style_border_color(status_container, lv_color_hex(0x0f3460), 0);
+    lv_obj_set_style_radius(status_container, 12, 0);
+    lv_obj_set_style_pad_all(status_container, 10, 0);
+    lv_obj_set_style_shadow_width(status_container, 8, 0);
+    lv_obj_set_style_shadow_color(status_container, lv_color_hex(0x000000), 0);
+    lv_obj_set_style_shadow_opa(status_container, LV_OPA_30, 0);
 
+    /* 状态指示灯 */
+    lv_obj_t *status_led = lv_obj_create(status_container);
+    lv_obj_set_size(status_led, 10, 10);
+    lv_obj_align(status_led, LV_ALIGN_LEFT_MID, 10, 0);
+    lv_obj_set_style_bg_color(status_led, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_radius(status_led, 5, 0);
+    lv_obj_set_style_border_width(status_led, 2, 0);
+    lv_obj_set_style_border_color(status_led, lv_color_hex(0xffffff), 0);
+
+    /* 状态标签 */
     g_medical_status_label = lv_label_create(status_container);
-    lv_label_set_text(g_medical_status_label, "Ready");
+    lv_label_set_text(g_medical_status_label, "* Ready");
+    lv_obj_align(g_medical_status_label, LV_ALIGN_LEFT_MID, 30, 0);
     lv_obj_set_style_text_font(g_medical_status_label, font, 0);
-    lv_obj_set_style_text_color(g_medical_status_label, lv_color_hex(0x22c55e), 0);
-    lv_obj_align(g_medical_status_label, LV_ALIGN_LEFT_MID, 16, 0);
+    lv_obj_set_style_text_color(g_medical_status_label, lv_color_hex(0x4ecca3), 0);
 
-    lv_obj_t *record_card = lv_obj_create(scr);
-    lv_obj_set_size(record_card, LV_HOR_RES - 30, 136);
-    lv_obj_align(record_card, LV_ALIGN_TOP_MID, 0, 146);
-    lv_obj_set_style_bg_color(record_card, lv_color_hex(0x1f2937), 0);
-    lv_obj_set_style_border_width(record_card, 1, 0);
-    lv_obj_set_style_border_color(record_card, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_radius(record_card, 8, 0);
-    lv_obj_clear_flag(record_card, LV_OBJ_FLAG_SCROLLABLE);
+    /* 创建主控制面板容器 */
+    lv_obj_t *main_panel = lv_obj_create(scr);
+    lv_obj_set_width(main_panel, scr_act_width() - 30);
+    lv_obj_set_height(main_panel, scr_act_height() - 180);
+    lv_obj_align(main_panel, LV_ALIGN_TOP_MID, 0, 145);
+    lv_obj_set_style_bg_color(main_panel, lv_color_hex(0x0d1117), 0);
+    lv_obj_set_style_bg_opa(main_panel, LV_OPA_90, 0);
+    lv_obj_set_style_border_width(main_panel, 2, 0);
+    lv_obj_set_style_border_color(main_panel, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_radius(main_panel, 15, 0);
+    lv_obj_set_style_pad_all(main_panel, 20, 0);
+    lv_obj_set_style_shadow_width(main_panel, 15, 0);
+    lv_obj_set_style_shadow_color(main_panel, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_shadow_opa(main_panel, LV_OPA_20, 0);
 
+    /* 录音控制卡片 */
+    lv_obj_t *record_card = lv_obj_create(main_panel);
+    lv_obj_set_size(record_card, lv_pct(95), 140);
+    lv_obj_align(record_card, LV_ALIGN_TOP_MID, 0, 10);
+    lv_obj_set_style_bg_color(record_card, lv_color_hex(0x1a1a2e), 0);
+    lv_obj_set_style_border_width(record_card, 2, 0);
+    lv_obj_set_style_border_color(record_card, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_radius(record_card, 15, 0);
+    lv_obj_set_style_pad_all(record_card, 15, 0);
+
+    /* 录音控制标题 */
     lv_obj_t *record_title = lv_label_create(record_card);
     lv_label_set_text(record_title, "Voice Recording");
-    lv_obj_set_style_text_font(record_title, &lv_font_montserrat_16, 0);
-    lv_obj_set_style_text_color(record_title, lv_color_hex(0xf9fafb), 0);
-    lv_obj_align(record_title, LV_ALIGN_TOP_LEFT, 12, 12);
+    lv_obj_align(record_title, LV_ALIGN_TOP_LEFT, 15, 10);
+    lv_obj_set_style_text_font(record_title, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(record_title, lv_color_hex(0x4ecca3), 0);
 
+    /* 启动录音按钮 */
     lv_obj_t *start_record_btn = lv_btn_create(record_card);
-    lv_obj_set_size(start_record_btn, 118, 42);
-    lv_obj_align(start_record_btn, LV_ALIGN_BOTTOM_LEFT, 14, -14);
-    lv_obj_set_style_bg_color(start_record_btn, lv_color_hex(0x22c55e), 0);
-    lv_obj_set_style_radius(start_record_btn, 8, 0);
-    lv_obj_add_event_cb(start_record_btn, start_record_btn_event_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_size(start_record_btn, lv_pct(45), 50);
+    lv_obj_align(start_record_btn, LV_ALIGN_BOTTOM_LEFT, 10, -10);
+    lv_obj_set_style_bg_color(start_record_btn, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_bg_color(start_record_btn, lv_color_hex(0x3db892), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(start_record_btn, 12, 0);
+    lv_obj_set_style_shadow_width(start_record_btn, 8, 0);
+    lv_obj_set_style_shadow_color(start_record_btn, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_shadow_opa(start_record_btn, LV_OPA_40, 0);
 
     lv_obj_t *start_record_label = lv_label_create(start_record_btn);
-    lv_label_set_text(start_record_label, "Start");
+    lv_label_set_text(start_record_label, LV_SYMBOL_VOLUME_MAX " Start Record");
     lv_obj_set_style_text_font(start_record_label, font, 0);
     lv_obj_set_style_text_color(start_record_label, lv_color_hex(0xffffff), 0);
     lv_obj_center(start_record_label);
+    lv_obj_add_event_cb(start_record_btn, start_record_btn_event_cb, LV_EVENT_CLICKED, NULL);
 
+    /* 停止录音按钮 */
     lv_obj_t *stop_record_btn = lv_btn_create(record_card);
-    lv_obj_set_size(stop_record_btn, 118, 42);
-    lv_obj_align(stop_record_btn, LV_ALIGN_BOTTOM_RIGHT, -14, -14);
-    lv_obj_set_style_bg_color(stop_record_btn, lv_color_hex(0xef4444), 0);
-    lv_obj_set_style_radius(stop_record_btn, 8, 0);
-    lv_obj_add_event_cb(stop_record_btn, stop_record_btn_event_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_size(stop_record_btn, lv_pct(45), 50);
+    lv_obj_align(stop_record_btn, LV_ALIGN_BOTTOM_RIGHT, -10, -10);
+    lv_obj_set_style_bg_color(stop_record_btn, lv_color_hex(0xe94560), 0);
+    lv_obj_set_style_bg_color(stop_record_btn, lv_color_hex(0xd63d56), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(stop_record_btn, 12, 0);
+    lv_obj_set_style_shadow_width(stop_record_btn, 8, 0);
+    lv_obj_set_style_shadow_color(stop_record_btn, lv_color_hex(0xe94560), 0);
+    lv_obj_set_style_shadow_opa(stop_record_btn, LV_OPA_40, 0);
 
     lv_obj_t *stop_record_label = lv_label_create(stop_record_btn);
-    lv_label_set_text(stop_record_label, "Stop");
+    lv_label_set_text(stop_record_label, LV_SYMBOL_STOP " Stop Record");
     lv_obj_set_style_text_font(stop_record_label, font, 0);
     lv_obj_set_style_text_color(stop_record_label, lv_color_hex(0xffffff), 0);
     lv_obj_center(stop_record_label);
+    lv_obj_add_event_cb(stop_record_btn, stop_record_btn_event_cb, LV_EVENT_CLICKED, NULL);
 
-    lv_obj_t *reminder_card = lv_obj_create(scr);
-    lv_obj_set_size(reminder_card, LV_HOR_RES - 30, 142);
-    lv_obj_align(reminder_card, LV_ALIGN_TOP_MID, 0, 296);
-    lv_obj_set_style_bg_color(reminder_card, lv_color_hex(0x1f2937), 0);
-    lv_obj_set_style_border_width(reminder_card, 1, 0);
-    lv_obj_set_style_border_color(reminder_card, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_radius(reminder_card, 8, 0);
-    lv_obj_clear_flag(reminder_card, LV_OBJ_FLAG_SCROLLABLE);
+    /* 提醒时间设置卡片 */
+    lv_obj_t *reminder_card = lv_obj_create(main_panel);
+    lv_obj_set_size(reminder_card, lv_pct(95), 180);
+    lv_obj_align(reminder_card, LV_ALIGN_TOP_MID, 0, 170);
+    lv_obj_set_style_bg_color(reminder_card, lv_color_hex(0x1a1a2e), 0);
+    lv_obj_set_style_border_width(reminder_card, 2, 0);
+    lv_obj_set_style_border_color(reminder_card, lv_color_hex(0xff9800), 0);
+    lv_obj_set_style_radius(reminder_card, 15, 0);
+    lv_obj_set_style_pad_all(reminder_card, 15, 0);
 
+    /* 提醒时间标题 */
     lv_obj_t *reminder_title = lv_label_create(reminder_card);
     lv_label_set_text(reminder_title, "Reminder Time");
+    lv_obj_align(reminder_title, LV_ALIGN_TOP_LEFT, 15, 10);
     lv_obj_set_style_text_font(reminder_title, &lv_font_montserrat_18, 0);
-    lv_obj_set_style_text_color(reminder_title, lv_color_hex(0xf9fafb), 0);
-    lv_obj_align(reminder_title, LV_ALIGN_TOP_LEFT, 12, 8);
+    lv_obj_set_style_text_color(reminder_title, lv_color_hex(0xff9800), 0);
 
+    /* 小时输入框 */
     lv_obj_t *hour_label = lv_label_create(reminder_card);
-    lv_label_set_text(hour_label, "Hour");
+    lv_label_set_text(hour_label, "Hours:");
+    lv_obj_align(hour_label, LV_ALIGN_LEFT_MID, 15, -5);
     lv_obj_set_style_text_font(hour_label, font, 0);
-    lv_obj_set_style_text_color(hour_label, lv_color_hex(0xd1d5db), 0);
-    lv_obj_align(hour_label, LV_ALIGN_TOP_LEFT, 16, 48);
+    lv_obj_set_style_text_color(hour_label, lv_color_hex(0xffffff), 0);
 
     g_hour_input = lv_textarea_create(reminder_card);
+    char hour_buf[10];
+    snprintf(hour_buf, sizeof(hour_buf), "%d", g_reminder_hours);
+    lv_textarea_set_text(g_hour_input, hour_buf);
     lv_textarea_set_accepted_chars(g_hour_input, "0123456789");
     lv_textarea_set_one_line(g_hour_input, true);
-    lv_obj_set_size(g_hour_input, 74, 44);
-    lv_obj_align(g_hour_input, LV_ALIGN_TOP_LEFT, 70, 42);
-    lv_textarea_set_text(g_hour_input, "0");
-    lv_obj_add_event_cb(g_hour_input, medical_hour_input_event_cb, LV_EVENT_READY, NULL);
-    lv_obj_add_event_cb(g_hour_input, medical_hour_input_event_cb, LV_EVENT_DEFOCUSED, NULL);
-    lv_obj_add_event_cb(g_hour_input, textarea_event_cb, LV_EVENT_FOCUSED, NULL);
-    lv_obj_add_event_cb(g_hour_input, textarea_event_cb, LV_EVENT_DEFOCUSED, NULL);
+    lv_textarea_set_placeholder_text(g_hour_input, "0-23");
+    lv_obj_set_width(g_hour_input, 90);
+    lv_obj_set_height(g_hour_input, 50);
+    lv_obj_align(g_hour_input, LV_ALIGN_LEFT_MID, 85, -5);
+    lv_obj_set_style_text_font(g_hour_input, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(g_hour_input, lv_color_hex(0xffffff), 0);
+    lv_obj_set_style_bg_color(g_hour_input, lv_color_hex(0x16213e), 0);
+    lv_obj_set_style_border_width(g_hour_input, 2, 0);
+    lv_obj_set_style_border_color(g_hour_input, lv_color_hex(0xff9800), 0);
+    lv_obj_set_style_radius(g_hour_input, 10, 0);
+    lv_obj_set_style_pad_ver(g_hour_input, 8, 0);
+    lv_obj_set_style_pad_hor(g_hour_input, 10, 0);
+    lv_obj_add_event_cb(g_hour_input, hour_input_event_cb, LV_EVENT_READY, NULL);
+    lv_obj_add_event_cb(g_hour_input, hour_input_event_cb, LV_EVENT_DEFOCUSED, NULL);
+    lv_obj_add_event_cb(g_hour_input, medical_textarea_event_cb, LV_EVENT_FOCUSED, NULL);
+    lv_obj_add_event_cb(g_hour_input, medical_textarea_event_cb, LV_EVENT_DEFOCUSED, NULL);
 
+    /* 分钟输入框 */
     lv_obj_t *minute_label = lv_label_create(reminder_card);
-    lv_label_set_text(minute_label, "Min");
+    lv_label_set_text(minute_label, "Minutes:");
+    lv_obj_align(minute_label, LV_ALIGN_LEFT_MID, 195, -5);
     lv_obj_set_style_text_font(minute_label, font, 0);
-    lv_obj_set_style_text_color(minute_label, lv_color_hex(0xd1d5db), 0);
-    lv_obj_align(minute_label, LV_ALIGN_TOP_LEFT, 156, 48);
+    lv_obj_set_style_text_color(minute_label, lv_color_hex(0xffffff), 0);
 
     g_minute_input = lv_textarea_create(reminder_card);
+    char minute_buf[10];
+    snprintf(minute_buf, sizeof(minute_buf), "%d", g_reminder_minutes);
+    lv_textarea_set_text(g_minute_input, minute_buf);
     lv_textarea_set_accepted_chars(g_minute_input, "0123456789");
     lv_textarea_set_one_line(g_minute_input, true);
-    lv_obj_set_size(g_minute_input, 74, 44);
-    lv_obj_align(g_minute_input, LV_ALIGN_TOP_LEFT, 206, 42);
-    lv_textarea_set_text(g_minute_input, "0");
-    lv_obj_add_event_cb(g_minute_input, medical_minute_input_event_cb, LV_EVENT_READY, NULL);
-    lv_obj_add_event_cb(g_minute_input, medical_minute_input_event_cb, LV_EVENT_DEFOCUSED, NULL);
-    lv_obj_add_event_cb(g_minute_input, textarea_event_cb, LV_EVENT_FOCUSED, NULL);
-    lv_obj_add_event_cb(g_minute_input, textarea_event_cb, LV_EVENT_DEFOCUSED, NULL);
+    lv_textarea_set_placeholder_text(g_minute_input, "0-59");
+    lv_obj_set_width(g_minute_input, 90);
+    lv_obj_set_height(g_minute_input, 50);
+    lv_obj_align(g_minute_input, LV_ALIGN_LEFT_MID, 275, -5);
+    lv_obj_set_style_text_font(g_minute_input, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(g_minute_input, lv_color_hex(0xffffff), 0);
+    lv_obj_set_style_bg_color(g_minute_input, lv_color_hex(0x16213e), 0);
+    lv_obj_set_style_border_width(g_minute_input, 2, 0);
+    lv_obj_set_style_border_color(g_minute_input, lv_color_hex(0xff9800), 0);
+    lv_obj_set_style_radius(g_minute_input, 10, 0);
+    lv_obj_set_style_pad_ver(g_minute_input, 8, 0);
+    lv_obj_set_style_pad_hor(g_minute_input, 10, 0);
+    lv_obj_add_event_cb(g_minute_input, minute_input_event_cb, LV_EVENT_READY, NULL);
+    lv_obj_add_event_cb(g_minute_input, minute_input_event_cb, LV_EVENT_DEFOCUSED, NULL);
+    lv_obj_add_event_cb(g_minute_input, medical_textarea_event_cb, LV_EVENT_FOCUSED, NULL);
+    lv_obj_add_event_cb(g_minute_input, medical_textarea_event_cb, LV_EVENT_DEFOCUSED, NULL);
 
-    lv_obj_t *reset_btn = lv_btn_create(reminder_card);
-    lv_obj_set_size(reset_btn, 92, 40);
-    lv_obj_align(reset_btn, LV_ALIGN_BOTTOM_MID, 0, -8);
-    lv_obj_set_style_bg_color(reset_btn, lv_color_hex(0xf59e0b), 0);
-    lv_obj_set_style_radius(reset_btn, 8, 0);
-    lv_obj_add_event_cb(reset_btn, reset_medical_btn_event_cb, LV_EVENT_CLICKED, NULL);
+    /* 清零按钮 */
+    lv_obj_t *reset_btn = lv_btn_create(main_panel);
+    lv_obj_set_size(reset_btn, 150, 50);
+    lv_obj_align(reset_btn, LV_ALIGN_TOP_MID, 0, 360);
+    lv_obj_set_style_bg_color(reset_btn, lv_color_hex(0xff9800), 0);
+    lv_obj_set_style_border_width(reset_btn, 2, 0);
+    lv_obj_set_style_border_color(reset_btn, lv_color_hex(0xff5722), 0);
+    lv_obj_set_style_radius(reset_btn, 10, 0);
+    lv_obj_add_event_cb(reset_btn, reset_btn_event_cb, LV_EVENT_CLICKED, NULL);
 
     lv_obj_t *reset_label = lv_label_create(reset_btn);
-    lv_label_set_text(reset_label, "Reset");
+    lv_label_set_text(reset_label, LV_SYMBOL_REFRESH " Reset");
     lv_obj_set_style_text_font(reset_label, font, 0);
     lv_obj_set_style_text_color(reset_label, lv_color_hex(0xffffff), 0);
     lv_obj_center(reset_label);
 
-    if (kb == NULL)
+    /* 创建医疗提醒独立键盘 */
+    g_medical_kb = lv_keyboard_create(lv_scr_act());
+    lv_obj_add_flag(g_medical_kb, LV_OBJ_FLAG_HIDDEN);
+    lv_keyboard_set_mode(g_medical_kb, LV_KEYBOARD_MODE_NUMBER);
+    lv_obj_add_event_cb(g_medical_kb, medical_keyboard_event_cb, LV_EVENT_ALL, NULL);
+
+    /* 创建定时器定期更新数据 */
+    if (g_medical_timer == NULL)
     {
-        kb = lv_keyboard_create(lv_scr_act());
-        lv_obj_add_flag(kb, LV_OBJ_FLAG_HIDDEN);
-        lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_NUMBER);
-        lv_obj_add_event_cb(kb, keyboard_event_cb, LV_EVENT_ALL, NULL);
+        g_medical_timer = lv_timer_create(medical_data_timer_cb, 1000, NULL);
     }
 }
+
+
 /* Emergency alarm screen migrated from the previous voice-trigger UI. */
 lv_obj_t *emergency_alarm_scr = NULL;
 static volatile uint8_t g_emergency_alarm_show_request = 0;
@@ -1414,8 +1646,8 @@ static void emergency_alarm_request_timer_cb(lv_timer_t *timer)
 }
 /**
  * @brief  LVGL演示
- * @param  �?
- * @return �?
+ * @param  �?
+ * @return �?
  */
 void lv_mainstart(void)
 {
@@ -1428,13 +1660,13 @@ void lv_mainstart(void)
 }
 
 /**
- * @brief  UART4数据定时器回调函�?- 定期从队列接收数据并更新显示
- * @param  timer: LVGL定时器对�?
- * @return �?
+ * @brief  UART4数据定时器回调函�?- 定期从队列接收数据并更新显示
+ * @param  timer: LVGL定时器对�?
+ * @return �?
  */
 static void uart_data_timer_cb(lv_timer_t *timer)
 {
-    /* 安全检�?如果UI对象已被销�?则删除定时器 */
+    /* 安全检�?如果UI对象已被销�?则删除定时器 */
     if (g_uart_data_label == NULL || g_uart_status_label == NULL)
     {
         if (g_uart_timer != NULL)
@@ -1450,17 +1682,17 @@ static void uart_data_timer_cb(lv_timer_t *timer)
     /* 非阻塞方式从显示队列接收数据 */
     if (xQueueReceive(g_uart4_display_queue, &uart_data, 0) == pdTRUE)
     {
-        /* 使用静态变量保存显示状�?*/
+        /* 使用静态变量保存显示状�?*/
         static char display_buf[512];
         static int msg_count = 0;
 
-        /* 追加新数据到显示缓冲�?*/
+        /* 追加新数据到显示缓冲�?*/
         char new_msg[300];
         snprintf(new_msg, sizeof(new_msg), "[%d] RX(%d): %s\n",
                  msg_count, uart_data.length, uart_data.data);
         msg_count++;
 
-        /* 如果缓冲区太�?清空重新开�?*/
+        /* 如果缓冲区太�?清空重新开�?*/
         if (strlen(display_buf) + strlen(new_msg) > 400)
         {
             strncpy(display_buf, new_msg, sizeof(display_buf) - 1);
@@ -1477,7 +1709,7 @@ static void uart_data_timer_cb(lv_timer_t *timer)
             lv_label_set_text(g_uart_data_label, display_buf);
         }
 
-        /* 更新状�?*/
+        /* 更新状�?*/
         if (g_uart_status_label != NULL)
         {
             char status_buf[50];
@@ -1485,7 +1717,7 @@ static void uart_data_timer_cb(lv_timer_t *timer)
             lv_label_set_text(g_uart_status_label, status_buf);
         }
 
-        /* 滚动到底部显示最新数�?*/
+        /* 滚动到底部显示最新数�?*/
         if (g_uart_data_label != NULL)
         {
             lv_obj_scroll_to_view(g_uart_data_label, LV_ANIM_ON);
@@ -1494,13 +1726,13 @@ static void uart_data_timer_cb(lv_timer_t *timer)
 }
 
 /**
- * @brief  JY61P数据定时器回调函�?- 定期从队列接收数据并更新显示
- * @param  timer: LVGL定时器对�?
- * @return �?
+ * @brief  JY61P数据定时器回调函�?- 定期从队列接收数据并更新显示
+ * @param  timer: LVGL定时器对�?
+ * @return �?
  */
 static void imu_data_timer_cb(lv_timer_t *timer)
 {
-    /* 安全检�?如果UI对象已被销�?则删除定时器 */
+    /* 安全检�?如果UI对象已被销�?则删除定时器 */
     if (g_imu_yaw_label == NULL || g_imu_status_label == NULL)
     {
         if (g_imu_timer != NULL)
@@ -1545,7 +1777,7 @@ static void imu_data_timer_cb(lv_timer_t *timer)
             lv_label_set_text(g_imu_temp_label, buffer);
         }
 
-        /* 更新状�?*/
+        /* 更新状�?*/
         if (g_imu_status_label != NULL)
         {
             snprintf(buffer, sizeof(buffer), "* Data received at %lu ms", imu_data.timestamp);
@@ -1554,7 +1786,7 @@ static void imu_data_timer_cb(lv_timer_t *timer)
     }
     else
     {
-        /* 没有新数据时显示等待状�?*/
+        /* 没有新数据时显示等待状�?*/
         if (g_imu_status_label != NULL)
         {
             lv_label_set_text(g_imu_status_label, "* Waiting for sensor data...");
@@ -1564,13 +1796,13 @@ static void imu_data_timer_cb(lv_timer_t *timer)
 
 /**
  * @brief  JY61P数据显示界面
- * @detail 显示JY61P的陀螺仪和加速度计数�?
- * @param  �?
- * @return �?
+ * @detail 显示JY61P的陀螺仪和加速度计数�?
+ * @param  �?
+ * @return �?
  */
 void lv_imu_display(void)
 {
-    /* 清除当前屏幕的所有对�?- 确保干净切换 */
+    /* 清除当前屏幕的所有对�?- 确保干净切换 */
     lv_obj_clean(lv_scr_act());
 
     lv_obj_t *scr = lv_scr_act();
@@ -1584,7 +1816,7 @@ void lv_imu_display(void)
     lv_obj_set_style_border_width(bg, 0, 0);
     lv_obj_set_style_radius(bg, 0, 0);
 
-    /* 创建顶部标题�?*/
+    /* 创建顶部标题�?*/
     lv_obj_t *header = lv_obj_create(scr);
     lv_obj_set_size(header, LV_HOR_RES, 70);
     lv_obj_align(header, LV_ALIGN_TOP_MID, 0, 0);
@@ -1622,7 +1854,7 @@ void lv_imu_display(void)
     lv_obj_set_style_text_color(title_label, lv_color_hex(0xffffff), 0);
     lv_obj_align(title_label, LV_ALIGN_CENTER, 0, 0);
 
-    /* 状态容�?*/
+    /* 状态容�?*/
     lv_obj_t *status_container = lv_obj_create(scr);
     lv_obj_set_size(status_container, scr_act_width() - 30, 55);
     lv_obj_align(status_container, LV_ALIGN_TOP_MID, 0, 80);
@@ -1644,7 +1876,7 @@ void lv_imu_display(void)
     lv_obj_set_style_border_width(status_led, 2, 0);
     lv_obj_set_style_border_color(status_led, lv_color_hex(0xffffff), 0);
 
-    /* 状态标�?*/
+    /* 状态标�?*/
     g_imu_status_label = lv_label_create(status_container);
     lv_label_set_text(g_imu_status_label, "[*] Initializing sensor...");
     lv_obj_align(g_imu_status_label, LV_ALIGN_LEFT_MID, 30, 0);
@@ -1691,7 +1923,7 @@ void lv_imu_display(void)
     lv_obj_set_style_text_font(g_imu_temp_label, &lv_font_montserrat_20, 0);
     lv_obj_set_style_text_color(g_imu_temp_label, lv_color_hex(0xff9800), 0);
 
-    /* 创建定时器定期更新数�?*/
+    /* 创建定时器定期更新数�?*/
     if (g_imu_timer == NULL)
     {
         g_imu_timer = lv_timer_create(imu_data_timer_cb, 100, NULL);
@@ -1700,13 +1932,13 @@ void lv_imu_display(void)
 
 /**
  * @brief  UART4数据显示界面
- * @detail 显示从串�?接收到的数据,支持返回主界�?
- * @param  �?
- * @return �?
+ * @detail 显示从串�?接收到的数据,支持返回主界�?
+ * @param  �?
+ * @return �?
  */
 void lv_uart4_display(void)
 {
-    /* 清除当前屏幕的所有对�?- 确保干净切换 */
+    /* 清除当前屏幕的所有对�?- 确保干净切换 */
     lv_obj_clean(lv_scr_act());
     
     lv_obj_t *scr = lv_scr_act();
@@ -1720,7 +1952,7 @@ void lv_uart4_display(void)
     lv_obj_set_style_border_width(bg, 0, 0);
     lv_obj_set_style_radius(bg, 0, 0);
     
-    /* 创建顶部标题�?- 科技感设�?*/
+    /* 创建顶部标题�?- 科技感设�?*/
     lv_obj_t *header = lv_obj_create(scr);
     lv_obj_set_size(header, LV_HOR_RES, 70);
     lv_obj_align(header, LV_ALIGN_TOP_MID, 0, 0);
@@ -1732,7 +1964,7 @@ void lv_uart4_display(void)
     lv_obj_set_style_shadow_color(header, lv_color_hex(0x0f3460), 0);
     lv_obj_set_style_shadow_opa(header, 150, 0);
     
-    /* 装饰�?*/
+    /* 装饰�?*/
     lv_obj_t *accent_line = lv_obj_create(header);
     lv_obj_set_size(accent_line, 80, 3);
     lv_obj_align(accent_line, LV_ALIGN_BOTTOM_MID, 0, 0);
@@ -1740,7 +1972,7 @@ void lv_uart4_display(void)
     lv_obj_set_style_border_width(accent_line, 0, 0);
     lv_obj_set_style_radius(accent_line, 2, 0);
     
-    /* 返回按钮 - 圆形科技�?*/
+    /* 返回按钮 - 圆形科技�?*/
     lv_obj_t *back_btn = lv_btn_create(header);
     lv_obj_set_size(back_btn, 50, 50);
     lv_obj_align(back_btn, LV_ALIGN_LEFT_MID, 15, 0);
@@ -1759,7 +1991,7 @@ void lv_uart4_display(void)
     
     lv_obj_add_event_cb(back_btn, back_to_home_event_cb, LV_EVENT_CLICKED, NULL);
     
-    /* 标题 - 带图�?*/
+    /* 标题 - 带图�?*/
     lv_obj_t *title_container = lv_obj_create(header);
     lv_obj_set_size(title_container, 200, 50);
     lv_obj_align(title_container, LV_ALIGN_CENTER, 0, 0);
@@ -1801,14 +2033,14 @@ void lv_uart4_display(void)
     lv_obj_set_style_border_width(status_led, 2, 0);
     lv_obj_set_style_border_color(status_led, lv_color_hex(0xffffff), 0);
     
-    /* 状态标�?*/
+    /* 状态标�?*/
     lv_obj_t *status_label = lv_label_create(status_container);
     lv_label_set_text(status_label, "[*] Listening...");
     lv_obj_align(status_label, LV_ALIGN_LEFT_MID, 30, 0);
     lv_obj_set_style_text_font(status_label, font, 0);
     lv_obj_set_style_text_color(status_label, lv_color_hex(0x4ecca3), 0);
     
-    /* 消息计数�?*/
+    /* 消息计数�?*/
     lv_obj_t *counter_label = lv_label_create(status_container);
     lv_label_set_text(counter_label, "Msg: 0");
     lv_obj_align(counter_label, LV_ALIGN_RIGHT_MID, -10, 0);
@@ -1832,14 +2064,14 @@ void lv_uart4_display(void)
     lv_obj_set_style_shadow_color(data_container, lv_color_hex(0x4ecca3), 0);
     lv_obj_set_style_shadow_opa(data_container, LV_OPA_20, 0);
     
-    /* 终端提示�?*/
+    /* 终端提示�?*/
     lv_obj_t *prompt_label = lv_label_create(data_container);
     lv_label_set_text(prompt_label, "$ uart4_monitor --realtime");
     lv_obj_set_style_text_font(prompt_label, &lv_font_montserrat_12, 0);
     lv_obj_set_style_text_color(prompt_label, lv_color_hex(0x8b949e), 0);
     lv_obj_align(prompt_label, LV_ALIGN_TOP_LEFT, 5, 5);
     
-    /* 分隔�?*/
+    /* 分隔�?*/
     lv_obj_t *separator = lv_obj_create(data_container);
     lv_obj_set_size(separator, lv_pct(95), 1);
     lv_obj_align(separator, LV_ALIGN_TOP_MID, 0, 25);
@@ -1864,7 +2096,7 @@ void lv_uart4_display(void)
     /* 将UI对象指针保存到全局变量 */
     g_uart_data_label = data_label;
 
-    /* 创建定时器定期检查界面状�?- 保存句柄并防止重复创�?*/
+    /* 创建定时器定期检查界面状�?- 保存句柄并防止重复创�?*/
     if (g_uart_timer == NULL)
     {
         g_uart_timer = lv_timer_create(uart_data_timer_cb, 100, NULL);
