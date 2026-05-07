@@ -108,6 +108,7 @@
 ..\..\output\usart.o: ..\..\Drivers\./BSP/LED/led.h
 ..\..\output\usart.o: ..\..\Drivers\./BSP/STEPMOTOR/stepmotor.h
 ..\..\output\usart.o: ..\..\Drivers\./BSP/JY61P/jy61p.h
+..\..\output\usart.o: ..\..\Drivers\./BSP/Voice_Trigger/voice_trigger.h
 ..\..\output\usart.o: ..\..\Middlewares\FreeRTOS\include\FreeRTOS.h
 ..\..\output\usart.o: ..\..\User\FreeRTOSConfig.h
 ..\..\output\usart.o: ..\..\Middlewares\FreeRTOS\include\projdefs.h

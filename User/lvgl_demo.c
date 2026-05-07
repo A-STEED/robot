@@ -30,7 +30,7 @@
 #include "./SYSTEM/usart/usart.h"
 #include "./BSP/JY61P/jy61p.h"
 #include "./BSP/Voice_Module/voice_module.h"         // 医嘱语音模块驱动
-//#include "./BSP/Voice_Trigger/voice_trigger.h" // 语音模块驱动
+#include "./BSP/Voice_Trigger/voice_trigger.h" // 语音模块驱动
 #include "./BSP/NRF24L01/NRF24L01.h" // NRF24L01驱动
 #include "./BSP/HCSR04/HCSR04.h" // 超声波模块驱动
 #include "robot_ai.h"
@@ -61,6 +61,18 @@ static volatile float g_latest_yaw = 0.0f;
 static lv_obj_t *uart4_display_label = NULL;
 static volatile uint16_t g_hcsr04_last_distance = 0;
 static TimerHandle_t g_hcsr04_timer = NULL;
+
+/* 语音触发队列数据类型枚举 */
+typedef enum {
+    DATA_TYPE_VOICE_TRIGGER = 0,   // 语音触发数据
+    DATA_TYPE_EMERGENCY_ALARM = 1  // 紧急报警数据
+} QueueDataType_t;
+
+/* 语音触发队列数据结构体 */
+typedef struct {
+    QueueDataType_t type;  // 数据类型
+    uint8_t data;         // 数据内容
+} QueueData_t;
 
 static int robot_log_printf(const char *fmt, ...)
 {
@@ -195,6 +207,12 @@ void fixed_route_task(void *pvParameters);
 #define VOICE_STK_SIZE        256         //语音模块任务栈大小
 TaskHandle_t VOICETask_Handler;           //语音模块任务句柄
 void voice_task(void *pvParameters);      //语音模块任务函数声明
+
+//语音触发任务
+#define VOICE_TRIGGER_TASK_PRIO    4 //  语音触发任务优先级
+#define VOICE_TRIGGER_STK_SIZE  256  //语音触发任务栈大小
+TaskHandle_t VOICE_TRIGGERTask_Handler; //语音触发任务句柄
+void voice_trigger_task(void *pvParameters); //语音触发任务函数声明
 
 /******************************************************************************************************/
 /* PID参数 */
@@ -778,6 +796,9 @@ void lvgl_demo(void)
     //创建语音模块消息队列
     g_voice_queue = xQueueCreate(5, sizeof(VoiceCom_t));  /* 创建消息队列，存储5条消息 */
 
+    //创建语音模块触发消息队列
+    g_voice_trigger_queue = xQueueCreate(5, sizeof(QueueData_t));  /* 创建消息队列，存储5条消息，每条为QueueData_t类型 */
+
     if (robot_ai_init() == 0U)
     {
         printf("Robot AI init failed!\r\n");
@@ -850,7 +871,15 @@ void lvgl_demo(void)
                 (uint16_t       )VOICE_STK_SIZE,
                 (void*          )NULL,
                 (UBaseType_t    )VOICE_TASK_PRIO,
-                (TaskHandle_t*  )&VOICETask_Handler); 
+                (TaskHandle_t*  )&VOICETask_Handler);
+                
+    /* 5. 创建 语音模块触发任务 */
+    xTaskCreate((TaskFunction_t )voice_trigger_task,
+                (const char*    )"voice_trigger_task",
+                (uint16_t       )VOICE_TRIGGER_STK_SIZE,
+                (void*          )NULL,
+                (UBaseType_t    )VOICE_TRIGGER_TASK_PRIO,
+                (TaskHandle_t*  )&VOICE_TRIGGERTask_Handler); 
 
     vTaskStartScheduler();
 
@@ -862,14 +891,85 @@ void lvgl_demo(void)
  */
 void lv_demo_task(void *pvParameters)
 {
-    lv_mainstart();
+     lv_mainstart(); /* 运行主界面 */
+    QueueData_t queue_data;
 
     while (1)
     {
-        lv_timer_handler();
-        vTaskDelay(2);
+        // 从队列读取数据，不阻塞（0：队列空则立即返回，不卡死）
+        if(xQueueReceive(g_voice_trigger_queue, &queue_data, 0) == pdTRUE)
+        {
+            
+            // 只处理语音触发类型的数据
+            if (queue_data.type == DATA_TYPE_VOICE_TRIGGER)
+            {
+                /* 根据语音ID判断要执行的操作 */
+                switch(queue_data.data)
+                {
+                    case 1:
+                        // ID=1 → 加载紧急报警界面
+                        lv_scr_load(emergency_alarm_scr);
+                        
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        lv_timer_handler(); /* LVGL定时器 */
+        vTaskDelay(5);
     }
 }
+
+//语音触发函数
+void voice_trigger_task(void *pvParameters)
+{
+    uint8_t nrf24l01_cmd;  // 用于接收NRF24L01数据
+    QueueData_t queue_data; // 用于接收队列数据
+    
+    while (1)
+    { 
+        
+        /* 检查是否有有效的语音触发数据 */
+        if (voice_trigger_is_valid())
+        {
+            
+            /* 封装语音触发数据 */
+            queue_data.type = DATA_TYPE_VOICE_TRIGGER;
+            queue_data.data = voice_trigger_get_id();
+            
+            /* 发送到消息队列 */
+            if (g_voice_trigger_queue != NULL)
+            {
+               
+                xQueueSend(g_voice_trigger_queue, &queue_data, pdMS_TO_TICKS(100));
+            }
+            
+            /* 清除触发状态，等待下一次触发 */
+            voice_trigger_clear();
+        }
+
+        //接收队列数据 - 只处理紧急报警类型
+        if (xQueuePeek(g_voice_trigger_queue, &queue_data, pdMS_TO_TICKS(100)) == pdTRUE)
+        {
+            // 只处理紧急报警类型的数据
+            if (queue_data.type == DATA_TYPE_EMERGENCY_ALARM && queue_data.data == 1)
+            {
+                xQueueReceive(g_voice_trigger_queue, &queue_data, 0);
+                uint8_t send_data[] = {0xAA, 0x55, 0x01, 0x55, 0xAA};
+                extern UART_HandleTypeDef g_voice_uart_handle;
+                HAL_UART_Transmit(&g_voice_uart_handle, send_data, sizeof(send_data), 100);
+            }
+        }
+
+        
+        /* 短暂延时，避免占用过多CPU资源 */
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+
+
 
 //医嘱语音模块任务
 void voice_task(void *pvParameters)

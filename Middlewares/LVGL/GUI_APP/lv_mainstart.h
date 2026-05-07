@@ -26,6 +26,7 @@ void lv_uart4_display(void);      /* UART4数据显示界面 */
 void lv_medical_reminder(void);   /* medical voice screen */
 void lv_emergency_alarm_screen(void);
 void lv_emergency_alarm_request_show(void);
+/* 紧急报警界面全局变量 */
 extern lv_obj_t *emergency_alarm_scr;
 
 /* 外部队列和变量声�?*/

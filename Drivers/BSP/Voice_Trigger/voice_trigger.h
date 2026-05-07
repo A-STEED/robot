@@ -7,7 +7,7 @@
  * @attention   Waiken-Smart 慧勤智远
  *
  * 实验平台:    STM32H723ZGT6小系统板
- * 通信接口:    USART3 (PC10=TX, PC11=RX)
+ * 通信接口:    USART3 (PB10=TX, PB11=RX)
  * 通信参数:    波特率115200, 8数据位, 1停止位, 无校验位
  * 通信协议:    帧头AA 55, 数据字节, 帧尾55 AA
  *              例如: AA 55 01 55 AA 表示触发ID=1
@@ -22,22 +22,22 @@
 #include "stm32h7xx_hal_gpio.h"
 #include "stm32h7xx_hal_uart.h"
 
-/* USART3 硬件定义 */
-#define VOICE_USART                        USART3                          /* 语音触发使用的USART外设 */
-#define VOICE_USART_CLK_ENABLE()          do{ __HAL_RCC_USART3_CLK_ENABLE(); }while(0)  /* 使能USART3时钟 */
-#define VOICE_USART_IRQn                  USART3_IRQn                     /* USART3中断编号 */
-#define VOICE_USART_IRQHandler            USART3_IRQHandler               /* USART3中断处理函数 */
+/* USART1 硬件定义 */
+#define VOICE_USART                        USART1                          /* 语音触发使用的USART外设 */
+#define VOICE_USART_CLK_ENABLE()          do{ __HAL_RCC_USART1_CLK_ENABLE(); }while(0)  /* 使能USART1时钟 */
+#define VOICE_USART_IRQn                  USART1_IRQn                     /* USART1中断编号 */
+#define VOICE_USART_IRQHandler            USART1_IRQHandler               /* USART1中断处理函数 */
 
-/* USART3 引脚定义 */
-#define VOICE_USART_TX_GPIO_PORT          GPIOB                           /* TX引脚端口 */
-#define VOICE_USART_TX_GPIO_PIN           GPIO_PIN_10                     /* TX引脚：PC10 */
-#define VOICE_USART_TX_GPIO_AF            GPIO_AF7_USART3                 /* TX引脚复用功能 */
-#define VOICE_USART_TX_GPIO_CLK_ENABLE()  do{ __HAL_RCC_GPIOC_CLK_ENABLE(); }while(0)  /* 使能GPIOC时钟 */
+/* USART1 引脚定义 */
+#define VOICE_USART_TX_GPIO_PORT          GPIOA                           /* TX引脚端口 */
+#define VOICE_USART_TX_GPIO_PIN           GPIO_PIN_9                      /* TX引脚：PA9 */
+#define VOICE_USART_TX_GPIO_AF            GPIO_AF7_USART1                 /* TX引脚复用功能 */
+#define VOICE_USART_TX_GPIO_CLK_ENABLE()  do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)  /* 使能GPIOA时钟 */
 
-#define VOICE_USART_RX_GPIO_PORT          GPIOB                           /* RX引脚端口 */
-#define VOICE_USART_RX_GPIO_PIN           GPIO_PIN_11                     /* RX引脚：PC11 */
-#define VOICE_USART_RX_GPIO_AF            GPIO_AF7_USART3                 /* RX引脚复用功能 */
-#define VOICE_USART_RX_GPIO_CLK_ENABLE()  do{ __HAL_RCC_GPIOC_CLK_ENABLE(); }while(0)  /* 使能GPIOC时钟 */
+#define VOICE_USART_RX_GPIO_PORT          GPIOA                           /* RX引脚端口 */
+#define VOICE_USART_RX_GPIO_PIN           GPIO_PIN_10                     /* RX引脚：PA10 */
+#define VOICE_USART_RX_GPIO_AF            GPIO_AF7_USART1                 /* RX引脚复用功能 */
+#define VOICE_USART_RX_GPIO_CLK_ENABLE()  do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)  /* 使能GPIOA时钟 */
 
 /* 通信参数 */
 #define VOICE_USART_BAUD_RATE             115200                          /* 波特率：115200 */

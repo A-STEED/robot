@@ -2,12 +2,12 @@
  ****************************************************************************************************
  * @file        voice_trigger.c
  * @version     V1.0
- * @brief       语音触发模块 - USART3通信协议解析
+ * @brief       语音触发模块 - USART1通信协议解析
  ****************************************************************************************************
  * @attention   Waiken-Smart 慧勤智远
  *
  * 实验平台:    STM32H723ZGT6小系统板
- * 通信接口:    USART3 (PC10=TX, PC11=RX)
+ * 通信接口:    USART1 (PA9=TX, PA10=RX)
  * 通信参数:    波特率115200, 8数据位, 1停止位, 无校验位
  * 通信协议:    帧头AA 55, 数据字节, 帧尾55 AA
  *              例如: AA 55 01 55 AA 表示触发ID=1
@@ -19,12 +19,12 @@
 #include "stdio.h"
 
 /* 全局变量定义 */
-UART_HandleTypeDef g_voice_uart_handle;    /* USART3句柄 */
+UART_HandleTypeDef g_voice_uart_handle;    /* USART1句柄 */
 VoiceTrigger_t g_voice_trigger;             /* 语音触发状态 */
 
 /**
  * @brief       语音触发模块GPIO初始化
- * @详细        配置USART3的TX和RX引脚
+ * @详细        配置USART1的TX和RX引脚
  * @param       无
  * @retval      无
  */
@@ -54,13 +54,13 @@ static void voice_trigger_gpio_init(void)
 
 /**
  * @brief       语音触发模块USART初始化
- * @详细        配置USART3的通信参数
+ * @详细        配置USART1的通信参数
  * @param       无
  * @retval      无
  */
 static void voice_trigger_uart_init(void)
 {
-    /* 使能USART3时钟 */
+    /* 使能USART1时钟 */
     VOICE_USART_CLK_ENABLE();
 
     /* 配置USART参数 */
@@ -96,7 +96,7 @@ void voice_trigger_init(void)
     voice_trigger_uart_init();    /* USART初始化 */
 
     /* 配置中断 */
-    HAL_NVIC_EnableIRQ(VOICE_USART_IRQn);                          /* 使能USART3中断 */
+    HAL_NVIC_EnableIRQ(VOICE_USART_IRQn);                          /* 使能USART1中断 */
     HAL_NVIC_SetPriority(VOICE_USART_IRQn, 3, 3);                  /* 中断优先级 */
 
     /* 启动接收中断 */

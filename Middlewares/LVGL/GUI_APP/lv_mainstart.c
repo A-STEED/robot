@@ -24,6 +24,7 @@
 extern QueueHandle_t g_stepmotor_queue;  /* 电机控制队列 */
 extern QueueHandle_t g_uart4_queue;      /* UART4数据队列 */
 extern QueueHandle_t g_uart4_display_queue; /* UART4显示数据队列 */
+extern QueueHandle_t g_voice_trigger_queue; // 语音触发队列
 
 /* JY61P显示数据结构�?- 与其他文件保持一�?*/
 typedef struct {
@@ -34,6 +35,8 @@ typedef struct {
     uint32_t timestamp;  /* 时间�?*/
 } IMUDisplayData_t;
 extern uint8_t lvgl_demo_get_latest_imu(IMUDisplayData_t *data);
+
+
 
 /* 获取当前活动屏幕的宽�?*/
 #define scr_act_width() lv_obj_get_width(lv_scr_act())
@@ -1553,110 +1556,77 @@ void lv_medical_reminder(void)
 }
 
 
-/* Emergency alarm screen migrated from the previous voice-trigger UI. */
+/* 紧急报警界面全局变量 */
 lv_obj_t *emergency_alarm_scr = NULL;
-static volatile uint8_t g_emergency_alarm_show_request = 0;
-static lv_timer_t *g_emergency_alarm_timer = NULL;
 
-static void emergency_alarm_back_event_cb(lv_event_t *e)
-{
-    (void)e;
-    lv_home_screen();
-}
+/* 数据类型定义 */
+#define DATA_TYPE_VOICE_TRIGGER    0
+#define DATA_TYPE_EMERGENCY_ALARM  1
 
+/* 队列数据结构体 */
+typedef struct {
+    uint8_t type;  // 数据类型
+    uint8_t data;  // 数据内容
+} QueueData_t;
+
+/* 声明外部队列 */
+extern QueueHandle_t g_voice_trigger_queue;
+
+/* 紧急报警按钮回调函数 */
 static void emergency_alarm_btn_event_cb(lv_event_t *e)
 {
-    lv_obj_t *btn = lv_event_get_target(e);
-    lv_obj_t *label = lv_obj_get_child(btn, 0);
-    uint8_t send_data[] = {0xAA, 0x55, 0x01, 0x55, 0xAA};
-    extern UART_HandleTypeDef g_voice_uart_handle;
-
-    HAL_UART_Transmit(&g_voice_uart_handle, send_data, sizeof(send_data), 100);
-
-    if (label != NULL)
+    QueueData_t queue_data;
+    queue_data.type = DATA_TYPE_EMERGENCY_ALARM;
+    queue_data.data = 1;
+    
+    if (g_voice_trigger_queue != NULL)
     {
-        lv_label_set_text(label, "EMERGENCY ACTIVE");
+        xQueueSend(g_voice_trigger_queue, &queue_data, pdMS_TO_TICKS(100));
     }
 }
 
+/* 创建紧急报警界面 */
 void lv_emergency_alarm_screen(void)
 {
-    if (emergency_alarm_scr == NULL)
-    {
-        emergency_alarm_scr = lv_obj_create(NULL);
-        lv_obj_set_style_bg_color(emergency_alarm_scr, lv_color_hex(0x1a1a2e), 0);
-        lv_obj_set_style_bg_opa(emergency_alarm_scr, LV_OPA_COVER, 0);
-
-        lv_obj_t *title = lv_label_create(emergency_alarm_scr);
-        lv_label_set_text(title, "Emergency Alarm");
-        lv_obj_set_style_text_font(title, &lv_font_montserrat_24, 0);
-        lv_obj_set_style_text_color(title, lv_color_hex(0xffffff), 0);
-        lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
-
-        lv_obj_t *emergency_btn = lv_btn_create(emergency_alarm_scr);
-        lv_obj_set_size(emergency_btn, lv_pct(80), lv_pct(40));
-        lv_obj_align(emergency_btn, LV_ALIGN_CENTER, 0, 0);
-        lv_obj_set_style_bg_color(emergency_btn, lv_color_hex(0xff2d55), 0);
-        lv_obj_set_style_bg_color(emergency_btn, lv_color_hex(0xcc1a42), LV_STATE_PRESSED);
-        lv_obj_set_style_radius(emergency_btn, 16, 0);
-        lv_obj_set_style_shadow_width(emergency_btn, 10, 0);
-        lv_obj_set_style_shadow_color(emergency_btn, lv_color_hex(0xff2d55), 0);
-        lv_obj_set_style_shadow_opa(emergency_btn, LV_OPA_50, 0);
-        lv_obj_add_event_cb(emergency_btn, emergency_alarm_btn_event_cb, LV_EVENT_CLICKED, NULL);
-
-        lv_obj_t *btn_label = lv_label_create(emergency_btn);
-        lv_label_set_text(btn_label, "EMERGENCY");
-        lv_obj_set_style_text_font(btn_label, &lv_font_montserrat_24, 0);
-        lv_obj_set_style_text_color(btn_label, lv_color_hex(0xffffff), 0);
-        lv_obj_center(btn_label);
-
-        lv_obj_t *back_btn = lv_btn_create(emergency_alarm_scr);
-        lv_obj_set_size(back_btn, 96, 42);
-        lv_obj_align(back_btn, LV_ALIGN_BOTTOM_MID, 0, -24);
-        lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x374151), 0);
-        lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x4b5563), LV_STATE_PRESSED);
-        lv_obj_set_style_radius(back_btn, 8, 0);
-        lv_obj_add_event_cb(back_btn, emergency_alarm_back_event_cb, LV_EVENT_CLICKED, NULL);
-
-        lv_obj_t *back_label = lv_label_create(back_btn);
-        lv_label_set_text(back_label, "Back");
-        lv_obj_set_style_text_font(back_label, &lv_font_montserrat_16, 0);
-        lv_obj_set_style_text_color(back_label, lv_color_hex(0xffffff), 0);
-        lv_obj_center(back_label);
-    }
-}
-
-void lv_emergency_alarm_request_show(void)
-{
-    g_emergency_alarm_show_request = 1;
-}
-
-static void emergency_alarm_request_timer_cb(lv_timer_t *timer)
-{
-    (void)timer;
-
-    if (g_emergency_alarm_show_request == 0)
-    {
-        return;
-    }
-
-    g_emergency_alarm_show_request = 0;
-    lv_emergency_alarm_screen();
-    lv_scr_load(emergency_alarm_scr);
+    /* 创建紧急报警界面 */
+    emergency_alarm_scr = lv_obj_create(NULL);
+    
+    /* 设置背景颜色为深色 */
+    lv_obj_set_style_bg_color(emergency_alarm_scr, lv_color_hex(0x1a1a2e), 0);
+    lv_obj_set_style_bg_opa(emergency_alarm_scr, LV_OPA_COVER, 0);
+    
+    /* 创建紧急报警按钮 - 红色大按钮 */
+    lv_obj_t *emergency_btn = lv_btn_create(emergency_alarm_scr);
+    lv_obj_set_size(emergency_btn, lv_pct(80), lv_pct(40));
+    lv_obj_align(emergency_btn, LV_ALIGN_CENTER, 0, 0);
+    
+    /* 设置按钮样式 - 红色背景 */
+    lv_obj_set_style_bg_color(emergency_btn, lv_color_hex(0xff2d55), 0);
+    lv_obj_set_style_bg_color(emergency_btn, lv_color_hex(0xcc1a42), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(emergency_btn, 16, 0);
+    lv_obj_set_style_shadow_width(emergency_btn, 10, 0);
+    lv_obj_set_style_shadow_color(emergency_btn, lv_color_hex(0xff2d55), 0);
+    lv_obj_set_style_shadow_opa(emergency_btn, LV_OPA_50, 0);
+    
+    /* 创建按钮上的标签 */
+    lv_obj_t *btn_label = lv_label_create(emergency_btn);
+    lv_label_set_text(btn_label, "EMERGENCY");
+    lv_obj_center(btn_label);
+    lv_obj_set_style_text_font(btn_label, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(btn_label, lv_color_hex(0xffffff), 0);
+    
+    /* 绑定回调函数 */
+    lv_obj_add_event_cb(emergency_btn, emergency_alarm_btn_event_cb, LV_EVENT_CLICKED, NULL);
 }
 /**
  * @brief  LVGL演示
- * @param  �?
- * @return �?
+ * @param  无
+ * @return 无
  */
 void lv_mainstart(void)
 {
-    lv_home_screen();  /* show home screen */
-
-    if (g_emergency_alarm_timer == NULL)
-    {
-        g_emergency_alarm_timer = lv_timer_create(emergency_alarm_request_timer_cb, 50, NULL);
-    }
+    lv_home_screen();  /* 显示主界面 */
+    lv_emergency_alarm_screen();  /* 预创建紧急报警界面 */
 }
 
 /**

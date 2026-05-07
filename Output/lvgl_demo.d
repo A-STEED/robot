@@ -328,6 +328,7 @@
 ..\..\output\lvgl_demo.o: ..\..\User\fixed_route_planner.h
 ..\..\output\lvgl_demo.o: ..\..\Drivers\./BSP/JY61P/jy61p.h
 ..\..\output\lvgl_demo.o: ..\..\Drivers\./BSP/Voice_Module/voice_module.h
+..\..\output\lvgl_demo.o: ..\..\Drivers\./BSP/Voice_Trigger/voice_trigger.h
 ..\..\output\lvgl_demo.o: ..\..\Drivers\./BSP/NRF24L01/NRF24L01.h
 ..\..\output\lvgl_demo.o: ..\..\Drivers\./BSP/NRF24L01/NRF24L01_Define.h
 ..\..\output\lvgl_demo.o: ..\..\Drivers\./BSP/HCSR04/HCSR04.h
