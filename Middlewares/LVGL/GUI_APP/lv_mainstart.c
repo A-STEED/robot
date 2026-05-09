@@ -85,18 +85,29 @@ static lv_timer_t *g_medical_timer = NULL;
 
 /* 函数前向声明 */
 static void motor_btn_home_event_cb(lv_event_t *e);
+static void motor_btn_developer_event_cb(lv_event_t *e);
 static void uart_btn_home_event_cb(lv_event_t *e);
+static void uart_btn_developer_event_cb(lv_event_t *e);
 static void imu_btn_home_event_cb(lv_event_t *e);
+static void imu_btn_developer_event_cb(lv_event_t *e);
 static void medical_btn_home_event_cb(lv_event_t *e);
 static void lv_motor_control(void);
 void lv_uart4_display(void);
 void lv_imu_display(void);
 void lv_medical_reminder(void);
 static void lv_home_screen(void);
+void lv_developer_screen(void);
+
+/* 导航来源枚举 */
+typedef enum {
+    FROM_HOME = 0,      /* 来自主界面 */
+    FROM_DEVELOPER      /* 来自开发者界面 */
+} screen_source_t;
 
 /* 全局变量 */
 int16_t g_left_speed = 5;           /* left motor speed */
 int16_t g_right_speed = 5;          /* right motor speed */
+screen_source_t g_screen_source = FROM_HOME;  /* 当前界面来源 */
 float g_target_yaw = 0.0f;          /* Target yaw angle */
 uint8_t g_motor_running = 0;        /* 电机运行状�?*/
 static lv_obj_t *status_label;      /* 状态标�?*/
@@ -189,7 +200,18 @@ static void back_to_home_event_cb(lv_event_t *e)
     g_medical_kb = NULL;
     kb = NULL;
 
-    lv_home_screen();
+    /* 根据来源返回相应界面 */
+    if (g_screen_source == FROM_DEVELOPER)
+    {
+        lv_developer_screen();
+    }
+    else
+    {
+        lv_home_screen();
+    }
+    
+    /* 重置来源为默认值 */
+    g_screen_source = FROM_HOME;
 }
 
 /**
@@ -199,6 +221,17 @@ static void back_to_home_event_cb(lv_event_t *e)
  */
 static void motor_btn_home_event_cb(lv_event_t *e)
 {
+    lv_motor_control();
+}
+
+/**
+ * @brief  开发者界面电机控制按钮事件回调
+ * @param  *e: 事件参数
+ * @return �?
+ */
+static void motor_btn_developer_event_cb(lv_event_t *e)
+{
+    g_screen_source = FROM_DEVELOPER;
     lv_motor_control();
 }
 
@@ -213,12 +246,34 @@ static void uart_btn_home_event_cb(lv_event_t *e)
 }
 
 /**
+ * @brief  开发者界面UART按钮事件回调
+ * @param  *e: 事件参数
+ * @return �?
+ */
+static void uart_btn_developer_event_cb(lv_event_t *e)
+{
+    g_screen_source = FROM_DEVELOPER;
+    lv_uart4_display();
+}
+
+/**
  * @brief  JY61P传感器主页按钮事件回�?
  * @param  *e: 事件参数
  * @return �?
  */
 static void imu_btn_home_event_cb(lv_event_t *e)
 {
+    lv_imu_display();
+}
+
+/**
+ * @brief  开发者界面IMU按钮事件回调
+ * @param  *e: 事件参数
+ * @return �?
+ */
+static void imu_btn_developer_event_cb(lv_event_t *e)
+{
+    g_screen_source = FROM_DEVELOPER;
     lv_imu_display();
 }
 
@@ -918,155 +973,15 @@ static void lv_home_screen(void)
     
     /* 副标�?*/
     lv_obj_t *subtitle_label = lv_label_create(scr);
-    lv_label_set_text(subtitle_label, "Drive, sensor and serial tools");
+    lv_label_set_text(subtitle_label, "Medical voice reminders");
     lv_obj_set_style_text_font(subtitle_label, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(subtitle_label, lv_color_hex(0x9ca3af), 0);
     lv_obj_align(subtitle_label, LV_ALIGN_TOP_MID, 0, 43);
     
-    /* 创建电机控制按钮 - 现代化卡片设�?*/
-    lv_obj_t *motor_card = lv_obj_create(scr);
-    lv_obj_set_size(motor_card, 300, 86);
-    lv_obj_align(motor_card, LV_ALIGN_TOP_MID, 0, 96);
-    lv_obj_set_style_bg_color(motor_card, lv_color_hex(0x1f2937), 0);
-    lv_obj_set_style_bg_color(motor_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
-    lv_obj_set_style_bg_opa(motor_card, LV_OPA_100, 0);
-    lv_obj_set_style_border_width(motor_card, 1, 0);
-    lv_obj_set_style_border_color(motor_card, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_radius(motor_card, 8, 0);
-    lv_obj_set_style_shadow_width(motor_card, 0, 0);
-    lv_obj_set_style_shadow_opa(motor_card, LV_OPA_0, 0);
-    lv_obj_set_style_pad_all(motor_card, 12, 0);
-    lv_obj_clear_flag(motor_card, LV_OBJ_FLAG_SCROLLABLE);
-    
-    /* 电机图标 */
-    lv_obj_t *motor_icon = lv_label_create(motor_card);
-    lv_label_set_text(motor_icon, LV_SYMBOL_SETTINGS);
-    lv_obj_set_style_text_font(motor_icon, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(motor_icon, lv_color_hex(0x22c55e), 0);
-    lv_obj_align(motor_icon, LV_ALIGN_LEFT_MID, 8, 0);
-    
-    /* 电机标题 */
-    lv_obj_t *motor_title = lv_label_create(motor_card);
-    lv_label_set_text(motor_title, "Motor Control");
-    lv_obj_set_style_text_font(motor_title, btn_font, 0);
-    lv_obj_set_style_text_color(motor_title, lv_color_hex(0xf9fafb), 0);
-    lv_obj_align(motor_title, LV_ALIGN_LEFT_MID, 58, -14);
-    
-    /* 电机描述 */
-    lv_obj_t *motor_desc = lv_label_create(motor_card);
-    lv_label_set_text(motor_desc, "Speed and direction");
-    lv_obj_set_style_text_font(motor_desc, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(motor_desc, lv_color_hex(0x9ca3af), 0);
-    lv_obj_align(motor_desc, LV_ALIGN_LEFT_MID, 58, 15);
-    
-    /* 右侧箭头指示�?*/
-    lv_obj_t *motor_arrow = lv_label_create(motor_card);
-    lv_label_set_text(motor_arrow, LV_SYMBOL_RIGHT);
-    lv_obj_set_style_text_font(motor_arrow, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(motor_arrow, lv_color_hex(0x22c55e), 0);
-    lv_obj_align(motor_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
-    
-    /* 点击整个卡片触发事件 */
-    lv_obj_add_flag(motor_card, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(motor_card, motor_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
-    
-    /* 创建JY61P传感器按�?- 现代化卡片设�?*/
-    lv_obj_t *imu_card = lv_obj_create(scr);
-    lv_obj_set_size(imu_card, 300, 86);
-    lv_obj_align(imu_card, LV_ALIGN_TOP_MID, 0, 194);
-    lv_obj_set_style_bg_color(imu_card, lv_color_hex(0x1f2937), 0);
-    lv_obj_set_style_bg_color(imu_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
-    lv_obj_set_style_bg_opa(imu_card, LV_OPA_100, 0);
-    lv_obj_set_style_border_width(imu_card, 1, 0);
-    lv_obj_set_style_border_color(imu_card, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_radius(imu_card, 8, 0);
-    lv_obj_set_style_shadow_width(imu_card, 0, 0);
-    lv_obj_set_style_shadow_opa(imu_card, LV_OPA_0, 0);
-    lv_obj_set_style_pad_all(imu_card, 12, 0);
-    lv_obj_clear_flag(imu_card, LV_OBJ_FLAG_SCROLLABLE);
-    
-    /* JY61P图标 */
-    lv_obj_t *imu_icon = lv_label_create(imu_card);
-    lv_label_set_text(imu_icon, LV_SYMBOL_CHARGE);
-    lv_obj_set_style_text_font(imu_icon, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(imu_icon, lv_color_hex(0xf59e0b), 0);
-    lv_obj_align(imu_icon, LV_ALIGN_LEFT_MID, 8, 0);
-    
-    /* JY61P标题 */
-    lv_obj_t *imu_title = lv_label_create(imu_card);
-    lv_label_set_text(imu_title, "JY61P Sensor");
-    lv_obj_set_style_text_font(imu_title, btn_font, 0);
-    lv_obj_set_style_text_color(imu_title, lv_color_hex(0xf9fafb), 0);
-    lv_obj_align(imu_title, LV_ALIGN_LEFT_MID, 58, -14);
-    
-    /* JY61P描述 */
-    lv_obj_t *imu_desc = lv_label_create(imu_card);
-    lv_label_set_text(imu_desc, "Attitude and temperature");
-    lv_obj_set_style_text_font(imu_desc, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(imu_desc, lv_color_hex(0x9ca3af), 0);
-    lv_obj_align(imu_desc, LV_ALIGN_LEFT_MID, 58, 15);
-    
-    /* 右侧箭头指示�?*/
-    lv_obj_t *imu_arrow = lv_label_create(imu_card);
-    lv_label_set_text(imu_arrow, LV_SYMBOL_RIGHT);
-    lv_obj_set_style_text_font(imu_arrow, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(imu_arrow, lv_color_hex(0xf59e0b), 0);
-    lv_obj_align(imu_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
-    
-    /* 点击整个卡片触发事件 */
-    lv_obj_add_flag(imu_card, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(imu_card, imu_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
-
-    /* 创建串口显示按钮 - 现代化卡片设�?*/
-    lv_obj_t *uart_card = lv_obj_create(scr);
-    lv_obj_set_size(uart_card, 300, 86);
-    lv_obj_align(uart_card, LV_ALIGN_TOP_MID, 0, 292);
-    lv_obj_set_style_bg_color(uart_card, lv_color_hex(0x1f2937), 0);
-    lv_obj_set_style_bg_color(uart_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
-    lv_obj_set_style_bg_opa(uart_card, LV_OPA_100, 0);
-    lv_obj_set_style_border_width(uart_card, 1, 0);
-    lv_obj_set_style_border_color(uart_card, lv_color_hex(0x374151), 0);
-    lv_obj_set_style_radius(uart_card, 8, 0);
-    lv_obj_set_style_shadow_width(uart_card, 0, 0);
-    lv_obj_set_style_shadow_opa(uart_card, LV_OPA_0, 0);
-    lv_obj_set_style_pad_all(uart_card, 12, 0);
-    lv_obj_clear_flag(uart_card, LV_OBJ_FLAG_SCROLLABLE);
-
-    /* 串口图标 */
-    lv_obj_t *uart_icon = lv_label_create(uart_card);
-    lv_label_set_text(uart_icon, LV_SYMBOL_LIST);
-    lv_obj_set_style_text_font(uart_icon, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(uart_icon, lv_color_hex(0x38bdf8), 0);
-    lv_obj_align(uart_icon, LV_ALIGN_LEFT_MID, 8, 0);
-
-    /* 串口号称 */
-    lv_obj_t *uart_title = lv_label_create(uart_card);
-    lv_label_set_text(uart_title, "UART Monitor");
-    lv_obj_set_style_text_font(uart_title, btn_font, 0);
-    lv_obj_set_style_text_color(uart_title, lv_color_hex(0xf9fafb), 0);
-    lv_obj_align(uart_title, LV_ALIGN_LEFT_MID, 58, -14);
-
-    /* 串口描述 */
-    lv_obj_t *uart_desc = lv_label_create(uart_card);
-    lv_label_set_text(uart_desc, "Command and data log");
-    lv_obj_set_style_text_font(uart_desc, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(uart_desc, lv_color_hex(0x9ca3af), 0);
-    lv_obj_align(uart_desc, LV_ALIGN_LEFT_MID, 58, 15);
-
-    /* 右侧箭头指示�?*/
-    lv_obj_t *uart_arrow = lv_label_create(uart_card);
-    lv_label_set_text(uart_arrow, LV_SYMBOL_RIGHT);
-    lv_obj_set_style_text_font(uart_arrow, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(uart_arrow, lv_color_hex(0x38bdf8), 0);
-    lv_obj_align(uart_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
-
-    /* 点击整个卡片触发事件 */
-    lv_obj_add_flag(uart_card, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(uart_card, uart_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
-
+    /* 创建医嘱提醒卡片 */
     lv_obj_t *medical_card = lv_obj_create(scr);
     lv_obj_set_size(medical_card, 300, 74);
-    lv_obj_align(medical_card, LV_ALIGN_TOP_MID, 0, 390);
+    lv_obj_align(medical_card, LV_ALIGN_TOP_MID, 0, 120);
     lv_obj_set_style_bg_color(medical_card, lv_color_hex(0x1f2937), 0);
     lv_obj_set_style_bg_color(medical_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(medical_card, LV_OPA_100, 0);
@@ -1105,6 +1020,7 @@ static void lv_home_screen(void)
     lv_obj_add_flag(medical_card, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(medical_card, medical_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
     
+    /* 显示Logo（支持连续点击进入开发者模式） */
     lv_logo_show(lv_scr_act(), 15, 15);
 }
 
@@ -2074,4 +1990,179 @@ void lv_uart4_display(void)
     {
         g_uart_timer = lv_timer_create(uart_data_timer_cb, 100, NULL);
     }
+}
+
+/* 返回主界面按钮回调函数 */
+static void developer_back_event_cb(lv_event_t *e);
+
+/* 开发者界面 */
+void lv_developer_screen(void)
+{
+    /* 清除当前屏幕所有对象 */
+    lv_obj_clean(lv_scr_act());
+    
+    /* 设置背景色 */
+    lv_obj_t *scr = lv_scr_act();
+    const lv_font_t *btn_font = &lv_font_montserrat_20;
+    lv_obj_set_style_bg_color(scr, lv_color_hex(0x1a1a2e), 0);
+    
+    /* 显示Logo */
+    lv_logo_show(scr, 15, 15);
+    
+    /* 创建标题 */
+    lv_obj_t *title = lv_label_create(scr);
+    lv_label_set_text(title, "Developer Mode");
+    lv_obj_set_style_text_font(title, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(title, lv_color_hex(0x4ecca3), 0);
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 70);
+    
+    /* 创建电机控制卡片 */
+    lv_obj_t *motor_card = lv_obj_create(scr);
+    lv_obj_set_size(motor_card, 300, 86);
+    lv_obj_align(motor_card, LV_ALIGN_TOP_MID, 0, 120);
+    lv_obj_set_style_bg_color(motor_card, lv_color_hex(0x1f2937), 0);
+    lv_obj_set_style_bg_color(motor_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
+    lv_obj_set_style_bg_opa(motor_card, LV_OPA_100, 0);
+    lv_obj_set_style_border_width(motor_card, 1, 0);
+    lv_obj_set_style_border_color(motor_card, lv_color_hex(0x374151), 0);
+    lv_obj_set_style_radius(motor_card, 8, 0);
+    lv_obj_set_style_shadow_width(motor_card, 0, 0);
+    lv_obj_set_style_shadow_opa(motor_card, LV_OPA_0, 0);
+    lv_obj_set_style_pad_all(motor_card, 12, 0);
+    lv_obj_clear_flag(motor_card, LV_OBJ_FLAG_SCROLLABLE);
+    
+    lv_obj_t *motor_icon = lv_label_create(motor_card);
+    lv_label_set_text(motor_icon, LV_SYMBOL_SETTINGS);
+    lv_obj_set_style_text_font(motor_icon, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(motor_icon, lv_color_hex(0x22c55e), 0);
+    lv_obj_align(motor_icon, LV_ALIGN_LEFT_MID, 8, 0);
+    
+    lv_obj_t *motor_title = lv_label_create(motor_card);
+    lv_label_set_text(motor_title, "Motor Control");
+    lv_obj_set_style_text_font(motor_title, btn_font, 0);
+    lv_obj_set_style_text_color(motor_title, lv_color_hex(0xf9fafb), 0);
+    lv_obj_align(motor_title, LV_ALIGN_LEFT_MID, 58, -14);
+    
+    lv_obj_t *motor_desc = lv_label_create(motor_card);
+    lv_label_set_text(motor_desc, "Speed and direction");
+    lv_obj_set_style_text_font(motor_desc, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(motor_desc, lv_color_hex(0x9ca3af), 0);
+    lv_obj_align(motor_desc, LV_ALIGN_LEFT_MID, 58, 15);
+    
+    lv_obj_t *motor_arrow = lv_label_create(motor_card);
+    lv_label_set_text(motor_arrow, LV_SYMBOL_RIGHT);
+    lv_obj_set_style_text_font(motor_arrow, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(motor_arrow, lv_color_hex(0x22c55e), 0);
+    lv_obj_align(motor_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
+    
+    lv_obj_add_flag(motor_card, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(motor_card, motor_btn_developer_event_cb, LV_EVENT_CLICKED, NULL);
+    
+    /* 创建JY61P传感器卡片 */
+    lv_obj_t *imu_card = lv_obj_create(scr);
+    lv_obj_set_size(imu_card, 300, 86);
+    lv_obj_align(imu_card, LV_ALIGN_TOP_MID, 0, 218);
+    lv_obj_set_style_bg_color(imu_card, lv_color_hex(0x1f2937), 0);
+    lv_obj_set_style_bg_color(imu_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
+    lv_obj_set_style_bg_opa(imu_card, LV_OPA_100, 0);
+    lv_obj_set_style_border_width(imu_card, 1, 0);
+    lv_obj_set_style_border_color(imu_card, lv_color_hex(0x374151), 0);
+    lv_obj_set_style_radius(imu_card, 8, 0);
+    lv_obj_set_style_shadow_width(imu_card, 0, 0);
+    lv_obj_set_style_shadow_opa(imu_card, LV_OPA_0, 0);
+    lv_obj_set_style_pad_all(imu_card, 12, 0);
+    lv_obj_clear_flag(imu_card, LV_OBJ_FLAG_SCROLLABLE);
+    
+    lv_obj_t *imu_icon = lv_label_create(imu_card);
+    lv_label_set_text(imu_icon, LV_SYMBOL_CHARGE);
+    lv_obj_set_style_text_font(imu_icon, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(imu_icon, lv_color_hex(0xf59e0b), 0);
+    lv_obj_align(imu_icon, LV_ALIGN_LEFT_MID, 8, 0);
+    
+    lv_obj_t *imu_title = lv_label_create(imu_card);
+    lv_label_set_text(imu_title, "JY61P Sensor");
+    lv_obj_set_style_text_font(imu_title, btn_font, 0);
+    lv_obj_set_style_text_color(imu_title, lv_color_hex(0xf9fafb), 0);
+    lv_obj_align(imu_title, LV_ALIGN_LEFT_MID, 58, -14);
+    
+    lv_obj_t *imu_desc = lv_label_create(imu_card);
+    lv_label_set_text(imu_desc, "Attitude and temperature");
+    lv_obj_set_style_text_font(imu_desc, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(imu_desc, lv_color_hex(0x9ca3af), 0);
+    lv_obj_align(imu_desc, LV_ALIGN_LEFT_MID, 58, 15);
+    
+    lv_obj_t *imu_arrow = lv_label_create(imu_card);
+    lv_label_set_text(imu_arrow, LV_SYMBOL_RIGHT);
+    lv_obj_set_style_text_font(imu_arrow, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(imu_arrow, lv_color_hex(0xf59e0b), 0);
+    lv_obj_align(imu_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
+    
+    lv_obj_add_flag(imu_card, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(imu_card, imu_btn_developer_event_cb, LV_EVENT_CLICKED, NULL);
+    
+    /* 创建UART监控卡片 */
+    lv_obj_t *uart_card = lv_obj_create(scr);
+    lv_obj_set_size(uart_card, 300, 86);
+    lv_obj_align(uart_card, LV_ALIGN_TOP_MID, 0, 316);
+    lv_obj_set_style_bg_color(uart_card, lv_color_hex(0x1f2937), 0);
+    lv_obj_set_style_bg_color(uart_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
+    lv_obj_set_style_bg_opa(uart_card, LV_OPA_100, 0);
+    lv_obj_set_style_border_width(uart_card, 1, 0);
+    lv_obj_set_style_border_color(uart_card, lv_color_hex(0x374151), 0);
+    lv_obj_set_style_radius(uart_card, 8, 0);
+    lv_obj_set_style_shadow_width(uart_card, 0, 0);
+    lv_obj_set_style_shadow_opa(uart_card, LV_OPA_0, 0);
+    lv_obj_set_style_pad_all(uart_card, 12, 0);
+    lv_obj_clear_flag(uart_card, LV_OBJ_FLAG_SCROLLABLE);
+    
+    lv_obj_t *uart_icon = lv_label_create(uart_card);
+    lv_label_set_text(uart_icon, LV_SYMBOL_LIST);
+    lv_obj_set_style_text_font(uart_icon, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(uart_icon, lv_color_hex(0x38bdf8), 0);
+    lv_obj_align(uart_icon, LV_ALIGN_LEFT_MID, 8, 0);
+    
+    lv_obj_t *uart_title = lv_label_create(uart_card);
+    lv_label_set_text(uart_title, "UART Monitor");
+    lv_obj_set_style_text_font(uart_title, btn_font, 0);
+    lv_obj_set_style_text_color(uart_title, lv_color_hex(0xf9fafb), 0);
+    lv_obj_align(uart_title, LV_ALIGN_LEFT_MID, 58, -14);
+    
+    lv_obj_t *uart_desc = lv_label_create(uart_card);
+    lv_label_set_text(uart_desc, "Command and data log");
+    lv_obj_set_style_text_font(uart_desc, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(uart_desc, lv_color_hex(0x9ca3af), 0);
+    lv_obj_align(uart_desc, LV_ALIGN_LEFT_MID, 58, 15);
+    
+    lv_obj_t *uart_arrow = lv_label_create(uart_card);
+    lv_label_set_text(uart_arrow, LV_SYMBOL_RIGHT);
+    lv_obj_set_style_text_font(uart_arrow, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(uart_arrow, lv_color_hex(0x38bdf8), 0);
+    lv_obj_align(uart_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
+    
+    lv_obj_add_flag(uart_card, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(uart_card, uart_btn_developer_event_cb, LV_EVENT_CLICKED, NULL);
+    
+    /* 创建返回按钮 */
+    lv_obj_t *back_btn = lv_btn_create(scr);
+    lv_obj_set_size(back_btn, 120, 40);
+    lv_obj_align(back_btn, LV_ALIGN_BOTTOM_MID, 0, -50);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x3db88a), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(back_btn, 8, 0);
+    
+    /* 创建按钮标签 */
+    lv_obj_t *back_label = lv_label_create(back_btn);
+    lv_label_set_text(back_label, "Back");
+    lv_obj_set_style_text_font(back_label, &lv_font_montserrat_18, 0);
+    lv_obj_center(back_label);
+    
+    /* 添加点击事件回调 */
+    lv_obj_add_event_cb(back_btn, developer_back_event_cb, LV_EVENT_CLICKED, NULL);
+}
+
+/* 返回主界面按钮回调函数 */
+static void developer_back_event_cb(lv_event_t *e)
+{
+    /* 返回主界面 */
+    lv_home_screen();
 }

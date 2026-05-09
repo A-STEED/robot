@@ -8,8 +8,10 @@
 
 #if defined(LV_LVGL_H_INCLUDE_SIMPLE)
     #include "lvgl.h"
+    #include "lv_logo.h"
 #else
     #include "lvgl/lvgl.h"
+    #include "lv_logo.h"
 #endif
 
 
@@ -81,6 +83,15 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMAGE_LV_LOGO
   0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 0x65, 0x29, 
 };
 
+/** @brief 当前连续点击次数 */
+uint32_t g_logo_click_count = 0;
+/** @brief 上次点击的时间戳 */
+uint32_t g_logo_last_click_time = 0;
+
+/** @brief Logo点击事件回调函数声明 */
+static void logo_click_event_cb(lv_event_t *e);
+
+/** @brief Logo图像描述符 */
 const lv_image_dsc_t lv_logo = {
   .header.cf = LV_COLOR_FORMAT_RGB565,
   .header.magic = LV_IMAGE_HEADER_MAGIC,
@@ -90,10 +101,60 @@ const lv_image_dsc_t lv_logo = {
   .data = lv_logo_map,
 };
 
+/**
+ * @brief 在指定界面显示Logo
+ * @param parent 父对象(通常是屏幕)
+ * @param x X偏移量(相对于左上角)
+ * @param y Y偏移量(相对于左上角)
+ */
 void lv_logo_show(lv_obj_t *parent, int32_t x, int32_t y)
 {
+    /* 创建Logo图像对象 */
     lv_obj_t *logo_img = lv_image_create(parent);
+    /* 设置Logo图像源 */
     lv_image_set_src(logo_img, &lv_logo);
+    /* 设置Logo位置 */
     lv_obj_align(logo_img, LV_ALIGN_TOP_LEFT, x, y);
+    /* 设置Logo尺寸 */
     lv_obj_set_size(logo_img, 57, 57);
+    
+    /* 使Logo可点击 */
+    lv_obj_add_flag(logo_img, LV_OBJ_FLAG_CLICKABLE);
+    /* 添加点击事件回调 */
+    lv_obj_add_event_cb(logo_img, logo_click_event_cb, LV_EVENT_CLICKED, NULL);
+}
+
+/**
+ * @brief Logo点击事件回调函数
+ * @param e LVGL事件对象
+ */
+static void logo_click_event_cb(lv_event_t *e)
+{
+    /* 获取当前系统时间戳 */
+    uint32_t now = lv_tick_get();
+    
+    /* 检查是否在超时时间内 */
+    if ((now - g_logo_last_click_time) < LOGO_CLICK_TIMEOUT_MS)
+    {
+        /* 在超时时间内，增加点击计数 */
+        g_logo_click_count++;
+    }
+    else
+    {
+        /* 超时，重置计数为1 */
+        g_logo_click_count = 1;
+    }
+    
+    /* 更新上次点击时间 */
+    g_logo_last_click_time = now;
+    
+    /* 检查是否达到触发阈值 */
+    if (g_logo_click_count >= LOGO_CLICK_THRESHOLD)
+    {
+        /* 声明并调用开发者界面函数 */
+        extern void lv_developer_screen(void);
+        lv_developer_screen();
+        /* 重置计数 */
+        g_logo_click_count = 0;
+    }
 }
