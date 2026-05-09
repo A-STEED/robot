@@ -2495,6 +2495,11 @@
               <FileType>1</FileType>
               <FilePath>..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM7\r0p1\port.c</FilePath>
             </File>
+            <File>
+              <FileName>lv_logo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Middlewares\LVGL\GUI_APP\lv_logo.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

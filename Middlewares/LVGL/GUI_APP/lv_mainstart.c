@@ -12,6 +12,7 @@
  */
  
 #include "LVGL/GUI_APP/lv_mainstart.h"
+#include "LVGL/GUI_APP/lv_logo.h"
 #include "lvgl.h"
 #include <stdio.h>
 #include <string.h>
@@ -1103,6 +1104,8 @@ static void lv_home_screen(void)
 
     lv_obj_add_flag(medical_card, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(medical_card, medical_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
+    
+    lv_logo_show(lv_scr_act(), 15, 15);
 }
 
 

@@ -389,6 +389,7 @@
 "..\..\output\timers.o"
 "..\..\output\heap_4.o"
 "..\..\output\port.o"
+"..\..\output\lv_logo.o"
 "..\..\output\robot_ai.o"
 "..\..\Middlewares\ST\AI\Lib\NetworkRuntime1020_CM7_Keil.lib"
 --strict --scatter "..\..\Output\STM32H723.sct"
