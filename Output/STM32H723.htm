@@ -3,7 +3,7 @@
 <title>Static Call Graph - [..\..\Output\STM32H723.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ..\..\Output\STM32H723.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Sat May 09 22:21:14 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Sat May 09 22:25:57 2026
 <BR><P>
 <H3>Maximum Stack Usage =       1404 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -4384,7 +4384,7 @@ Global Symbols
 </UL>
 <P><STRONG><a name="[2d0]"></a>lv_array_at</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, lv_array.o(i.lv_array_at))
 <BR><BR>[Called By]<UL><LI><a href="#[341]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_send
-<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
+<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
 <LI><a href="#[2cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cleanup_event_list
 </UL>
 
@@ -5071,36 +5071,36 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> lvgl_demo.o(i.lvgl_demo)
 </UL>
-<P><STRONG><a name="[2c1]"></a>lv_developer_screen</STRONG> (Thumb, 1642 bytes, Stack size 56 bytes, lv_mainstart.o(i.lv_developer_screen))
-<BR><BR>[Stack]<UL><LI>Max Depth = 868<LI>Call Chain = lv_developer_screen &rArr; lv_logo_show &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
+<P><STRONG><a name="[2c1]"></a>lv_developer_screen</STRONG> (Thumb, 1684 bytes, Stack size 56 bytes, lv_mainstart.o(i.lv_developer_screen))
+<BR><BR>[Stack]<UL><LI>Max Depth = 788<LI>Call Chain = lv_developer_screen &rArr; lv_obj_clean &rArr; lv_obj_scroll_to &rArr; lv_obj_scroll_by_bounded &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[431]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[430]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_screen_active
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 </UL>
 <BR>[Called By]<UL><LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;back_to_home_event_cb
 <LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;logo_click_event_cb
@@ -5115,7 +5115,7 @@ Global Symbols
 <LI><a href="#[44c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_add
 <LI><a href="#[44a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_style_all
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
 <LI><a href="#[29a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_ins_head
 <LI><a href="#[3a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
@@ -6545,7 +6545,7 @@ Global Symbols
 <LI><a href="#[4ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_y2
 <LI><a href="#[4c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_y
 <LI><a href="#[4c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align_to
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[4cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_calculate_style_text_align
 <LI><a href="#[455]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_vertical_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
@@ -6588,22 +6588,22 @@ Global Symbols
 <P><STRONG><a name="[4cf]"></a>lv_emergency_alarm_screen</STRONG> (Thumb, 226 bytes, Stack size 16 bytes, lv_mainstart.o(i.lv_emergency_alarm_screen))
 <BR><BR>[Stack]<UL><LI>Max Depth = 572<LI>Call Chain = lv_emergency_alarm_screen &rArr; lv_label_set_text &rArr; lv_label_refr_text &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_pct
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 </UL>
@@ -6807,7 +6807,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 </UL>
 
-<P><STRONG><a name="[4d1]"></a>lv_event_remove_all</STRONG> (Thumb, 60 bytes, Stack size 16 bytes, lv_event.o(i.lv_event_remove_all))
+<P><STRONG><a name="[4d0]"></a>lv_event_remove_all</STRONG> (Thumb, 60 bytes, Stack size 16 bytes, lv_event.o(i.lv_event_remove_all))
 <BR><BR>[Stack]<UL><LI>Max Depth = 172<LI>Call Chain = lv_event_remove_all &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_array_at
@@ -6953,7 +6953,7 @@ Global Symbols
 <P><STRONG><a name="[2ad]"></a>lv_free</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, lv_mem.o(i.lv_free))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = lv_free &rArr; lv_free_core &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
+<BR>[Calls]<UL><LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
 </UL>
 <BR>[Called By]<UL><LI><a href="#[571]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_style_reset
 <LI><a href="#[570]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_style_remove_prop
@@ -6968,7 +6968,7 @@ Global Symbols
 <LI><a href="#[53e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;update_obj_state
 <LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_destructor
 <LI><a href="#[337]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[45b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_sw_mask_cleanup
 <LI><a href="#[318]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_dispatch
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_refr_timer
@@ -7040,11 +7040,11 @@ Global Symbols
 <LI><a href="#[534]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_textarea_set_placeholder_text
 </UL>
 
-<P><STRONG><a name="[4d2]"></a>lv_free_core</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, lv_mem_core_builtin.o(i.lv_free_core))
+<P><STRONG><a name="[4d1]"></a>lv_free_core</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, lv_mem_core_builtin.o(i.lv_free_core))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = lv_free_core &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
-<LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_block_size
+<BR>[Calls]<UL><LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
+<LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_block_size
 </UL>
 <BR>[Called By]<UL><LI><a href="#[345]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc
 <LI><a href="#[2ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free
@@ -7068,7 +7068,7 @@ Global Symbols
 <LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_bin_decoder_info
 </UL>
 
-<P><STRONG><a name="[4d5]"></a>lv_fs_init</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_fs.o(i.lv_fs_init))
+<P><STRONG><a name="[4d4]"></a>lv_fs_init</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_fs.o(i.lv_fs_init))
 <BR><BR>[Calls]<UL><LI><a href="#[3a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_init
@@ -7110,19 +7110,19 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[503]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_layout_init
 </UL>
 
-<P><STRONG><a name="[4d6]"></a>lv_group_add_obj</STRONG> (Thumb, 136 bytes, Stack size 16 bytes, lv_group.o(i.lv_group_add_obj))
+<P><STRONG><a name="[4d5]"></a>lv_group_add_obj</STRONG> (Thumb, 136 bytes, Stack size 16 bytes, lv_group.o(i.lv_group_add_obj))
 <BR><BR>[Stack]<UL><LI>Max Depth = 428<LI>Call Chain = lv_group_add_obj &rArr; lv_group_remove_obj &rArr; focus_next_core &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<BR>[Calls]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 <LI><a href="#[45a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_ins_tail
 <LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_get_head
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 </UL>
 <BR>[Called By]<UL><LI><a href="#[40c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
 </UL>
 
-<P><STRONG><a name="[4d9]"></a>lv_group_focus_next</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, lv_group.o(i.lv_group_focus_next))
+<P><STRONG><a name="[4d8]"></a>lv_group_focus_next</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, lv_group.o(i.lv_group_focus_next))
 <BR><BR>[Stack]<UL><LI>Max Depth = 396<LI>Call Chain = lv_group_focus_next &rArr; focus_next_core &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
@@ -7146,7 +7146,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[388]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;indev_proc_press
 </UL>
 
-<P><STRONG><a name="[4da]"></a>lv_group_focus_prev</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, lv_group.o(i.lv_group_focus_prev))
+<P><STRONG><a name="[4d9]"></a>lv_group_focus_prev</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, lv_group.o(i.lv_group_focus_prev))
 <BR><BR>[Stack]<UL><LI>Max Depth = 396<LI>Call Chain = lv_group_focus_prev &rArr; focus_next_core &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
@@ -7175,19 +7175,19 @@ Global Symbols
 <LI><a href="#[4f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_read
 </UL>
 
-<P><STRONG><a name="[4db]"></a>lv_group_get_obj_count</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_group.o(i.lv_group_get_obj_count))
+<P><STRONG><a name="[4da]"></a>lv_group_get_obj_count</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_group.o(i.lv_group_get_obj_count))
 <BR><BR>[Calls]<UL><LI><a href="#[428]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_get_len
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_read
 </UL>
 
-<P><STRONG><a name="[4dc]"></a>lv_group_init</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_group.o(i.lv_group_init))
+<P><STRONG><a name="[4db]"></a>lv_group_init</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_group.o(i.lv_group_init))
 <BR><BR>[Calls]<UL><LI><a href="#[3a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_init
 </UL>
 
-<P><STRONG><a name="[4d7]"></a>lv_group_remove_obj</STRONG> (Thumb, 282 bytes, Stack size 24 bytes, lv_group.o(i.lv_group_remove_obj))
+<P><STRONG><a name="[4d6]"></a>lv_group_remove_obj</STRONG> (Thumb, 282 bytes, Stack size 24 bytes, lv_group.o(i.lv_group_remove_obj))
 <BR><BR>[Stack]<UL><LI>Max Depth = 412<LI>Call Chain = lv_group_remove_obj &rArr; focus_next_core &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
@@ -7203,10 +7203,10 @@ Global Symbols
 <LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 </UL>
 <BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_destructor
-<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
+<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
 </UL>
 
-<P><STRONG><a name="[4dd]"></a>lv_group_send_data</STRONG> (Thumb, 50 bytes, Stack size 16 bytes, lv_group.o(i.lv_group_send_data))
+<P><STRONG><a name="[4dc]"></a>lv_group_send_data</STRONG> (Thumb, 50 bytes, Stack size 16 bytes, lv_group.o(i.lv_group_send_data))
 <BR><BR>[Stack]<UL><LI>Max Depth = 284<LI>Call Chain = lv_group_send_data &rArr; lv_obj_send_event &rArr; event_send_core &rArr;  event_send_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
@@ -7270,7 +7270,7 @@ Global Symbols
 <LI><a href="#[40b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_create_obj
 </UL>
 <BR>[Called By]<UL><LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_menu_constructor
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 </UL>
 
 <P><STRONG><a name="[409]"></a>lv_image_decoder_add_to_cache</STRONG> (Thumb, 64 bytes, Stack size 24 bytes, lv_image_decoder.o(i.lv_image_decoder_add_to_cache))
@@ -7448,7 +7448,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_image_event
 <LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_menu_constructor
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 </UL>
 
 <P><STRONG><a name="[483]"></a>lv_image_src_get_type</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, lv_draw_image.o(i.lv_image_src_get_type))
@@ -7464,36 +7464,36 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 764<LI>Call Chain = lv_imu_display &rArr; lv_obj_clean &rArr; lv_obj_scroll_to &rArr; lv_obj_scroll_by_bounded &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[455]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_vertical_resolution
 <LI><a href="#[37f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_horizontal_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[2cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_width
 <LI><a href="#[2ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_height
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[431]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[3de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_create
 <LI><a href="#[430]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_screen_active
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 </UL>
@@ -7556,7 +7556,7 @@ Global Symbols
 
 <P><STRONG><a name="[356]"></a>lv_indev_get_group</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_indev.o(i.lv_indev_get_group))
 <BR><BR>[Called By]<UL><LI><a href="#[3ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
 <LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 </UL>
@@ -7567,7 +7567,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[53d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_scrollbar_area
 <LI><a href="#[3ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
 <LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 <LI><a href="#[553]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;obj_delete_core
@@ -7606,7 +7606,7 @@ Global Symbols
 <P><STRONG><a name="[355]"></a>lv_indev_get_type</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_indev.o(i.lv_indev_get_type))
 <BR><BR>[Called By]<UL><LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_event
 <LI><a href="#[3ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
 <LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 <LI><a href="#[553]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;obj_delete_core
@@ -7641,12 +7641,12 @@ Global Symbols
 <LI><a href="#[38d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_has_state
 <LI><a href="#[33c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_has_flag
 <LI><a href="#[3ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
-<LI><a href="#[4dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_send_data
-<LI><a href="#[4db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_obj_count
+<LI><a href="#[4dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_send_data
+<LI><a href="#[4da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_obj_count
 <LI><a href="#[4f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_focused
 <LI><a href="#[3ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_editing
-<LI><a href="#[4da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_prev
-<LI><a href="#[4d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_next
+<LI><a href="#[4d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_prev
+<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_next
 <LI><a href="#[2aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tick_get
 <LI><a href="#[2a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tick_elaps
 <LI><a href="#[392]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_scroll_handler
@@ -7776,7 +7776,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[29e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
 <LI><a href="#[505]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_style_init
 <LI><a href="#[3a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
-<LI><a href="#[4dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_init
+<LI><a href="#[4db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_init
 <LI><a href="#[506]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_refr_init
 <LI><a href="#[4b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_sw_init
 <LI><a href="#[504]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_init
@@ -7785,7 +7785,7 @@ Global Symbols
 <LI><a href="#[503]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_layout_init
 <LI><a href="#[3fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_bin_decoder_init
 <LI><a href="#[3dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_core_init
-<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_fs_init
+<LI><a href="#[4d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_fs_init
 <LI><a href="#[4fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_rand_set_seed
 <LI><a href="#[502]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_core_init
 <LI><a href="#[501]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_os_init
@@ -7876,7 +7876,7 @@ Global Symbols
 <LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;medical_textarea_event_cb
 </UL>
 
-<P><STRONG><a name="[435]"></a>lv_label_create</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, lv_label.o(i.lv_label_create))
+<P><STRONG><a name="[434]"></a>lv_label_create</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, lv_label.o(i.lv_label_create))
 <BR><BR>[Stack]<UL><LI>Max Depth = 492<LI>Call Chain = lv_label_create &rArr; lv_obj_class_init_obj &rArr; lv_theme_apply &rArr; lv_obj_remove_style_all &rArr; lv_obj_remove_style &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[40c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
@@ -8143,9 +8143,9 @@ Global Symbols
 <LI><a href="#[450]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_next
 <LI><a href="#[38a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_delete
 <LI><a href="#[354]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_next
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
-<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
+<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_refr_timer
 <LI><a href="#[4f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_reset
 <LI><a href="#[489]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_sw_get_blend_handler
@@ -8168,7 +8168,7 @@ Global Symbols
 <LI> lv_group.o(i.lv_group_add_obj)
 </UL>
 <P><STRONG><a name="[428]"></a>lv_ll_get_len</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, lv_ll.o(i.lv_ll_get_len))
-<BR><BR>[Called By]<UL><LI><a href="#[4db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_obj_count
+<BR><BR>[Called By]<UL><LI><a href="#[4da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_obj_count
 <LI><a href="#[429]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_chart_get_point_pos_by_id
 <LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_chart_event
 </UL>
@@ -8182,7 +8182,7 @@ Global Symbols
 <LI><a href="#[450]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_next
 <LI><a href="#[38a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_delete
 <LI><a href="#[354]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_next
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_refr_timer
 <LI><a href="#[4f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_reset
@@ -8216,7 +8216,7 @@ Global Symbols
 </UL>
 <P><STRONG><a name="[e8]"></a>lv_ll_get_tail</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_ll.o(i.lv_ll_get_tail))
 <BR><BR>[Called By]<UL><LI><a href="#[540]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;trans_delete
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[14b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_victim_cb
 <LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_chart_event
 <LI><a href="#[5a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scale_draw_main
@@ -8232,11 +8232,11 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[505]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_style_init
 <LI><a href="#[4fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_init
 <LI><a href="#[446]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
-<LI><a href="#[4dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_init
+<LI><a href="#[4db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_init
 <LI><a href="#[4b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_sw_init
 <LI><a href="#[4e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_image_decoder_init
 <LI><a href="#[3dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_core_init
-<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_fs_init
+<LI><a href="#[4d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_fs_init
 <LI><a href="#[502]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_core_init
 <LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_size_cb
 <LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_cnt_cb
@@ -8274,7 +8274,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_malloc
 </UL>
-<BR>[Called By]<UL><LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
+<BR>[Called By]<UL><LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_refr_timer
 <LI><a href="#[4ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_mem_init
 </UL>
@@ -8299,7 +8299,7 @@ Global Symbols
 <LI><a href="#[42f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_handler
 <LI><a href="#[38a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_delete
 <LI><a href="#[337]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_refr_timer
 <LI><a href="#[2bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_delete
 <LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;anim_timer
@@ -8311,18 +8311,17 @@ Global Symbols
 <LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_scale_destructor
 </UL>
 
-<P><STRONG><a name="[434]"></a>lv_logo_show</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, lv_logo.o(i.lv_logo_show))
+<P><STRONG><a name="[4de]"></a>lv_logo_show</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, lv_logo.o(i.lv_logo_show))
 <BR><BR>[Stack]<UL><LI>Max Depth = 812<LI>Call Chain = lv_logo_show &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[4e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_image_set_src
 <LI><a href="#[4e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_image_create
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_home_screen
-<LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
 <P><STRONG><a name="[42d]"></a>lv_mainstart</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, lv_mainstart.o(i.lv_mainstart))
@@ -8384,7 +8383,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = lv_malloc_core &rArr; lv_tlsf_malloc &rArr; block_locate_free
 </UL>
 <BR>[Calls]<UL><LI><a href="#[52f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_malloc
-<LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_block_size
+<LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_block_size
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_malloc
 <LI><a href="#[345]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc
@@ -8400,7 +8399,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
 <LI><a href="#[40b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_create_obj
 <LI><a href="#[53e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;update_obj_state
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 <LI><a href="#[320]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_layer_create
 <LI><a href="#[382]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_sw_mask_radius_init
 <LI><a href="#[46b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_create_unit
@@ -8434,38 +8433,38 @@ Global Symbols
 <LI>Call Chain = lv_medical_reminder &rArr; lv_textarea_set_text &rArr; lv_textarea_add_char &rArr;  lv_textarea_add_text (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[455]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_vertical_resolution
 <LI><a href="#[37f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_horizontal_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[2cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_width
 <LI><a href="#[2ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_height
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[431]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[3de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_create
 <LI><a href="#[430]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_screen_active
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_pct
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[514]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_keyboard_set_mode
@@ -8654,7 +8653,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 180<LI>Call Chain = lv_obj_add_event_cb &rArr; lv_event_add &rArr; lv_array_push_back &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[44c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_add
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_calendar_constructor
 <LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_constructor
@@ -8666,7 +8665,7 @@ Global Symbols
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tileview_constructor
 <LI><a href="#[53b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_motor_control
 <LI><a href="#[2c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_home_screen
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 <LI><a href="#[5f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_uart4_display
 <LI><a href="#[530]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_medical_reminder
 <LI><a href="#[385]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_imu_display
@@ -8684,7 +8683,7 @@ Global Symbols
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
 <LI><a href="#[2c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_parent
 <LI><a href="#[4f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_focused
-<LI><a href="#[4d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_next
+<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_next
 </UL>
 <BR>[Called By]<UL><LI><a href="#[322]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_mask_rect
 <LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_constructor
@@ -8713,7 +8712,7 @@ Global Symbols
 <LI><a href="#[53b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_motor_control
 <LI><a href="#[2c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_home_screen
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;keyboard_event_cb
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 <LI><a href="#[530]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_medical_reminder
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
@@ -8745,7 +8744,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;theme_apply
 </UL>
 
-<P><STRONG><a name="[438]"></a>lv_obj_align</STRONG> (Thumb, 96 bytes, Stack size 24 bytes, lv_obj_pos.o(i.lv_obj_align))
+<P><STRONG><a name="[437]"></a>lv_obj_align</STRONG> (Thumb, 96 bytes, Stack size 24 bytes, lv_obj_pos.o(i.lv_obj_align))
 <BR><BR>[Stack]<UL><LI>Max Depth = 468<LI>Call Chain = lv_obj_align &rArr; lv_obj_set_style_y &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[547]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_y
@@ -8757,7 +8756,7 @@ Global Symbols
 <LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_keyboard_constructor
 <LI><a href="#[53b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_motor_control
 <LI><a href="#[2c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_home_screen
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 <LI><a href="#[5f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_uart4_display
 <LI><a href="#[530]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_medical_reminder
 <LI><a href="#[385]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_imu_display
@@ -8792,7 +8791,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[4c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_dropdown_open
 </UL>
 
-<P><STRONG><a name="[4d8]"></a>lv_obj_allocate_spec_attr</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, lv_obj.o(i.lv_obj_allocate_spec_attr))
+<P><STRONG><a name="[4d7]"></a>lv_obj_allocate_spec_attr</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, lv_obj.o(i.lv_obj_allocate_spec_attr))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = lv_obj_allocate_spec_attr &rArr; lv_malloc_zeroed &rArr; lv_malloc_core &rArr; lv_tlsf_malloc &rArr; block_locate_free
 </UL>
 <BR>[Calls]<UL><LI><a href="#[404]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_malloc_zeroed
@@ -8810,7 +8809,7 @@ Global Symbols
 <LI><a href="#[40d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_ext_draw_size
 <LI><a href="#[40b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_create_obj
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
+<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
 <LI><a href="#[4c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_parent
 </UL>
 
@@ -8889,11 +8888,11 @@ Global Symbols
 <LI><a href="#[37f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_horizontal_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[404]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_malloc_zeroed
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 <LI><a href="#[2ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free
 </UL>
-<BR>[Called By]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<BR>[Called By]<UL><LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[40f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_buttonmatrix_create
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[4ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_dropdown_create
@@ -8918,10 +8917,10 @@ Global Symbols
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
 <LI><a href="#[2c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_parent
 <LI><a href="#[552]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_default
-<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
+<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
 </UL>
-<BR>[Called By]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<BR>[Called By]<UL><LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[40f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_buttonmatrix_create
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[4ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_dropdown_create
@@ -8949,7 +8948,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[439]"></a>lv_obj_create</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, lv_obj.o(i.lv_obj_create))
+<P><STRONG><a name="[438]"></a>lv_obj_create</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, lv_obj.o(i.lv_obj_create))
 <BR><BR>[Stack]<UL><LI>Max Depth = 492<LI>Call Chain = lv_obj_create &rArr; lv_obj_class_init_obj &rArr; lv_theme_apply &rArr; lv_obj_remove_style_all &rArr; lv_obj_remove_style &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[40c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
@@ -9207,7 +9206,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[38f]"></a>lv_obj_get_group</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, lv_obj.o(i.lv_obj_get_group))
-<BR><BR>[Called By]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<BR><BR>[Called By]<UL><LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
 <LI><a href="#[553]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;obj_delete_core
 <LI><a href="#[388]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;indev_proc_press
@@ -9282,12 +9281,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[3a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_y
 <LI><a href="#[58c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_x
 <LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_pos
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
 <LI><a href="#[4c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align_to
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 </UL>
 
 <P><STRONG><a name="[2c7]"></a>lv_obj_get_parent</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_obj_tree.o(i.lv_obj_get_parent))
@@ -9814,7 +9813,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[38d]"></a>lv_obj_has_state</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, lv_obj.o(i.lv_obj_has_state))
-<BR><BR>[Called By]<UL><LI><a href="#[4dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_send_data
+<BR><BR>[Called By]<UL><LI><a href="#[4dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_send_data
 <LI><a href="#[4f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_read
 <LI><a href="#[394]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;indev_proc_release
 <LI><a href="#[388]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;indev_proc_press
@@ -10211,7 +10210,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[351]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refr_size
 <LI><a href="#[543]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_style
@@ -10403,7 +10402,7 @@ Global Symbols
 <LI><a href="#[38a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_delete
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[3cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_readjust_scroll
 <LI><a href="#[575]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_scroll_by_bounded
@@ -10433,7 +10432,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[350]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_move_children_by
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[38b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_scroll_throw_handler
 <LI><a href="#[392]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_scroll_handler
@@ -10527,8 +10526,8 @@ Global Symbols
 <LI><a href="#[40c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
 <LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_event
 <LI><a href="#[3ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
-<LI><a href="#[4dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_send_data
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_send_data
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[390]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_obj
 <LI><a href="#[352]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 <LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scr_load_anim_start
@@ -10583,7 +10582,7 @@ Global Symbols
 <P><STRONG><a name="[3e3]"></a>lv_obj_set_ext_click_area</STRONG> (Thumb, 20 bytes, Stack size 16 bytes, lv_obj_pos.o(i.lv_obj_set_ext_click_area))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = lv_obj_set_ext_click_area &rArr; lv_obj_allocate_spec_attr &rArr; lv_malloc_zeroed &rArr; lv_malloc_core &rArr; lv_tlsf_malloc &rArr; block_locate_free
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<BR>[Calls]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_arc_constructor
 <LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_slider_constructor
@@ -10686,28 +10685,28 @@ Global Symbols
 <LI><a href="#[580]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_height
 <LI><a href="#[544]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_align
 <LI><a href="#[58a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_opa
-<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_opa
+<LI><a href="#[4dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_opa
 <LI><a href="#[58b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_letter_space
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
 <LI><a href="#[420]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_align
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
 <LI><a href="#[589]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_min_width
 <LI><a href="#[57c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_flex_track_place
 <LI><a href="#[57a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_flex_main_place
 <LI><a href="#[57f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_flex_grow
 <LI><a href="#[57e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_flex_flow
 <LI><a href="#[57b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_flex_cross_place
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[588]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_image_src
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[50a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_base_dir
@@ -10721,7 +10720,7 @@ Global Symbols
 <LI><a href="#[34f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_mark_layout_as_dirty
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 <LI><a href="#[2ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free
 <LI><a href="#[56a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_index
 </UL>
@@ -10744,7 +10743,7 @@ Global Symbols
 <P><STRONG><a name="[583]"></a>lv_obj_set_scroll_dir</STRONG> (Thumb, 30 bytes, Stack size 16 bytes, lv_obj_scroll.o(i.lv_obj_set_scroll_dir))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = lv_obj_set_scroll_dir &rArr; lv_obj_allocate_spec_attr &rArr; lv_malloc_zeroed &rArr; lv_malloc_core &rArr; lv_tlsf_malloc &rArr; block_locate_free
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<BR>[Calls]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tileview_event_cb
 </UL>
@@ -10752,7 +10751,7 @@ Global Symbols
 <P><STRONG><a name="[584]"></a>lv_obj_set_scroll_snap_x</STRONG> (Thumb, 22 bytes, Stack size 16 bytes, lv_obj_scroll.o(i.lv_obj_set_scroll_snap_x))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = lv_obj_set_scroll_snap_x &rArr; lv_obj_allocate_spec_attr &rArr; lv_malloc_zeroed &rArr; lv_malloc_core &rArr; lv_tlsf_malloc &rArr; block_locate_free
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<BR>[Calls]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tabview_set_tab_bar_position
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tileview_constructor
@@ -10761,7 +10760,7 @@ Global Symbols
 <P><STRONG><a name="[585]"></a>lv_obj_set_scroll_snap_y</STRONG> (Thumb, 22 bytes, Stack size 16 bytes, lv_obj_scroll.o(i.lv_obj_set_scroll_snap_y))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = lv_obj_set_scroll_snap_y &rArr; lv_obj_allocate_spec_attr &rArr; lv_malloc_zeroed &rArr; lv_malloc_core &rArr; lv_tlsf_malloc &rArr; block_locate_free
 </UL>
-<BR>[Calls]<UL><LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<BR>[Calls]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tabview_set_tab_bar_position
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tileview_constructor
@@ -10771,13 +10770,13 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 364<LI>Call Chain = lv_obj_set_scrollbar_mode &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[446]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
 <LI><a href="#[18d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tabview_constructor
 </UL>
 
-<P><STRONG><a name="[43a]"></a>lv_obj_set_size</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, lv_obj_pos.o(i.lv_obj_set_size))
+<P><STRONG><a name="[439]"></a>lv_obj_set_size</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, lv_obj_pos.o(i.lv_obj_set_size))
 <BR><BR>[Stack]<UL><LI>Max Depth = 468<LI>Call Chain = lv_obj_set_size &rArr; lv_obj_set_style_width &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[586]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_width
@@ -10793,7 +10792,7 @@ Global Symbols
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tileview_constructor
 <LI><a href="#[53b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_motor_control
 <LI><a href="#[2c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_home_screen
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 <LI><a href="#[5f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_uart4_display
 <LI><a href="#[530]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_medical_reminder
 <LI><a href="#[385]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_imu_display
@@ -10816,7 +10815,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
 <LI><a href="#[4c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align_to
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 </UL>
 
 <P><STRONG><a name="[50a]"></a>lv_obj_set_style_base_dir</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_base_dir))
@@ -10852,7 +10851,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_constructor
 </UL>
 
-<P><STRONG><a name="[43b]"></a>lv_obj_set_style_bg_opa</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_bg_opa))
+<P><STRONG><a name="[43a]"></a>lv_obj_set_style_bg_opa</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_bg_opa))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_bg_opa &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -10866,7 +10865,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[43d]"></a>lv_obj_set_style_border_color</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_border_color))
+<P><STRONG><a name="[43c]"></a>lv_obj_set_style_border_color</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_border_color))
 <BR><BR>[Stack]<UL><LI>Max Depth = 460<LI>Call Chain = lv_obj_set_style_border_color &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -10879,7 +10878,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[43c]"></a>lv_obj_set_style_border_width</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_border_width))
+<P><STRONG><a name="[43b]"></a>lv_obj_set_style_border_width</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_border_width))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_border_width &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -10937,7 +10936,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
 </UL>
-<BR>[Called By]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Called By]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 </UL>
 
@@ -10967,7 +10966,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;opa_scale_anim
 </UL>
 
-<P><STRONG><a name="[444]"></a>lv_obj_set_style_pad_bottom</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_bottom))
+<P><STRONG><a name="[443]"></a>lv_obj_set_style_pad_bottom</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_bottom))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_pad_bottom &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -10980,7 +10979,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[441]"></a>lv_obj_set_style_pad_left</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_left))
+<P><STRONG><a name="[440]"></a>lv_obj_set_style_pad_left</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_left))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_pad_left &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -10993,7 +10992,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[442]"></a>lv_obj_set_style_pad_right</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_right))
+<P><STRONG><a name="[441]"></a>lv_obj_set_style_pad_right</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_right))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_pad_right &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11006,7 +11005,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[443]"></a>lv_obj_set_style_pad_top</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_top))
+<P><STRONG><a name="[442]"></a>lv_obj_set_style_pad_top</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_pad_top))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_pad_top &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11019,7 +11018,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[43e]"></a>lv_obj_set_style_radius</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_radius))
+<P><STRONG><a name="[43d]"></a>lv_obj_set_style_radius</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_radius))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_radius &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11033,7 +11032,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[4d0]"></a>lv_obj_set_style_shadow_color</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_shadow_color))
+<P><STRONG><a name="[444]"></a>lv_obj_set_style_shadow_color</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_shadow_color))
 <BR><BR>[Stack]<UL><LI>Max Depth = 460<LI>Call Chain = lv_obj_set_style_shadow_color &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11043,9 +11042,10 @@ Global Symbols
 <LI><a href="#[530]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_medical_reminder
 <LI><a href="#[385]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_imu_display
 <LI><a href="#[4cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_emergency_alarm_screen
+<LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[440]"></a>lv_obj_set_style_shadow_opa</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_shadow_opa))
+<P><STRONG><a name="[43f]"></a>lv_obj_set_style_shadow_opa</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_shadow_opa))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_shadow_opa &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11059,7 +11059,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[43f]"></a>lv_obj_set_style_shadow_width</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_shadow_width))
+<P><STRONG><a name="[43e]"></a>lv_obj_set_style_shadow_width</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_shadow_width))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_shadow_width &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11082,7 +11082,7 @@ Global Symbols
 <LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_constructor
 </UL>
 
-<P><STRONG><a name="[437]"></a>lv_obj_set_style_text_color</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_text_color))
+<P><STRONG><a name="[436]"></a>lv_obj_set_style_text_color</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_text_color))
 <BR><BR>[Stack]<UL><LI>Max Depth = 460<LI>Call Chain = lv_obj_set_style_text_color &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11096,7 +11096,7 @@ Global Symbols
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen
 </UL>
 
-<P><STRONG><a name="[436]"></a>lv_obj_set_style_text_font</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_text_font))
+<P><STRONG><a name="[435]"></a>lv_obj_set_style_text_font</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_text_font))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_text_font &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11118,7 +11118,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[5f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_uart4_display
 </UL>
 
-<P><STRONG><a name="[4de]"></a>lv_obj_set_style_text_opa</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_text_opa))
+<P><STRONG><a name="[4dd]"></a>lv_obj_set_style_text_opa</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_text_opa))
 <BR><BR>[Stack]<UL><LI>Max Depth = 444<LI>Call Chain = lv_obj_set_style_text_opa &rArr; lv_obj_set_local_style_prop &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11133,7 +11133,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
 </UL>
 <BR>[Called By]<UL><LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 </UL>
 
 <P><STRONG><a name="[546]"></a>lv_obj_set_style_x</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_x))
@@ -11145,7 +11145,7 @@ Global Symbols
 <LI><a href="#[4f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_pos
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
 <LI><a href="#[4c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align_to
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 </UL>
 
 <P><STRONG><a name="[547]"></a>lv_obj_set_style_y</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, lv_obj_style_gen.o(i.lv_obj_set_style_y))
@@ -11157,7 +11157,7 @@ Global Symbols
 <LI><a href="#[4f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_pos
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
 <LI><a href="#[4c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align_to
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 </UL>
 
 <P><STRONG><a name="[41d]"></a>lv_obj_set_width</STRONG> (Thumb, 50 bytes, Stack size 16 bytes, lv_obj_pos.o(i.lv_obj_set_width))
@@ -11297,7 +11297,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = lv_obj_update_layer_type &rArr; lv_obj_get_style_prop &rArr; get_prop_core
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_style_prop
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[543]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_style
 <LI><a href="#[53e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;update_obj_state
@@ -11521,7 +11521,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[59f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc_core
 <LI><a href="#[52e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_malloc_core
-<LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
+<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
 </UL>
 <BR>[Called By]<UL><LI><a href="#[582]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_style_set_prop
 <LI><a href="#[581]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_local_style_prop
@@ -11547,7 +11547,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 108<LI>Call Chain = lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_realloc
-<LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_block_size
+<LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_block_size
 </UL>
 <BR>[Called By]<UL><LI><a href="#[345]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc
 </UL>
@@ -12234,7 +12234,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[3af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_display
 <LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[3b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_dpi
 <LI><a href="#[585]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_scroll_snap_y
@@ -12739,10 +12739,10 @@ Global Symbols
 <LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;anim_timer
 </UL>
 
-<P><STRONG><a name="[4d3]"></a>lv_tlsf_block_size</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, lv_tlsf.o(i.lv_tlsf_block_size))
+<P><STRONG><a name="[4d2]"></a>lv_tlsf_block_size</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, lv_tlsf.o(i.lv_tlsf_block_size))
 <BR><BR>[Called By]<UL><LI><a href="#[59f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc_core
 <LI><a href="#[52e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_malloc_core
-<LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
+<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
 </UL>
 
 <P><STRONG><a name="[535]"></a>lv_tlsf_create_with_pool</STRONG> (Thumb, 184 bytes, Stack size 16 bytes, lv_tlsf.o(i.lv_tlsf_create_with_pool))
@@ -12753,14 +12753,14 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[4ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_mem_init
 </UL>
 
-<P><STRONG><a name="[4d4]"></a>lv_tlsf_free</STRONG> (Thumb, 296 bytes, Stack size 32 bytes, lv_tlsf.o(i.lv_tlsf_free))
+<P><STRONG><a name="[4d3]"></a>lv_tlsf_free</STRONG> (Thumb, 296 bytes, Stack size 32 bytes, lv_tlsf.o(i.lv_tlsf_free))
 <BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = lv_tlsf_free &rArr; block_merge_next
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;block_merge_next
 <LI><a href="#[5f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;block_insert
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_realloc
-<LI><a href="#[4d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
+<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
 </UL>
 
 <P><STRONG><a name="[536]"></a>lv_tlsf_get_pool</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, lv_tlsf.o(i.lv_tlsf_get_pool))
@@ -12786,7 +12786,7 @@ Global Symbols
 <LI><a href="#[5f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;block_merge_next
 <LI><a href="#[5f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;block_insert
 <LI><a href="#[52f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_malloc
-<LI><a href="#[4d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
+<LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
 </UL>
 <BR>[Called By]<UL><LI><a href="#[59f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc_core
 </UL>
@@ -12808,38 +12808,38 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 764<LI>Call Chain = lv_uart4_display &rArr; lv_obj_clean &rArr; lv_obj_scroll_to &rArr; lv_obj_scroll_by_bounded &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[455]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_vertical_resolution
 <LI><a href="#[37f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_horizontal_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[2cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_width
 <LI><a href="#[2ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_height
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[431]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
 <LI><a href="#[58b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_letter_space
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[3de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_create
 <LI><a href="#[430]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_screen_active
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_pct
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[524]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_long_mode
@@ -14538,10 +14538,10 @@ Local Symbols
 <LI><a href="#[354]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_next
 <LI><a href="#[356]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_group
 </UL>
-<BR>[Called By]<UL><LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
-<LI><a href="#[4da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_prev
-<LI><a href="#[4d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_next
-<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
+<BR>[Called By]<UL><LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_prev
+<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_focus_next
+<LI><a href="#[4d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_add_obj
 </UL>
 
 <P><STRONG><a name="[137]"></a>lv_obj_constructor</STRONG> (Thumb, 114 bytes, Stack size 24 bytes, lv_obj.o(i.lv_obj_constructor))
@@ -14558,11 +14558,11 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[44a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_style_all
 <LI><a href="#[54f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_enable_style_refresh
-<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
+<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
 <LI><a href="#[556]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_mark_deleted
 <LI><a href="#[38a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_delete
 <LI><a href="#[2ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free
-<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
+<LI><a href="#[4d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> lv_obj.o(.constdata)
 </UL>
@@ -14726,7 +14726,7 @@ Local Symbols
 <BR>[Calls]<UL><LI><a href="#[350]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_move_children_by
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Address Reference Count : 6]<UL><LI> lv_obj_scroll.o(i.lv_obj_scroll_by)
 <LI> lv_obj_scroll.o(i.lv_obj_scroll_to)
@@ -14741,7 +14741,7 @@ Local Symbols
 <BR>[Calls]<UL><LI><a href="#[350]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_move_children_by
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[34e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[4d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
+<LI><a href="#[4d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_allocate_spec_attr
 </UL>
 <BR>[Address Reference Count : 6]<UL><LI> lv_obj_scroll.o(i.lv_obj_scroll_by)
 <LI> lv_obj_scroll.o(i.lv_obj_scroll_to)
@@ -14858,7 +14858,7 @@ Local Symbols
 <BR>[Calls]<UL><LI><a href="#[3af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_display
 <LI><a href="#[345]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc
 <LI><a href="#[617]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_destruct
-<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
+<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[38f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_group
 <LI><a href="#[355]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_type
@@ -15903,7 +15903,7 @@ Local Symbols
 <LI><a href="#[2d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_array_at
 </UL>
 <BR>[Called By]<UL><LI><a href="#[341]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_send
-<LI><a href="#[4d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
+<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_remove_all
 </UL>
 
 <P><STRONG><a name="[59e]"></a>rb_delete_color</STRONG> (Thumb, 480 bytes, Stack size 12 bytes, lv_rb.o(i.rb_delete_color))
@@ -16142,7 +16142,7 @@ Local Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_realloc
 <LI><a href="#[52f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_malloc
-<LI><a href="#[4d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
+<LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
 <LI><a href="#[535]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_create_with_pool
 </UL>
 
@@ -16156,7 +16156,7 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = block_merge_next
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_realloc
-<LI><a href="#[4d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
+<LI><a href="#[4d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tlsf_free
 </UL>
 
 <P><STRONG><a name="[5f5]"></a>block_split</STRONG> (Thumb, 132 bytes, Stack size 8 bytes, lv_tlsf.o(i.block_split))
@@ -16613,7 +16613,7 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[451]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_update_layout
 <LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[2ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_height
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
@@ -16626,7 +16626,7 @@ Local Symbols
 <LI><a href="#[41e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_flow
 <LI><a href="#[53a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_align
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_pct
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[524]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_long_mode
 </UL>
@@ -16918,7 +16918,7 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> lv_dropdown.o(.constdata)
 </UL>
@@ -17028,7 +17028,7 @@ Local Symbols
 <P><STRONG><a name="[16e]"></a>lv_keyboard_constructor</STRONG> (Thumb, 84 bytes, Stack size 8 bytes, lv_keyboard.o(i.lv_keyboard_constructor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 532<LI>Call Chain = lv_keyboard_constructor &rArr; lv_buttonmatrix_set_map &rArr; update_map &rArr; lv_obj_refresh_ext_draw_size &rArr; lv_obj_invalidate &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_send &rArr; cleanup_event_list &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_realloc_core &rArr; lv_tlsf_realloc &rArr; lv_tlsf_free &rArr; block_merge_next
 </UL>
-<BR>[Calls]<UL><LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<BR>[Calls]<UL><LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
 <LI><a href="#[50a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_base_dir
@@ -17234,20 +17234,20 @@ Local Symbols
 <P><STRONG><a name="[176]"></a>lv_menu_constructor</STRONG> (Thumb, 290 bytes, Stack size 24 bytes, lv_menu.o(i.lv_menu_constructor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 820<LI>Call Chain = lv_menu_constructor &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[539]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_layout
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[40c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
 <LI><a href="#[40b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_create_obj
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[3a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
 <LI><a href="#[41f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_grow
 <LI><a href="#[41e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_flow
 <LI><a href="#[53a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_align
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[4e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_image_set_src
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[4e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_image_create
@@ -17907,11 +17907,11 @@ Local Symbols
 <P><STRONG><a name="[18d]"></a>lv_tabview_constructor</STRONG> (Thumb, 102 bytes, Stack size 16 bytes, lv_tabview.o(i.lv_tabview_constructor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 508<LI>Call Chain = lv_tabview_constructor &rArr; lv_obj_create &rArr; lv_obj_class_init_obj &rArr; lv_theme_apply &rArr; lv_obj_remove_style_all &rArr; lv_obj_remove_style &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[44b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_scrollbar_mode
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[41e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_flow
 <LI><a href="#[5e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tabview_set_tab_bar_position
@@ -17966,7 +17966,7 @@ Local Symbols
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_pct
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[513]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_textarea_set_cursor_pos
 <LI><a href="#[3c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;start_cursor_blink
@@ -18093,7 +18093,7 @@ Local Symbols
 <P><STRONG><a name="[192]"></a>lv_tileview_constructor</STRONG> (Thumb, 54 bytes, Stack size 8 bytes, lv_tileview.o(i.lv_tileview_constructor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 500<LI>Call Chain = lv_tileview_constructor &rArr; lv_obj_add_flag &rArr; lv_obj_get_scrollbar_area &rArr; lv_obj_get_scroll_left &rArr; lv_obj_get_self_width &rArr; lv_obj_send_event &rArr; event_send_core &rArr;  event_send_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[585]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_scroll_snap_y
 <LI><a href="#[584]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_scroll_snap_x
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
@@ -18105,7 +18105,7 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 652<LI>Call Chain = lv_tileview_tile_constructor &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[451]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_update_layout
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> lv_tileview.o(.constdata)
 </UL>
@@ -18132,11 +18132,11 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[3af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_display
 <LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[3b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_dpi
 <LI><a href="#[2cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_width
 <LI><a href="#[2ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_height
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[2c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_parent
 <LI><a href="#[41f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_grow
 <LI><a href="#[41e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_flow
@@ -18145,7 +18145,7 @@ Local Symbols
 <BR>[Address Reference Count : 1]<UL><LI> lv_win.o(.constdata)
 </UL>
 <P><STRONG><a name="[ec]"></a>back_to_home_event_cb</STRONG> (Thumb, 80 bytes, Stack size 16 bytes, lv_mainstart.o(i.back_to_home_event_cb))
-<BR><BR>[Stack]<UL><LI>Max Depth = 884<LI>Call Chain = back_to_home_event_cb &rArr; lv_developer_screen &rArr; lv_logo_show &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
+<BR><BR>[Stack]<UL><LI>Max Depth = 860<LI>Call Chain = back_to_home_event_cb &rArr; lv_home_screen &rArr; lv_logo_show &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_delete
 <LI><a href="#[2c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_home_screen
@@ -18233,35 +18233,35 @@ Local Symbols
 <P><STRONG><a name="[2c0]"></a>lv_home_screen</STRONG> (Thumb, 800 bytes, Stack size 32 bytes, lv_mainstart.o(i.lv_home_screen))
 <BR><BR>[Stack]<UL><LI>Max Depth = 844<LI>Call Chain = lv_home_screen &rArr; lv_logo_show &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<BR>[Calls]<UL><LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[455]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_vertical_resolution
 <LI><a href="#[37f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_horizontal_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[3e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[431]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
-<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_opa
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[4dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_opa
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[430]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_screen_active
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
-<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
+<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_logo_show
 </UL>
 <BR>[Called By]<UL><LI><a href="#[42d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_mainstart
 <LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;developer_back_event_cb
@@ -18273,39 +18273,39 @@ Local Symbols
 <LI>Call Chain = lv_motor_control &rArr; lv_textarea_set_text &rArr; lv_textarea_add_char &rArr;  lv_textarea_add_text (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[41d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
-<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[4c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_height
 <LI><a href="#[445]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_center
-<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
+<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_align
 <LI><a href="#[455]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_vertical_resolution
 <LI><a href="#[37f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_horizontal_resolution
 <LI><a href="#[395]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[2cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_width
 <LI><a href="#[2ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_height
 <LI><a href="#[41b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[439]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
+<LI><a href="#[438]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[3c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
 <LI><a href="#[431]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
-<LI><a href="#[4de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_opa
-<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
-<LI><a href="#[437]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
-<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
-<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
-<LI><a href="#[4d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
-<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
-<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
-<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
-<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
-<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
-<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
-<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
-<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<LI><a href="#[4dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_opa
+<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_font
+<LI><a href="#[436]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_color
+<LI><a href="#[43e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_width
+<LI><a href="#[43f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_opa
+<LI><a href="#[444]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_shadow_color
+<LI><a href="#[43d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_radius
+<LI><a href="#[442]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_top
+<LI><a href="#[441]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_right
+<LI><a href="#[440]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_left
+<LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_pad_bottom
+<LI><a href="#[43b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_width
+<LI><a href="#[43c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_border_color
+<LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[433]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_color
 <LI><a href="#[3de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_create
 <LI><a href="#[430]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_screen_active
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_pct
 <LI><a href="#[432]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_color_hex
-<LI><a href="#[435]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
+<LI><a href="#[434]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
 <LI><a href="#[387]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_set_text
 <LI><a href="#[40a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_button_create
 <LI><a href="#[514]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_keyboard_set_mode
@@ -18627,7 +18627,7 @@ Local Symbols
 <BR>[Address Reference Count : 1]<UL><LI> port.o(i.pxPortInitialiseStack)
 </UL>
 <P><STRONG><a name="[f2]"></a>logo_click_event_cb</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, lv_logo.o(i.logo_click_event_cb))
-<BR><BR>[Stack]<UL><LI>Max Depth = 876<LI>Call Chain = logo_click_event_cb &rArr; lv_developer_screen &rArr; lv_logo_show &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
+<BR><BR>[Stack]<UL><LI>Max Depth = 796<LI>Call Chain = logo_click_event_cb &rArr; lv_developer_screen &rArr; lv_obj_clean &rArr; lv_obj_scroll_to &rArr; lv_obj_scroll_by_bounded &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tick_get
 <LI><a href="#[2c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_developer_screen

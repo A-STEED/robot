@@ -2006,9 +2006,6 @@ void lv_developer_screen(void)
     const lv_font_t *btn_font = &lv_font_montserrat_20;
     lv_obj_set_style_bg_color(scr, lv_color_hex(0x1a1a2e), 0);
     
-    /* 显示Logo */
-    lv_logo_show(scr, 15, 15);
-    
     /* 创建标题 */
     lv_obj_t *title = lv_label_create(scr);
     lv_label_set_text(title, "Developer Mode");
@@ -2144,17 +2141,21 @@ void lv_developer_screen(void)
     
     /* 创建返回按钮 */
     lv_obj_t *back_btn = lv_btn_create(scr);
-    lv_obj_set_size(back_btn, 120, 40);
-    lv_obj_align(back_btn, LV_ALIGN_BOTTOM_MID, 0, -50);
+    lv_obj_set_size(back_btn, 50, 50);
+    lv_obj_align(back_btn, LV_ALIGN_TOP_LEFT, 15, 15);
     lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x4ecca3), 0);
-    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x3db88a), LV_STATE_PRESSED);
-    lv_obj_set_style_radius(back_btn, 8, 0);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x3db892), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(back_btn, 25, 0);
+    lv_obj_set_style_shadow_width(back_btn, 8, 0);
+    lv_obj_set_style_shadow_color(back_btn, lv_color_hex(0x4ecca3), 0);
+    lv_obj_set_style_shadow_opa(back_btn, LV_OPA_50, 0);
     
-    /* 创建按钮标签 */
-    lv_obj_t *back_label = lv_label_create(back_btn);
-    lv_label_set_text(back_label, "Back");
-    lv_obj_set_style_text_font(back_label, &lv_font_montserrat_18, 0);
-    lv_obj_center(back_label);
+    /* 创建返回图标 */
+    lv_obj_t *back_icon = lv_label_create(back_btn);
+    lv_label_set_text(back_icon, LV_SYMBOL_LEFT);
+    lv_obj_set_style_text_font(back_icon, &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_color(back_icon, lv_color_hex(0xffffff), 0);
+    lv_obj_center(back_icon);
     
     /* 添加点击事件回调 */
     lv_obj_add_event_cb(back_btn, developer_back_event_cb, LV_EVENT_CLICKED, NULL);
