@@ -91,10 +91,12 @@ static void uart_btn_developer_event_cb(lv_event_t *e);
 static void imu_btn_home_event_cb(lv_event_t *e);
 static void imu_btn_developer_event_cb(lv_event_t *e);
 static void medical_btn_home_event_cb(lv_event_t *e);
+static void drip_btn_home_event_cb(lv_event_t *e);
 static void lv_motor_control(void);
 void lv_uart4_display(void);
 void lv_imu_display(void);
 void lv_medical_reminder(void);
+void lv_drip_status(void);
 static void lv_home_screen(void);
 void lv_developer_screen(void);
 
@@ -280,6 +282,11 @@ static void imu_btn_developer_event_cb(lv_event_t *e)
 static void medical_btn_home_event_cb(lv_event_t *e)
 {
     lv_medical_reminder();
+}
+
+static void drip_btn_home_event_cb(lv_event_t *e)
+{
+    lv_drip_status();
 }
 
 /**
@@ -965,18 +972,11 @@ static void lv_home_screen(void)
     
     /* 创建标题 - 带阴影效�?*/
     lv_obj_t *title_label = lv_label_create(scr);
-    lv_label_set_text(title_label, "Robot Control");
+    lv_label_set_text(title_label, "Smart Medical Care Robot");
     lv_obj_set_style_text_font(title_label, title_font, 0);
     lv_obj_set_style_text_color(title_label, lv_color_hex(0xf9fafb), 0);
     lv_obj_align(title_label, LV_ALIGN_TOP_MID, 0, 12);
     lv_obj_set_style_text_opa(title_label, LV_OPA_100, 0);
-    
-    /* 副标�?*/
-    lv_obj_t *subtitle_label = lv_label_create(scr);
-    lv_label_set_text(subtitle_label, "Medical voice reminders");
-    lv_obj_set_style_text_font(subtitle_label, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(subtitle_label, lv_color_hex(0x9ca3af), 0);
-    lv_obj_align(subtitle_label, LV_ALIGN_TOP_MID, 0, 43);
     
     /* 创建医嘱提醒卡片 */
     lv_obj_t *medical_card = lv_obj_create(scr);
@@ -994,13 +994,13 @@ static void lv_home_screen(void)
     lv_obj_clear_flag(medical_card, LV_OBJ_FLAG_SCROLLABLE);
 
     lv_obj_t *medical_icon = lv_label_create(medical_card);
-    lv_label_set_text(medical_icon, LV_SYMBOL_AUDIO);
+    lv_label_set_text(medical_icon, LV_SYMBOL_BELL);
     lv_obj_set_style_text_font(medical_icon, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(medical_icon, lv_color_hex(0xa78bfa), 0);
     lv_obj_align(medical_icon, LV_ALIGN_LEFT_MID, 8, 0);
 
     lv_obj_t *medical_title = lv_label_create(medical_card);
-    lv_label_set_text(medical_title, "Medical Voice");
+    lv_label_set_text(medical_title, "Medical Reminder");
     lv_obj_set_style_text_font(medical_title, btn_font, 0);
     lv_obj_set_style_text_color(medical_title, lv_color_hex(0xf9fafb), 0);
     lv_obj_align(medical_title, LV_ALIGN_LEFT_MID, 58, -12);
@@ -1019,6 +1019,48 @@ static void lv_home_screen(void)
 
     lv_obj_add_flag(medical_card, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(medical_card, medical_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
+    
+    /* 创建点滴状态卡片 */
+    lv_obj_t *drip_card = lv_obj_create(scr);
+    lv_obj_set_size(drip_card, 300, 74);
+    lv_obj_align(drip_card, LV_ALIGN_TOP_MID, 0, 200);
+    lv_obj_set_style_bg_color(drip_card, lv_color_hex(0x1f2937), 0);
+    lv_obj_set_style_bg_color(drip_card, lv_color_hex(0x263244), LV_STATE_PRESSED);
+    lv_obj_set_style_bg_opa(drip_card, LV_OPA_100, 0);
+    lv_obj_set_style_border_width(drip_card, 1, 0);
+    lv_obj_set_style_border_color(drip_card, lv_color_hex(0x374151), 0);
+    lv_obj_set_style_radius(drip_card, 8, 0);
+    lv_obj_set_style_shadow_width(drip_card, 0, 0);
+    lv_obj_set_style_shadow_opa(drip_card, LV_OPA_0, 0);
+    lv_obj_set_style_pad_all(drip_card, 12, 0);
+    lv_obj_clear_flag(drip_card, LV_OBJ_FLAG_SCROLLABLE);
+
+    lv_obj_t *drip_icon = lv_label_create(drip_card);
+    lv_label_set_text(drip_icon, LV_SYMBOL_TINT);
+    lv_obj_set_style_text_font(drip_icon, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(drip_icon, lv_color_hex(0x3b82f6), 0);
+    lv_obj_align(drip_icon, LV_ALIGN_LEFT_MID, 8, 0);
+
+    lv_obj_t *drip_title = lv_label_create(drip_card);
+    lv_label_set_text(drip_title, "IV Drip Status");
+    lv_obj_set_style_text_font(drip_title, btn_font, 0);
+    lv_obj_set_style_text_color(drip_title, lv_color_hex(0xf9fafb), 0);
+    lv_obj_align(drip_title, LV_ALIGN_LEFT_MID, 58, -12);
+
+    lv_obj_t *drip_desc = lv_label_create(drip_card);
+    lv_label_set_text(drip_desc, "Real-time monitoring");
+    lv_obj_set_style_text_font(drip_desc, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(drip_desc, lv_color_hex(0x9ca3af), 0);
+    lv_obj_align(drip_desc, LV_ALIGN_LEFT_MID, 58, 14);
+
+    lv_obj_t *drip_arrow = lv_label_create(drip_card);
+    lv_label_set_text(drip_arrow, LV_SYMBOL_RIGHT);
+    lv_obj_set_style_text_font(drip_arrow, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(drip_arrow, lv_color_hex(0x3b82f6), 0);
+    lv_obj_align(drip_arrow, LV_ALIGN_RIGHT_MID, -8, 0);
+
+    lv_obj_add_flag(drip_card, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(drip_card, drip_btn_home_event_cb, LV_EVENT_CLICKED, NULL);
     
     /* 显示Logo（支持连续点击进入开发者模式） */
     lv_logo_show(lv_scr_act(), 15, 15);
@@ -1472,6 +1514,61 @@ void lv_medical_reminder(void)
     {
         g_medical_timer = lv_timer_create(medical_data_timer_cb, 1000, NULL);
     }
+}
+
+/**
+ * @brief  点滴状态界面
+ * @detail 显示点滴状态监控界面，只有一个返回按钮
+ * @param  无
+ * @return 无
+ */
+void lv_drip_status(void)
+{
+    lv_obj_clean(lv_scr_act());
+
+    lv_obj_t *scr = lv_scr_act();
+
+    lv_obj_t *bg = lv_obj_create(scr);
+    lv_obj_set_size(bg, LV_HOR_RES, LV_VER_RES);
+    lv_obj_align(bg, LV_ALIGN_CENTER, 0, 0);
+    lv_obj_set_style_bg_color(bg, lv_color_hex(0x0a0e27), 0);
+    lv_obj_set_style_border_width(bg, 0, 0);
+    lv_obj_set_style_radius(bg, 0, 0);
+
+    lv_obj_t *header = lv_obj_create(scr);
+    lv_obj_set_size(header, LV_HOR_RES, 70);
+    lv_obj_align(header, LV_ALIGN_TOP_MID, 0, 0);
+    lv_obj_set_style_bg_color(header, lv_color_hex(0x16213e), 0);
+    lv_obj_set_style_bg_opa(header, 240, 0);
+    lv_obj_set_style_border_width(header, 0, 0);
+    lv_obj_set_style_radius(header, 0, 0);
+    lv_obj_set_style_shadow_width(header, 12, 0);
+    lv_obj_set_style_shadow_color(header, lv_color_hex(0x0f3460), 0);
+    lv_obj_set_style_shadow_opa(header, 150, 0);
+
+    lv_obj_t *back_btn = lv_btn_create(header);
+    lv_obj_set_size(back_btn, 50, 50);
+    lv_obj_align(back_btn, LV_ALIGN_LEFT_MID, 15, 0);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x3b82f6), 0);
+    lv_obj_set_style_bg_color(back_btn, lv_color_hex(0x2563eb), LV_STATE_PRESSED);
+    lv_obj_set_style_radius(back_btn, 25, 0);
+    lv_obj_set_style_shadow_width(back_btn, 8, 0);
+    lv_obj_set_style_shadow_color(back_btn, lv_color_hex(0x3b82f6), 0);
+    lv_obj_set_style_shadow_opa(back_btn, LV_OPA_50, 0);
+
+    lv_obj_t *back_icon = lv_label_create(back_btn);
+    lv_label_set_text(back_icon, LV_SYMBOL_LEFT);
+    lv_obj_set_style_text_font(back_icon, &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_color(back_icon, lv_color_hex(0xffffff), 0);
+    lv_obj_center(back_icon);
+
+    lv_obj_add_event_cb(back_btn, back_to_home_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *title_label = lv_label_create(header);
+    lv_label_set_text(title_label, "Drip Status");
+    lv_obj_set_style_text_font(title_label, &lv_font_montserrat_22, 0);
+    lv_obj_set_style_text_color(title_label, lv_color_hex(0xffffff), 0);
+    lv_obj_align(title_label, LV_ALIGN_CENTER, 0, 0);
 }
 
 
