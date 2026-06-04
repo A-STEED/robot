@@ -57,6 +57,10 @@ QueueHandle_t g_medical_reminder_queue; /* 医疗提醒队列 */
 QueueHandle_t g_voice_queue;            /* 语音控制队列 */
 EventGroupHandle_t g_drip_event_group;  /* 点滴状态事件标志组：控制点滴任务的启停，节省系统资源 */
 
+/* 点滴状态数据（供UI界面读取显示） */
+volatile uint8_t g_drip_status = 0;  /* 当前点滴状态：0-DROP_NONE, 1-DROP_SLOW, 2-DROP_NORMAL, 3-DROP_FAST */
+volatile uint8_t g_drip_rate = 0;    /* 当前点滴滴速 */
+
 static SemaphoreHandle_t g_log_mutex = NULL;
 static IMUDisplayData_t g_latest_imu_data;
 static InertialNavPose_t g_latest_nav_pose;
@@ -1144,13 +1148,18 @@ void drip_task(void *pvParameters)
                 /* 执行NRF24L01数据接收 */
                 if (NRF24L01_Receive() == 1)
                 {
-                    /* 接收到数据后的处理逻辑 */
+                    /* 更新点滴状态：NRF24L01_RxPacket[0]表示状态 */
+                    g_drip_status = NRF24L01_RxPacket[0];
+                    /* 更新点滴滴速：NRF24L01_RxPacket[1]表示滴速 */
+                    g_drip_rate = NRF24L01_RxPacket[1];
                 }
                 
                 /* 10ms延时，降低CPU占用率 */
                 vTaskDelay(pdMS_TO_TICKS(10));
             }
-            /* 标志位被清除，退出工作循环，回到阻塞等待状态 */
+            /* 标志位被清除，退出工作循环 */
+            /* 添加短暂延时，确保UI已经完全切换完成 */
+            vTaskDelay(pdMS_TO_TICKS(20));
         }
     }
 }

@@ -28,6 +28,8 @@ extern QueueHandle_t g_uart4_queue;        /* UART4数据队列 */
 extern QueueHandle_t g_uart4_display_queue; /* UART4显示数据队列 */
 extern QueueHandle_t g_voice_trigger_queue; /* 语音触发队列 */
 extern EventGroupHandle_t g_drip_event_group; /* 点滴状态事件标志组（来自lvgl_demo.c） */
+extern volatile uint8_t g_drip_status;         /* 当前点滴状态（来自lvgl_demo.c） */
+extern volatile uint8_t g_drip_rate;           /* 当前点滴滴速（来自lvgl_demo.c） */
 #define DRIP_STATUS_ACTIVE    (1 << 0)      /* 点滴状态激活标志位：与lvgl_demo.c中定义保持一致 */
 
 /* JY61P显示数据结构�?- 与其他文件保持一�?*/
@@ -85,6 +87,17 @@ static lv_obj_t *g_medical_kb = NULL;  /* 医疗提醒独立键盘 */
 int8_t g_reminder_hours = 0;
 int8_t g_reminder_minutes = 0;
 static lv_timer_t *g_medical_timer = NULL;
+
+/* 点滴状态界面全局变量 */
+lv_obj_t *g_drip_status_label = NULL;   /* 点滴状态标签 */
+lv_obj_t *g_drip_rate_label = NULL;     /* 点滴滴速标签 */
+static lv_timer_t *g_drip_timer = NULL; /* 点滴数据更新定时器 */
+
+/* 点滴状态定义 */
+#define DROP_NONE    0  /* 无点滴 */
+#define DROP_SLOW    1  /* 慢速点滴 */
+#define DROP_NORMAL  2  /* 正常点滴 */
+#define DROP_FAST    3  /* 快速点滴 */
 
 /* 函数前向声明 */
 static void motor_btn_home_event_cb(lv_event_t *e);
@@ -191,6 +204,13 @@ static void back_to_home_event_cb(lv_event_t *e)
         g_imu_timer = NULL;
     }
 
+    /* 删除点滴状态定时器 */
+    if (g_drip_timer != NULL)
+    {
+        lv_timer_del(g_drip_timer);
+        g_drip_timer = NULL;
+    }
+
     /* 清除全局UI对象指针,防止野指�?*/
     g_uart_data_label = NULL;
     g_uart_status_label = NULL;
@@ -199,6 +219,8 @@ static void back_to_home_event_cb(lv_event_t *e)
     g_imu_roll_label = NULL;
     g_imu_temp_label = NULL;
     g_imu_status_label = NULL;
+    g_drip_status_label = NULL;
+    g_drip_rate_label = NULL;
     g_medical_status_label = NULL;
     g_hour_input = NULL;
     g_minute_input = NULL;
@@ -219,10 +241,12 @@ static void back_to_home_event_cb(lv_event_t *e)
     g_screen_source = FROM_HOME;
     
     /* 清除DRIP_STATUS_ACTIVE标志位，使drip_task退出工作循环并进入阻塞等待状态 */
-    /* 这样可以节省CPU资源，仅在用户进入点滴状态界面时才执行任务 */
+    /* 使用临界区保护，避免任务调度干扰UI更新 */
     if (g_drip_event_group != NULL)
     {
+        taskENTER_CRITICAL();
         xEventGroupClearBits(g_drip_event_group, DRIP_STATUS_ACTIVE);
+        taskEXIT_CRITICAL();
     }
 }
 
@@ -310,9 +334,12 @@ static void drip_btn_home_event_cb(lv_event_t *e)
     lv_drip_status();
     
     /* 设置DRIP_STATUS_ACTIVE标志位，唤醒drip_task从阻塞态进入工作态 */
+    /* 使用临界区保护，避免任务调度干扰UI更新 */
     if (g_drip_event_group != NULL)
     {
+        taskENTER_CRITICAL();
         xEventGroupSetBits(g_drip_event_group, DRIP_STATUS_ACTIVE);
+        taskEXIT_CRITICAL();
     }
 }
 
@@ -1267,6 +1294,56 @@ static void reset_btn_event_cb(lv_event_t *e)
  * @param  timer: LVGL定时器对象
  * @return 无
  */
+/**
+ * @brief  点滴数据更新定时器回调函数
+ * @detail 定期从全局变量读取点滴状态和滴速，并更新界面显示
+ * @param  timer: LVGL定时器对象
+ * @return 无
+ */
+static void drip_data_timer_cb(lv_timer_t *timer)
+{
+    char rate_str[20];
+    
+    if (g_drip_status_label == NULL || g_drip_rate_label == NULL)
+    {
+        if (g_drip_timer != NULL)
+        {
+            lv_timer_del(g_drip_timer);
+            g_drip_timer = NULL;
+        }
+        return;
+    }
+
+    /* 根据状态值转换为状态字符串 */
+    switch (g_drip_status)
+    {
+        case DROP_NONE:
+            lv_label_set_text(g_drip_status_label, "None");
+            lv_obj_set_style_text_color(g_drip_status_label, lv_color_hex(0x94a3b8), 0);
+            break;
+        case DROP_SLOW:
+            lv_label_set_text(g_drip_status_label, "Slow");
+            lv_obj_set_style_text_color(g_drip_status_label, lv_color_hex(0x3b82f6), 0);
+            break;
+        case DROP_NORMAL:
+            lv_label_set_text(g_drip_status_label, "Normal");
+            lv_obj_set_style_text_color(g_drip_status_label, lv_color_hex(0x22c55e), 0);
+            break;
+        case DROP_FAST:
+            lv_label_set_text(g_drip_status_label, "Fast");
+            lv_obj_set_style_text_color(g_drip_status_label, lv_color_hex(0xef4444), 0);
+            break;
+        default:
+            lv_label_set_text(g_drip_status_label, "Unknown");
+            lv_obj_set_style_text_color(g_drip_status_label, lv_color_hex(0x94a3b8), 0);
+            break;
+    }
+
+    /* 更新滴速显示 */
+    sprintf(rate_str, "%d", g_drip_rate);
+    lv_label_set_text(g_drip_rate_label, rate_str);
+}
+
 static void medical_data_timer_cb(lv_timer_t *timer)
 {
     if (g_medical_status_label == NULL)
@@ -1596,6 +1673,60 @@ void lv_drip_status(void)
     lv_obj_set_style_text_font(title_label, &lv_font_montserrat_22, 0);
     lv_obj_set_style_text_color(title_label, lv_color_hex(0xffffff), 0);
     lv_obj_align(title_label, LV_ALIGN_CENTER, 0, 0);
+
+    /* 创建状态显示卡片 */
+    lv_obj_t *status_card = lv_obj_create(scr);
+    lv_obj_set_size(status_card, LV_HOR_RES - 40, 120);
+    lv_obj_align(status_card, LV_ALIGN_TOP_MID, 0, 100);
+    lv_obj_set_style_bg_color(status_card, lv_color_hex(0x1e3a5f), 0);
+    lv_obj_set_style_border_width(status_card, 2, 0);
+    lv_obj_set_style_border_color(status_card, lv_color_hex(0x3b82f6), 0);
+    lv_obj_set_style_radius(status_card, 15, 0);
+    lv_obj_set_style_shadow_width(status_card, 10, 0);
+    lv_obj_set_style_shadow_color(status_card, lv_color_hex(0x3b82f6), 0);
+    lv_obj_set_style_shadow_opa(status_card, LV_OPA_30, 0);
+
+    lv_obj_t *status_title = lv_label_create(status_card);
+    lv_label_set_text(status_title, "Status");
+    lv_obj_set_style_text_font(status_title, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(status_title, lv_color_hex(0x94a3b8), 0);
+    lv_obj_align(status_title, LV_ALIGN_TOP_LEFT, 20, 15);
+
+    g_drip_status_label = lv_label_create(status_card);
+    lv_label_set_text(g_drip_status_label, "None");
+    lv_obj_set_style_text_font(g_drip_status_label, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(g_drip_status_label, lv_color_hex(0xffffff), 0);
+    lv_obj_align(g_drip_status_label, LV_ALIGN_BOTTOM_LEFT, 20, -15);
+
+    /* 创建滴速显示卡片 */
+    lv_obj_t *rate_card = lv_obj_create(scr);
+    lv_obj_set_size(rate_card, LV_HOR_RES - 40, 120);
+    lv_obj_align(rate_card, LV_ALIGN_TOP_MID, 0, 240);
+    lv_obj_set_style_bg_color(rate_card, lv_color_hex(0x1e3a5f), 0);
+    lv_obj_set_style_border_width(rate_card, 2, 0);
+    lv_obj_set_style_border_color(rate_card, lv_color_hex(0x22c55e), 0);
+    lv_obj_set_style_radius(rate_card, 15, 0);
+    lv_obj_set_style_shadow_width(rate_card, 10, 0);
+    lv_obj_set_style_shadow_color(rate_card, lv_color_hex(0x22c55e), 0);
+    lv_obj_set_style_shadow_opa(rate_card, LV_OPA_30, 0);
+
+    lv_obj_t *rate_title = lv_label_create(rate_card);
+    lv_label_set_text(rate_title, "Rate (drops/min)");
+    lv_obj_set_style_text_font(rate_title, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(rate_title, lv_color_hex(0x94a3b8), 0);
+    lv_obj_align(rate_title, LV_ALIGN_TOP_LEFT, 20, 15);
+
+    g_drip_rate_label = lv_label_create(rate_card);
+    lv_label_set_text(g_drip_rate_label, "0");
+    lv_obj_set_style_text_font(g_drip_rate_label, &lv_font_montserrat_24, 0);
+    lv_obj_set_style_text_color(g_drip_rate_label, lv_color_hex(0xffffff), 0);
+    lv_obj_align(g_drip_rate_label, LV_ALIGN_BOTTOM_LEFT, 20, -15);
+
+    /* 创建定时器定期更新数据 */
+    if (g_drip_timer == NULL)
+    {
+        g_drip_timer = lv_timer_create(drip_data_timer_cb, 100, NULL);
+    }
 }
 
 
