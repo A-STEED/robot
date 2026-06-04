@@ -120,6 +120,7 @@
 ..\..\output\lvgl_demo.o: ..\..\Middlewares\FreeRTOS\include\queue.h
 ..\..\output\lvgl_demo.o: ..\..\Middlewares\FreeRTOS\include\semphr.h
 ..\..\output\lvgl_demo.o: ..\..\Middlewares\FreeRTOS\include\timers.h
+..\..\output\lvgl_demo.o: ..\..\Middlewares\FreeRTOS\include\event_groups.h
 ..\..\output\lvgl_demo.o: ..\..\Middlewares\LVGL\GUI\lvgl\lvgl.h
 ..\..\output\lvgl_demo.o: ..\..\Middlewares\LVGL\GUI\lvgl\lv_version.h
 ..\..\output\lvgl_demo.o: ..\..\Middlewares\LVGL\GUI\lvgl\src/lv_init.h

@@ -18,6 +18,7 @@
 #include "queue.h"
 #include "semphr.h"
 #include "timers.h"
+#include "event_groups.h"
 
 #include "lvgl.h"
 #include "lv_port_disp_template.h"
@@ -42,13 +43,19 @@
 #include <stdarg.h>
 
 /******************************************************************************************************/
+/* 事件标志位定义 */
+/* 点滴状态事件标志组用于控制drip_task的运行状态 */
+#define DRIP_STATUS_ACTIVE    (1 << 0)  /* 点滴状态激活标志位：置位时drip_task执行任务，清零时drip_task阻塞等待 */
+
+/******************************************************************************************************/
 /* 全局变量 */
 QueueHandle_t g_stepmotor_queue;        /* 电机控制队列 */
 QueueHandle_t g_uart4_queue;            /* UART4数据队列 */
 QueueHandle_t g_uart4_display_queue;    /* UART4显示数据队列 */
-QueueHandle_t g_voice_trigger_queue; // 语音触发队列
-QueueHandle_t g_medical_reminder_queue; // 医疗提醒队列
-QueueHandle_t g_voice_queue;  // 语音控制队列
+QueueHandle_t g_voice_trigger_queue;    /* 语音触发队列 */
+QueueHandle_t g_medical_reminder_queue; /* 医疗提醒队列 */
+QueueHandle_t g_voice_queue;            /* 语音控制队列 */
+EventGroupHandle_t g_drip_event_group;  /* 点滴状态事件标志组：控制点滴任务的启停，节省系统资源 */
 
 static SemaphoreHandle_t g_log_mutex = NULL;
 static IMUDisplayData_t g_latest_imu_data;
@@ -73,6 +80,11 @@ typedef struct {
     QueueDataType_t type;  // 数据类型
     uint8_t data;         // 数据内容
 } QueueData_t;
+
+typedef struct {
+    uint8_t cmd;  // 命令
+    
+} DripStatus_t;
 
 static int robot_log_printf(const char *fmt, ...)
 {
@@ -213,6 +225,12 @@ void voice_task(void *pvParameters);      //语音模块任务函数声明
 #define VOICE_TRIGGER_STK_SIZE  256  //语音触发任务栈大小
 TaskHandle_t VOICE_TRIGGERTask_Handler; //语音触发任务句柄
 void voice_trigger_task(void *pvParameters); //语音触发任务函数声明
+
+//点滴状态任务
+#define DRIP_TASK_PRIO       3          //点滴状态任务优先级
+#define DRIP_STK_SIZE        256         //点滴状态任务栈大小
+TaskHandle_t DRIPTask_Handler;           //点滴状态任务句柄
+void drip_task(void *pvParameters);      //点滴状态任务函数声明
 
 /******************************************************************************************************/
 /* PID参数 */
@@ -799,6 +817,9 @@ void lvgl_demo(void)
     //创建语音模块触发消息队列
     g_voice_trigger_queue = xQueueCreate(5, sizeof(QueueData_t));  /* 创建消息队列，存储5条消息，每条为QueueData_t类型 */
 
+    //创建点滴状态事件标志组
+    g_drip_event_group = xEventGroupCreate(); //创建点滴状态事件标志组
+
     if (robot_ai_init() == 0U)
     {
         printf("Robot AI init failed!\r\n");
@@ -880,6 +901,14 @@ void lvgl_demo(void)
                 (void*          )NULL,
                 (UBaseType_t    )VOICE_TRIGGER_TASK_PRIO,
                 (TaskHandle_t*  )&VOICE_TRIGGERTask_Handler); 
+
+    /* 6. 创建 点滴状态任务 */
+    xTaskCreate((TaskFunction_t )drip_task,
+                (const char*    )"drip_task",
+                (uint16_t       )DRIP_STK_SIZE,
+                (void*          )NULL,
+                (UBaseType_t    )DRIP_TASK_PRIO,
+                (TaskHandle_t*  )&DRIPTask_Handler);
 
     vTaskStartScheduler();
 
@@ -1076,6 +1105,56 @@ void voice_task(void *pvParameters)
     }
 }
 
+/**
+ * @brief  点滴状态任务
+ * @detail 采用事件标志组控制任务运行状态：
+ *         - 未激活时：任务处于阻塞态，不占用CPU资源
+ *         - 激活时：执行NRF24L01数据接收任务
+ *         - 退出界面时：清除标志位，任务重新进入阻塞态
+ * @param  pvParameters: 任务参数（未使用）
+ * @return 无
+ */
+void drip_task(void *pvParameters)
+{
+    (void)pvParameters;
+    EventBits_t uxBits;  /* 用于存储事件标志组等待结果 */
+
+    while (1)
+    {
+        /* 阻塞等待DRIP_STATUS_ACTIVE标志位被置位（portMAX_DELAY表示无限等待） */
+        /* 参数说明：
+         *   g_drip_event_group: 事件标志组句柄
+         *   DRIP_STATUS_ACTIVE: 等待的标志位
+         *   pdFALSE: 不自动清除标志位
+         *   pdFALSE: 满足任一标志位即可返回（OR逻辑）
+         *   portMAX_DELAY: 无限等待直到标志位置位
+         */
+        uxBits = xEventGroupWaitBits(g_drip_event_group,
+                                     DRIP_STATUS_ACTIVE,
+                                     pdFALSE,
+                                     pdFALSE,
+                                     portMAX_DELAY);
+
+        /* 检查是否成功获取到激活标志 */
+        if (uxBits & DRIP_STATUS_ACTIVE)
+        {
+            /* 进入工作循环：持续执行直到标志位被清除（用户退出点滴状态界面） */
+            while (xEventGroupGetBits(g_drip_event_group) & DRIP_STATUS_ACTIVE)
+            {
+                /* 执行NRF24L01数据接收 */
+                if (NRF24L01_Receive() == 1)
+                {
+                    /* 接收到数据后的处理逻辑 */
+                }
+                
+                /* 10ms延时，降低CPU占用率 */
+                vTaskDelay(pdMS_TO_TICKS(10));
+            }
+            /* 标志位被清除，退出工作循环，回到阻塞等待状态 */
+        }
+    }
+}
+
 static void command_trim_text(char *str)
 {
     char *start;
@@ -1260,6 +1339,11 @@ static void command_dispatch_nrf24l01(void)
 {
     if (NRF24L01_Receive() == 1)
     {
+        if (DRIPTask_Handler != NULL)
+        {
+            xTaskNotifyGive(DRIPTask_Handler);
+        }
+        
         switch (NRF24L01_RxPacket[0])
         {
         case 0:

@@ -20,12 +20,15 @@
 #include "./BSP/STEPMOTOR/stepmotor.h"  /* 包含步进电机驱动头文�?*/
 #include "./SYSTEM/usart/usart.h"      /* 包含串口头文�?*/
 #include "./BSP/Voice_Module/voice_module.h"
-#include "FreeRTOS.h"                  /* FreeRTOS */
-#include "queue.h"                     /* FreeRTOS队列 */
-extern QueueHandle_t g_stepmotor_queue;  /* 电机控制队列 */
-extern QueueHandle_t g_uart4_queue;      /* UART4数据队列 */
+#include "FreeRTOS.h"                      /* FreeRTOS核心头文件 */
+#include "queue.h"                         /* FreeRTOS队列 */
+#include "event_groups.h"                   /* FreeRTOS事件标志组：用于控制点滴任务启停 */
+extern QueueHandle_t g_stepmotor_queue;    /* 电机控制队列 */
+extern QueueHandle_t g_uart4_queue;        /* UART4数据队列 */
 extern QueueHandle_t g_uart4_display_queue; /* UART4显示数据队列 */
-extern QueueHandle_t g_voice_trigger_queue; // 语音触发队列
+extern QueueHandle_t g_voice_trigger_queue; /* 语音触发队列 */
+extern EventGroupHandle_t g_drip_event_group; /* 点滴状态事件标志组（来自lvgl_demo.c） */
+#define DRIP_STATUS_ACTIVE    (1 << 0)      /* 点滴状态激活标志位：与lvgl_demo.c中定义保持一致 */
 
 /* JY61P显示数据结构�?- 与其他文件保持一�?*/
 typedef struct {
@@ -214,6 +217,13 @@ static void back_to_home_event_cb(lv_event_t *e)
     
     /* 重置来源为默认值 */
     g_screen_source = FROM_HOME;
+    
+    /* 清除DRIP_STATUS_ACTIVE标志位，使drip_task退出工作循环并进入阻塞等待状态 */
+    /* 这样可以节省CPU资源，仅在用户进入点滴状态界面时才执行任务 */
+    if (g_drip_event_group != NULL)
+    {
+        xEventGroupClearBits(g_drip_event_group, DRIP_STATUS_ACTIVE);
+    }
 }
 
 /**
@@ -284,9 +294,26 @@ static void medical_btn_home_event_cb(lv_event_t *e)
     lv_medical_reminder();
 }
 
+/**
+ * @brief  点滴状态界面按钮回调函数
+ * @detail 点击点滴状态卡片时触发：
+ *         1. 创建点滴状态界面
+ *         2. 设置事件标志位，唤醒drip_task执行任务
+ * @param  e: 事件参数（未使用）
+ * @return 无
+ */
 static void drip_btn_home_event_cb(lv_event_t *e)
 {
+    (void)e;
+    
+    /* 创建点滴状态界面 */
     lv_drip_status();
+    
+    /* 设置DRIP_STATUS_ACTIVE标志位，唤醒drip_task从阻塞态进入工作态 */
+    if (g_drip_event_group != NULL)
+    {
+        xEventGroupSetBits(g_drip_event_group, DRIP_STATUS_ACTIVE);
+    }
 }
 
 /**

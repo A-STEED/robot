@@ -322,3 +322,5 @@
 ..\..\output\lv_mainstart.o: ..\..\Middlewares\FreeRTOS\include\queue.h
 ..\..\output\lv_mainstart.o: ..\..\Middlewares\FreeRTOS\include\task.h
 ..\..\output\lv_mainstart.o: ..\..\Middlewares\FreeRTOS\include\list.h
+..\..\output\lv_mainstart.o: ..\..\Middlewares\FreeRTOS\include\event_groups.h
+..\..\output\lv_mainstart.o: ..\..\Middlewares\FreeRTOS\include\timers.h
