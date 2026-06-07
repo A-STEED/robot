@@ -13,6 +13,7 @@
  
 #include "LVGL/GUI_APP/lv_mainstart.h"
 #include "LVGL/GUI_APP/lv_logo.h"
+#include "LVGL/GUI_APP/robot_start_log.c"
 #include "lvgl.h"
 #include <stdio.h>
 #include <string.h>
@@ -1799,6 +1800,7 @@ void lv_emergency_alarm_screen(void)
  */
 void lv_mainstart(void)
 {
+    robot_start_logo_show();
     lv_home_screen();  /* 显示主界面 */
     lv_emergency_alarm_screen();  /* 预创建紧急报警界面 */
 }

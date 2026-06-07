@@ -306,6 +306,7 @@
 ..\..\output\lv_mainstart.o: ..\..\Middlewares\LVGL\GUI\lvgl\src/lv_api_map_v9_0.h
 ..\..\output\lv_mainstart.o: ..\..\Middlewares\LVGL\GUI\lvgl\src/lv_api_map_v9_1.h
 ..\..\output\lv_mainstart.o: ..\..\Middlewares\LVGL/GUI_APP/lv_logo.h
+..\..\output\lv_mainstart.o: ..\..\Middlewares\LVGL/GUI_APP/robot_start_log.c
 ..\..\output\lv_mainstart.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
 ..\..\output\lv_mainstart.o: D:\keil\core\ARM\ARMCC\Bin\..\include\string.h
 ..\..\output\lv_mainstart.o: D:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
